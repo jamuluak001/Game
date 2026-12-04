@@ -3,71 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ular Tangga Romantis - 4 Player Truth or Dare 💖</title>
+<title>Ular Tangga Original - Truth or Dare 💖</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:linear-gradient(180deg,#2b0a1e,#4a0e2e,#ff4d88);color:white;min-height:100vh;padding:14px;overflow-x:hidden}
-.hearts{position:fixed;inset:0;pointer-events:none;z-index:0}
-.heart{position:absolute;animation:float 6s linear infinite;opacity:.7}
-@keyframes float{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:.8}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
-.box{max-width:560px;margin:0 auto;text-align:center;position:relative;z-index:1}
-h1{font-size:28px;text-shadow:0 0 20px #ff5da2}
-p{color:#ffd6e7;font-size:13px;margin:6px 0 12px}
-.card{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:16px;margin-bottom:12px}
-input{width:100%;padding:13px;border-radius:12px;border:1px solid #ff8fb8;background:rgba(0,0,0,.4);color:white;outline:none;font-size:16px;text-align:center;text-transform:uppercase}
-button{width:100%;padding:13px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px;margin-top:10px}
-.btn-pink{background:#ff2e7e;color:white;box-shadow:0 4px 20px #ff2e7e}.btn-white{background:white;color:#ff2e7e}.btn-dark{background:#222;color:#fff}
-#board{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:10px}
-.cell{aspect-ratio:1;background:rgba(255,255,255,.15);border-radius:8px;font-size:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border:1px solid rgba(255,255,255,.2)}
-.cell.snake{background:rgba(255,0,0,.35)}.cell.ladder{background:rgba(0,255,120,.25)}
-.cell .num{font-weight:800}.cell .emoji{font-size:11px}
-.token{width:20px;height:20px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;position:absolute;border:2px solid white;box-shadow:0 0 8px rgba(0,0,0,.5)}
-#dice{font-size:64px;margin:6px 0;animation:shake .2s infinite paused}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, sans-serif}
+body{background:#2e1a0e;background-image:radial-gradient(#4a2c14 1px, transparent 1px), radial-gradient(#3a2110 1px, transparent 1px);background-size:20px 20px;background-position:0 0,10px 10px;color:#2b1a0e;min-height:100vh;padding:12px}
+.box{max-width:580px;margin:0 auto;text-align:center;position:relative;z-index:1}
+h1{font-size:26px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8);letter-spacing:1px}
+h1 span{color:#ffd76a}
+.subtitle{color:#e8c9a0;font-size:13px;margin:6px 0 12px}
+.card{background:#fff8e7;border:3px solid #8b5a2b;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 8px 25px rgba(0,0,0,.45), inset 0 0 0 2px #f5d9a0}
+.card h3{color:#6b3a12;font-size:16px}
+input{width:100%;padding:13px;border-radius:8px;border:2px solid #b07a3e;background:#fff;color:#2b1a0e;outline:none;font-size:16px;text-align:center;font-weight:700;text-transform:uppercase}
+input:focus{border-color:#2e7d32}
+button{width:100%;padding:13px;border:none;border-radius:8px;font-weight:800;cursor:pointer;font-size:15px;margin-top:10px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn-host{background:#2e7d32;color:white}
+.btn-join{background:#f9a825;color:#2b1a0e}
+.btn-dark{background:#5d4037;color:white}
+.btn-dice{background:#d32f2f;color:white;font-size:17px}
+.btn-sound{background:#fff;color:#333;border:2px solid #ccc;box-shadow:none}
+#board{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin-top:10px;background:#8b5a2b;padding:6px;border-radius:8px;border:3px solid #5d3a1a;box-shadow:inset 0 0 20px rgba(0,0,0,.3)}
+.cell{aspect-ratio:1;background:#fdf0c8;border-radius:3px;font-size:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border:1px solid #d9b86a;overflow:hidden}
+.cell:nth-child(even){background:#fff2c0}
+.cell.snake{background:#c8e6c9;border-color:#2e7d32}.cell.ladder{background:#ffe0b2;border-color:#a85b12}
+.cell .num{font-weight:900;font-size:11px;color:#4a2c14;z-index:1}.cell .emoji{font-size:12px;z-index:1}
+.cell .sub{font-size:8px;color:#6b3a12;font-weight:700}
+.token{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;position:absolute;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,.6);z-index:2}
+#dice{font-size:58px;margin:6px 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));animation:shake .2s infinite paused}
 @keyframes shake{0%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}100%{transform:rotate(-10deg)}}
-#status{font-weight:800;font-size:17px}
+#status{font-weight:900;font-size:17px;color:#4a2c14}
 .players{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.player{padding:10px;border-radius:12px;background:rgba(0,0,0,.35);font-size:13px}
-.player.active{border:2px solid #ffeb3b;box-shadow:0 0 15px #ffeb3b}
-#log{background:rgba(0,0,0,.4);border-radius:12px;padding:10px;text-align:left;font-size:13px;max-height:110px;overflow:auto;margin-top:10px}
+.player{padding:10px;border-radius:8px;background:#fff;border:2px solid #d9b86a;font-size:13px;color:#333}
+.player.active{border:2px solid #d32f2f;background:#ffebee;box-shadow:0 0 10px rgba(211,47,47,.4)}
+#log{background:#3e2723;color:#ffe0b2;border-radius:8px;padding:10px;text-align:left;font-size:13px;max-height:110px;overflow:auto;margin-top:10px;border:1px solid #5d4037}
 .hidden{display:none !important}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
 .modal.hidden{display:none !important}
-.modal-box{background:linear-gradient(180deg,#ff5da2,#ff2e7e);padding:24px;border-radius:24px;max-width:400px;width:100%;text-align:center;box-shadow:0 0 40px #ff2e7e}
-.modal-box h2{font-size:24px}.modal-box p{font-size:17px;color:white;line-height:1.5;margin:12px 0}
-.badge{display:inline-block;background:white;color:#ff2e7e;padding:5px 14px;border-radius:99px;font-weight:900;font-size:12px}
+.modal-box{background:#fff8e7;padding:24px;border-radius:12px;max-width:400px;width:100%;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.6);border:3px solid #8b5a2b}
+.modal-box h2{font-size:22px;color:#4a2c14}.modal-box p{font-size:16px;color:#333;line-height:1.5;margin:12px 0}
+.badge{display:inline-block;background:#2e7d32;color:white;padding:6px 14px;border-radius:20px;font-weight:900;font-size:12px}
+.legend{display:flex;justify-content:center;gap:12px;font-size:11px;color:#fff;margin-top:8px;flex-wrap:wrap}
+.legend span{background:rgba(0,0,0,.5);padding:4px 10px;border-radius:20px}
 </style>
 </head>
 <body>
-<div class="hearts" id="hearts"></div>
 <div class="box">
-<h1>🐍💖 ULAR TANGGA ROMANTIS 💖🪜</h1>
-<p>4 Player • Truth or Dare • Online</p>
+<h1>🐍 ULAR TANGGA <span>ORIGINAL</span> 🪜</h1>
+<p class="subtitle">Papan Klasik • 4 Player • Truth or Dare • Online</p>
 
 <div class="card" id="menu">
-  <b>Pilih, Kamu Jadi Host atau Join?</b>
+  <h3>Pilih, Kamu Jadi Host atau Join?</h3>
   <input id="nama" placeholder="NAMA KAMU" style="margin-top:10px;text-transform:none">
-  <button class="btn-pink" onclick="buatRoom()">💖 BUAT ROOM (Host)</button>
+  <button class="btn-host" onclick="buatRoom()">💖 BUAT ROOM (Host)</button>
   <input id="joinCode" placeholder="MASUKIN KODE ROOM" style="margin-top:12px">
-  <button class="btn-white" onclick="gabungRoom()">🔗 GABUNG ROOM</button>
-  <p>Host = Player 1 • Maksimal 4 orang ya!</p>
+  <button class="btn-join" onclick="gabungRoom()">🔗 GABUNG ROOM</button>
+  <p style="color:#8d6e63;font-size:12px;margin-top:8px">Host = Player 1 • Maksimal 4 orang ya!</p>
 </div>
 
 <div class="card hidden" id="lobby">
-  <div id="roomInfo" style="background:rgba(255,255,255,.2);border:1px dashed white;padding:12px;border-radius:12px;font-weight:800;letter-spacing:2px">KODE: -</div>
-  <p id="lobbyText">Nunggu temen masuk... <span id="count">1/4</span></p>
+  <div id="roomInfo" style="background:#fff3cd;border:2px dashed #b07a3e;padding:12px;border-radius:8px;font-weight:800;letter-spacing:2px;color:#4a2c14">KODE: -</div>
+  <p style="color:#6b3a12;margin:10px 0">Nunggu temen masuk... <span id="count">1/4</span></p>
   <div id="playerList"></div>
-  <button class="btn-pink hidden" id="btnStart" onclick="mulaiGame()">🚀 MULAI GAME (Host Only)</button>
+  <button class="btn-host hidden" id="btnStart" onclick="mulaiGame()">🚀 MULAI GAME (Host Only)</button>
   <button class="btn-dark" onclick="location.reload()">Keluar</button>
 </div>
 
 <div class="card hidden" id="game">
   <div id="status">Menunggu...</div>
   <div id="dice">🎲</div>
-  <button class="btn-pink" id="btnDice" onclick="lemparDadu()">🎲 LEMPAR DADU + SUARA</button>
-  <button class="btn-white" onclick="toggleSuara()" id="btnSuara">🔊 Suara: ON</button>
+  <button class="btn-dice" id="btnDice" onclick="lemparDadu()">🎲 LEMPAR DADU</button>
+  <button class="btn-sound" onclick="toggleSuara()" id="btnSuara">🔊 Suara: ON</button>
   <div class="players" id="players"></div>
   <div id="board"></div>
+  <div class="legend"><span>🐍 Ular = Turun</span><span>🪜 Tangga = Naik</span><span>💖 Truth / Dare</span></div>
   <div id="log"></div>
   <button class="btn-dark" onclick="mintaRestart()">🔄 MAIN LAGI</button>
 </div>
@@ -78,7 +87,7 @@ button{width:100%;padding:13px;border:none;border-radius:12px;font-weight:800;cu
     <span class="badge" id="modalType">TRUTH 💖</span>
     <h2 id="modalTitle">Kamu berhenti di angka 12!</h2>
     <p id="modalText">...</p>
-    <button class="btn-white" onclick="tutupModal()">😂 UDAH, LANJUT!</button>
+    <button class="btn-host" onclick="tutupModal()">😂 UDAH, LANJUT!</button>
   </div>
 </div>
 
@@ -88,8 +97,8 @@ let players=[{name:'-',pos:0},{name:'-',pos:0},{name:'-',pos:0},{name:'-',pos:0}
 let playerCount=1, currentTurn=0, gameOver=false, suaraOn=true, sudahMulai=false;
 let ular={16:6,47:26,49:11,56:53,62:19,64:60,87:24,93:73,95:75,98:78};
 let tangga={1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91,80:100};
-let colors=['#ff2e7e','#00ccff','#ffeb3b','#00ff88'];
-let emojis=['💖','💙','💛','💚'];
+let colors=['#d32f2f','#1976d2','#f9a825','#2e7d32'];
+let emojis=['🔴','🔵','🟡','🟢'];
 
 let truths=[
 "Kapan pertama kali kamu ngerasa jatuh cinta sama aku?",
@@ -120,11 +129,6 @@ let dares=[
 "Kasih kecupan di pipi aku, terus bilang 'Kamu cantik / ganteng banget malam ini'.",
 ];
 
-function buatHearts(){
-  let h=document.getElementById('hearts'); let em=['💖','💕','💘','❤️','🌹'];
-  for(let i=0;i<20;i++){ let s=document.createElement('div'); s.className='heart'; s.innerText=em[Math.floor(Math.random()*em.length)]; s.style.left=Math.random()*100+'%'; s.style.fontSize=(14+Math.random()*20)+'px'; s.style.animationDelay=(Math.random()*6)+'s'; s.style.animationDuration=(4+Math.random()*5)+'s'; h.appendChild(s); }
-}
-buatHearts();
 function playDiceSound(){
   if(!suaraOn) return;
   try{
@@ -147,6 +151,7 @@ function showTruthOrDare(pos, nama){
   let arr = isTruth ? truths : dares;
   let teks = arr[Math.floor(Math.random()*arr.length)];
   document.getElementById('modalType').innerText = isTruth ? 'TRUTH 💖' : 'DARE 🔥';
+  document.getElementById('modalType').style.background = isTruth ? '#2e7d32' : '#d32f2f';
   document.getElementById('modalTitle').innerText = nama+' berhenti di angka '+pos+'!';
   document.getElementById('modalText').innerText = teks;
   document.getElementById('modal').classList.remove('hidden');
@@ -169,7 +174,6 @@ function buatRoom(){
     }
   });
   peer.on('connection', c=>{
-    // FIX: pasang handler data langsung, jangan nunggu open, biar join gak hilang
     let assignedIdx = -1;
     c.on('data', d=>{
       if(d.type=='join'){
@@ -217,7 +221,7 @@ function gabungRoom(){
 function broadcast(data){ conns.forEach(c=>{ try{c.send(data)}catch(e){} }); }
 function updateLobby(){
   document.getElementById('count').innerText=playerCount+'/4';
-  document.getElementById('playerList').innerHTML=players.slice(0,playerCount).map((p,i)=>`<div style="background:rgba(0,0,0,.4);padding:8px;border-radius:10px;margin-top:6px">${emojis[i]} Player ${i+1}: ${p.name} ${i==myIndex?'(Kamu)':''}</div>`).join('');
+  document.getElementById('playerList').innerHTML=players.slice(0,playerCount).map((p,i)=>`<div style="background:#fff3cd;padding:8px;border-radius:8px;margin-top:6px;border:1px solid #d9b86a;color:#4a2c14;text-align:left">${emojis[i]} Player ${i+1}: ${p.name} ${i==myIndex?'(Kamu)':''}</div>`).join('');
 }
 function mulaiGame(){
   if(playerCount<2) return alert('Minimal 2 orang! Ajak temen kamu dulu!');
@@ -235,8 +239,9 @@ function render(){
     cols.forEach(n=>{
       let div=document.createElement('div'); let cls='cell'; if(ular[n]) cls+=' snake'; if(tangga[n]) cls+=' ladder';
       div.className=cls;
-      let emoji = ular[n] ? '🐍→'+ular[n] : tangga[n] ? '🪜→'+tangga[n] : '💖';
-      div.innerHTML=`<span class="num">${n}</span><span class="emoji">${emoji}</span>`;
+      let sub = ular[n] ? 'ULAR ↓ '+ular[n] : tangga[n] ? 'TANGGA ↑ '+tangga[n] : '';
+      let emoji = ular[n] ? '🐍' : tangga[n] ? '🪜' : '';
+      div.innerHTML=`<span class="num">${n}</span><span class="emoji">${emoji}</span><span class="sub">${sub}</span>`;
       players.slice(0,playerCount).forEach((p,i)=>{
         if(p.pos==n){
           let t=document.createElement('div'); t.className='token'; t.style.background=colors[i]; t.style.top=(i<2?'2px':'auto'); t.style.bottom=(i>=2?'2px':'auto'); t.style.left=(i%2==0?'2px':'auto'); t.style.right=(i%2==1?'2px':'auto'); t.innerText=(i+1); div.appendChild(t);
@@ -245,7 +250,7 @@ function render(){
       b.appendChild(div);
     });
   }
-  document.getElementById('players').innerHTML=players.slice(0,playerCount).map((p,i)=>`<div class="player ${i==currentTurn?'active':''}" style="border:2px solid ${colors[i]}">${emojis[i]} ${p.name}<br><b>Pos: ${p.pos}</b> ${i==myIndex?'(Kamu)':''}</div>`).join('');
+  document.getElementById('players').innerHTML=players.slice(0,playerCount).map((p,i)=>`<div class="player ${i==currentTurn?'active':''}">${emojis[i]} ${p.name}<br><b>Pos: ${p.pos}</b> ${i==myIndex?'(Kamu)':''}</div>`).join('');
 }
 function updateUI(){
   if(gameOver) return;
@@ -282,7 +287,6 @@ function handleMove(d){
   }
   let win = players[idx].pos==100;
   if(win) gameOver=true;
-  // FIX: kalau kelebihan, jangan munculin Truth or Dare
   let showTod = !win && !overshoot;
   if(!win) currentTurn=(currentTurn+1)%playerCount;
   broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, winner: win?players[idx].name:'', lastEvent:event, showTod:showTod, pos:players[idx].pos, nama:players[idx].name});
