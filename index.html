@@ -174,6 +174,9 @@ button:disabled{opacity:.45}
 .tile.jail::after{bottom:45%}
 header b{min-width:0;overflow:hidden}
 @media(max-width:360px){header{gap:5px;padding-left:6px;padding-right:6px}header b{font-size:11px;letter-spacing:0}header button{padding:8px 7px;font-size:11px}}
+.note b{font-size:15px}
+.tile .pr{font-size:1.35cqw;white-space:nowrap}
+.tile.mine-flag .bld{display:none}
 </style>
 </head>
 <body>
@@ -197,7 +200,7 @@ header b{min-width:0;overflow:hidden}
   <div class="row"><input id="inCode" maxlength="5" placeholder="KODE" autocapitalize="characters" autocomplete="off"><button id="btnJoin">GABUNG</button></div>
   <label for="inCount">Atau main bergantian di 1 HP</label>
   <div class="row"><select id="inCount"><option value="2">2 pemain</option><option value="3">3 pemain</option><option value="4">4 pemain</option></select><button id="btnLocal">ATUR NAMA</button></div>
-  <p class="hint">Modal awal Rp1.500. Lewat MULAI dapat Rp200. Ketuk kotak di papan untuk lihat harga dan sewanya.</p>
+  <p class="hint">Modal awal Rp 1.500.000. Lewat MULAI dapat Rp 200.000. Berhenti di Parkir dapat Rp 100.000. Ketuk kotak di papan untuk lihat harga dan sewanya.</p>
 </section>
 
 <section id="localSetup" class="panel narrow hidden">
@@ -222,7 +225,7 @@ header b{min-width:0;overflow:hidden}
       <div id="center">
         <div class="brand"><strong>JURAGAN</strong><span>NUSANTARA</span></div>
         <svg id="city" viewBox="0 0 200 48" aria-hidden="true"><g fill="#0b2620"><path d="M4 46V28h14v18zM20 46V16h12v30zM34 46V24h18v22zM148 46V20h14v26zM164 46V10h11v36zM177 46V30h19v16zM56 46V32h20v14zM124 46V30h20v16z"/></g><g fill="#ffd97a"><path d="M23 20h2v3h-2zm5 7h2v3h-2zM39 29h3v3h-3zm7 6h3v3h-3zM152 25h3v3h-3zM168 15h2v3h-2zm0 10h2v3h-2zM182 35h3v3h-3z"/><path d="M97 46l2-33h2l2 33zM90 40h20v6H90zM94 13h12v-3H94z"/><path d="M100 1c4 4 3 8 0 9-3-1-4-5 0-9z"/></g><rect y="45" width="200" height="3" fill="#d9b65a"/></svg>
-        <div class="badge">Lewat MULAI = +Rp200</div>
+        <div class="badge">Lewat MULAI = +Rp 200.000</div>
         <div id="diceArea"><div class="die"></div><div class="die"></div></div>
         <div class="decks"><div class="deck" id="d1"><i>✦</i>KEJUTAN</div><div class="deck" id="d2"><i>❖</i>KAS WARGA</div></div>
       </div>
@@ -256,35 +259,35 @@ header b{min-width:0;overflow:hidden}
 "use strict";
 /* ================= DATA ================= */
 const GROUPS=[
- {c:"#3f8f8a",n:"Timur",h:50},{c:"#7b5aa6",n:"Kepulauan",h:50},{c:"#7d8c3a",n:"Sungai",h:100},
- {c:"#b5603c",n:"Niaga",h:150},{c:"#3d5a98",n:"Wisata",h:150},{c:"#9c3566",n:"Metropolitan",h:200}];
+ {c:"#3f8f8a",n:"Timur",h:100000},{c:"#7b5aa6",n:"Kepulauan",h:100000},{c:"#7d8c3a",n:"Sungai",h:100000},
+ {c:"#b5603c",n:"Niaga",h:100000},{c:"#3d5a98",n:"Wisata",h:100000},{c:"#9c3566",n:"Metropolitan",h:100000}];
 const city=(n,g,p,r)=>({t:"city",n,g,p,r});
-const sta=n=>({t:"sta",n,p:200,ic:"🚉"});
+const sta=n=>({t:"sta",n,p:200000,ic:"🚉"});
 const T=[
  {t:"go",n:"MULAI",ic:"➜"},
- city("Kupang",0,60,[4,20,60,170,310,450]),{t:"kas",n:"Kas Warga",ic:"❖"},
- city("Ambon",0,70,[5,25,75,200,340,480]),city("Jayapura",0,80,[6,30,90,240,380,520]),
+ city("Kupang",0,60000,[4000,20000,60000,170000,310000,450000]),{t:"kas",n:"Kas Warga",ic:"❖"},
+ city("Ambon",0,70000,[5000,25000,75000,200000,340000,480000]),city("Jayapura",0,80000,[6000,30000,90000,240000,380000,520000]),
  sta("Stasiun Gambir"),
- city("Mataram",1,100,[6,30,90,270,400,550]),city("Manado",1,100,[6,30,90,270,400,550]),
+ city("Mataram",1,100000,[6000,30000,90000,270000,400000,550000]),city("Manado",1,100000,[6000,30000,90000,270000,400000,550000]),
  {t:"jail",n:"PENJARA",ic:"⛓️"},
- city("Pontianak",1,120,[8,40,100,300,450,600]),
- {t:"util",n:"Listrik",p:150,ic:"💡"},
- city("Padang",2,140,[10,50,150,450,625,750]),{t:"chance",n:"Kejutan",ic:"✦"},
- city("Palembang",2,150,[11,55,160,475,650,800]),city("Banjarmasin",2,160,[12,60,180,500,700,900]),
- {t:"tax",n:"Pajak",ic:"🧾",amt:150},
+ city("Pontianak",1,120000,[8000,40000,100000,300000,450000,600000]),
+ {t:"util",n:"Listrik",p:150000,ic:"💡"},
+ city("Padang",2,140000,[10000,50000,150000,450000,625000,750000]),{t:"chance",n:"Kejutan",ic:"✦"},
+ city("Palembang",2,150000,[11000,55000,160000,475000,650000,800000]),city("Banjarmasin",2,160000,[12000,60000,180000,500000,700000,900000]),
+ {t:"tax",n:"Pajak",ic:"🧾",amt:150000},
  {t:"park",n:"PARKIR GRATIS",ic:"🅿️"},
- city("Makassar",3,200,[16,80,220,600,800,1000]),sta("Stasiun Tugu"),
- city("Medan",3,220,[18,90,250,700,875,1050]),{t:"kas",n:"Kas Warga",ic:"❖"},
- city("Balikpapan",3,240,[20,100,300,750,925,1100]),
- city("Semarang",4,260,[22,110,330,800,975,1150]),city("Malang",4,280,[24,120,360,850,1025,1200]),
+ city("Makassar",3,200000,[16000,80000,220000,600000,800000,1000000]),sta("Stasiun Tugu"),
+ city("Medan",3,220000,[18000,90000,250000,700000,875000,1050000]),{t:"kas",n:"Kas Warga",ic:"❖"},
+ city("Balikpapan",3,240000,[20000,100000,300000,750000,925000,1100000]),
+ city("Semarang",4,260000,[22000,110000,330000,800000,975000,1150000]),city("Malang",4,280000,[24000,120000,360000,850000,1025000,1200000]),
  {t:"gojail",n:"MASUK PENJARA",ic:"🚓"},
- city("Denpasar",4,300,[26,130,390,900,1100,1275]),
- {t:"util",n:"Air Bersih",p:150,ic:"🚰"},
- city("Bandung",5,340,[30,160,460,1000,1200,1350]),{t:"chance",n:"Kejutan",ic:"✦"},
+ city("Denpasar",4,300000,[26000,130000,390000,900000,1100000,1275000]),
+ {t:"util",n:"Air Bersih",p:150000,ic:"🚰"},
+ city("Bandung",5,340000,[30000,160000,460000,1000000,1200000,1350000]),{t:"chance",n:"Kejutan",ic:"✦"},
  sta("Stasiun Gubeng"),
- city("Surabaya",5,370,[35,175,500,1100,1300,1500]),city("Jakarta",5,400,[50,200,600,1400,1700,2000])
+ city("Surabaya",5,370000,[35000,175000,500000,1100000,1300000,1500000]),city("Jakarta",5,400000,[50000,200000,600000,1400000,1700000,2000000])
 ];
-const N=T.length,JAIL=8,SALARY=200,FINE=50,START=1500;
+const N=T.length,JAIL=8,SALARY=200000,FINE=50000,START=1500000,PARK=100000,STA_RENT=50000,UTIL_RENT=30000;
 const TOKENS=[["🛺","Bajaj"],["⛵","Pinisi"],["🦎","Komodo"],["🐘","Gajah"],["🦜","Kakatua"],["🐅","Harimau"]];
 const PCOL=["#d33b2f","#1769c2","#1d8a4a","#c27c0e"];
 const CHANCE=[
@@ -295,24 +298,24 @@ const CHANCE=[
  {x:"Mundur 3 langkah.",back:3},
  {x:"Kamu kena tilang berat. Masuk penjara!",jail:1},
  {x:"Surat bebas penjara. Simpan kartu ini.",free:1},
- {x:"Menang lomba desain! Dapat Rp150.",m:150},
- {x:"Denda ngebut Rp40.",m:-40},
- {x:"Renovasi: bayar Rp25 per rumah, Rp100 per hotel.",rep:[25,100]}];
+ {x:"Menang lomba desain! Dapat Rp 150.000.",m:150000},
+ {x:"Denda ngebut Rp 40.000.",m:-40000},
+ {x:"Renovasi: bayar Rp 25.000 per rumah, Rp 100.000 per hotel.",rep:[25000,100000]}];
 const KAS=[
- {x:"Bank salah hitung, kamu dapat Rp200.",m:200},
- {x:"Bayar biaya dokter Rp50.",m:-50},
- {x:"Arisan cair! Dapat Rp100.",m:100},
- {x:"Bayar uang sekolah Rp100.",m:-100},
- {x:"Dapat THR Rp120.",m:120},
- {x:"Iuran kebersihan Rp30.",m:-30},
+ {x:"Bank salah hitung, kamu dapat Rp 200.000.",m:200000},
+ {x:"Bayar biaya dokter Rp 50.000.",m:-50000},
+ {x:"Arisan cair! Dapat Rp 100.000.",m:100000},
+ {x:"Bayar uang sekolah Rp 100.000.",m:-100000},
+ {x:"Dapat THR Rp 120.000.",m:120000},
+ {x:"Iuran kebersihan Rp 30.000.",m:-30000},
  {x:"Pulang kampung. Maju ke MULAI.",go:0},
  {x:"Surat bebas penjara. Simpan kartu ini.",free:1},
  {x:"Kamu terjaring razia. Masuk penjara!",jail:1},
- {x:"Hadiah ulang tahun Rp60.",m:60}];
+ {x:"Hadiah ulang tahun Rp 60.000.",m:60000}];
 
 /* ================= MESIN GAME (dijalankan host / lokal) ================= */
 let S=null,EV=[];
-const rp=v=>"Rp"+Number(v).toLocaleString("id-ID");
+const rp=v=>"Rp "+Number(v).toLocaleString("id-ID");
 const log=x=>{S.log.unshift(x);if(S.log.length>150)S.log.pop()};
 const ev=e=>EV.push(e);
 const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
@@ -326,14 +329,15 @@ function newGame(list){
 const P=()=>S.players[S.turn];
 const groupTiles=g=>T.map((t,i)=>t.g===g?i:-1).filter(i=>i>=0);
 const hasSet=(p,g)=>groupTiles(g).every(i=>S.owner[i]===p);
-const mortVal=i=>T[i].p/2;
-const redeemCost=i=>Math.ceil(T[i].p*55/100);
+const mortVal=i=>T[i].p*80/100;
+const redeemCost=i=>Math.ceil(T[i].p*88/100000)*1000;
+const sellVal=i=>T[i].p/2;
 const houseCost=i=>GROUPS[T[i].g].h;
 function rent(i,sum){
  const t=T[i],o=S.owner[i];
  if(o<0||S.mort[i])return 0;
- if(t.t==="sta")return [0,25,50,100][T.filter((x,j)=>x.t==="sta"&&S.owner[j]===o).length];
- if(t.t==="util")return sum*(T.filter((x,j)=>x.t==="util"&&S.owner[j]===o).length===2?10:4);
+ if(t.t==="sta")return STA_RENT*T.filter((x,j)=>x.t==="sta"&&S.owner[j]===o).length;
+ if(t.t==="util")return UTIL_RENT*T.filter((x,j)=>x.t==="util"&&S.owner[j]===o).length;
  if(S.houses[i])return t.r[S.houses[i]];
  return hasSet(o,t.g)?t.r[0]*2:t.r[0];
 }
@@ -425,6 +429,7 @@ function land(){
   else if(o!==p){const r=rent(i,sum);if(r)charge(r,o,"sewa "+t.n);else log(t.n+" sedang digadai, tidak ada sewa.")}
  }else if(t.t==="tax")charge(t.amt,-1,"pajak");
  else if(t.t==="gojail")goJail();
+ else if(t.t==="park")gain(p,PARK,"parkir");
  else if(t.t==="chance"||t.t==="kas")draw(t.t);
 }
 function draw(kind){
@@ -506,7 +511,7 @@ function act(seat,a){
    S.mort[i]=false;transfer(seat,redeemCost(i),-1,"tebus "+T[i].n);break;
   case"sellprop":{
    if(!canMort(seat,i)&&!(S.owner[i]===seat&&S.mort[i]))return false;
-   const v=S.mort[i]?0:mortVal(i);
+   const v=S.mort[i]?0:sellVal(i);
    S.owner[i]=-1;S.mort[i]=false;
    if(v)gain(seat,v,"jual "+T[i].n+" ke bank");else log(pl.name+" melepas "+T[i].n+" yang digadai.");
    break;
@@ -614,13 +619,13 @@ function placeTokens(){
  });
 }
 function note(v){
- const col={500:"#e8b7a4",100:"#e9a9b6",50:"#a9c4e6",20:"#b8dbb0",10:"#cdbbe3",5:"#e6d3a0",1:"#d5d5cc"}[v];
- const art={500:"🌋",100:"🛕",50:"🌴",20:"🐠",10:"🌺",5:"🌾",1:"🍃"}[v];
- return{col,art,html:'<u>BANK JURAGAN</u><b>'+v+"</b><em>"+art+"</em>"};
+ const col={500000:"#e8b7a4",100000:"#e9a9b6",50000:"#a9c4e6",20000:"#b8dbb0",10000:"#cdbbe3",5000:"#e6d3a0",1000:"#d5d5cc"}[v];
+ const art={500000:"🌋",100000:"🛕",50000:"🌴",20000:"🐠",10000:"🌺",5000:"🌾",1000:"🍃"}[v];
+ return{col,art,html:'<u>BANK JURAGAN</u><b>'+v.toLocaleString("id-ID")+"</b><em>"+art+"</em>"};
 }
 function renderWallet(){
  const seat=mode==="local"?V.turn:mySeat;let m=V.players[seat].money,html="";
- for(const d of[500,100,50,20,10,5,1]){
+ for(const d of[500000,100000,50000,20000,10000,5000,1000]){
   const c=Math.floor(m/d);m-=c*d;
   if(c){const n=note(d);html+='<div class="note" style="background-color:'+n.col+'">'+n.html+"<s>×"+c+"</s></div>"}
  }
@@ -707,9 +712,9 @@ function showTile(i){
  const tr=(a,b)=>"<tr><td>"+a+"</td><td>"+b+"</td></tr>";
  if(t.t==="city"){
   rows=tr("Harga",rp(t.p))+["Sewa tanah","1 rumah","2 rumah","3 rumah","4 rumah","Hotel"].map((n,k)=>tr(n,rp(t.r[k]))).join("")+tr("Satu grup lengkap, tanpa rumah","sewa x2")+tr("Biaya per rumah / hotel",rp(houseCost(i)))+tr("Nilai gadai",rp(mortVal(i)));
- }else if(t.t==="sta")rows=tr("Harga",rp(t.p))+tr("Punya 1 / 2 / 3 stasiun","25 / 50 / 100")+tr("Nilai gadai",rp(mortVal(i)));
- else if(t.t==="util")rows=tr("Harga",rp(t.p))+tr("Punya 1","dadu x4")+tr("Punya 2","dadu x10")+tr("Nilai gadai",rp(mortVal(i)));
- else rows=tr({go:"Lewat atau berhenti dapat "+rp(SALARY),jail:"Mampir saja aman, kecuali kamu ditahan",park:"Istirahat, tidak bayar apa-apa",gojail:"Langsung masuk penjara",tax:"Bayar pajak "+rp(t.amt||0),chance:"Ambil kartu Kejutan",kas:"Ambil kartu Kas Warga"}[t.t],"");
+ }else if(t.t==="sta")rows=tr("Harga",rp(t.p))+[1,2,3].map(n=>tr("Punya "+n+" stasiun",rp(STA_RENT*n))).join("")+tr("Nilai gadai",rp(mortVal(i)));
+ else if(t.t==="util")rows=tr("Harga",rp(t.p))+[1,2].map(n=>tr("Punya "+n,rp(UTIL_RENT*n))).join("")+tr("Nilai gadai",rp(mortVal(i)));
+ else rows=tr({go:"Lewat atau berhenti dapat "+rp(SALARY),jail:"Mampir saja aman, kecuali kamu ditahan",park:"Berhenti di sini dapat "+rp(PARK),gojail:"Langsung masuk penjara",tax:"Bayar pajak "+rp(t.amt||0),chance:"Ambil kartu Kejutan",kas:"Ambil kartu Kas Warga"}[t.t],"");
  openModal("<h2"+(t.t==="city"?' style="border-bottom:8px solid '+GROUPS[t.g].c+'"':"")+">"+t.n+"</h2>"+(t.p?"<p>Pemilik: <b>"+(o>=0?esc(V.players[o].name):"belum ada")+"</b>"+(V.mort[i]?" (digadai)":"")+"</p>":"")+"<table>"+rows+'</table><div class="row"><button id="mClose">TUTUP</button></div>');
  $("mClose").onclick=closeModal;
 }
@@ -725,9 +730,9 @@ function showManage(){
    if(V.owner[i]!==seat)return;any=true;
    const b=(a,label,on)=>'<button data-a="'+a+'" data-i="'+i+'"'+(on&&!playing&&!waiting?"":" disabled")+">"+label+"</button>";
    h+='<div class="prop" style="border-left-color:'+(t.t==="city"?GROUPS[t.g].c:"#444")+'"><b>'+t.n+"</b> "+(V.mort[i]?"(digadai)":V.houses[i]===5?"🏨":"🏠".repeat(V.houses[i]))+"<div>";
-   if(t.t==="city")h+=b("build","Bangun "+rp(houseCost(i)),V.phase!=="debt"&&canBuild(seat,i))+b("sell","Jual rumah +"+houseCost(i)/2,canSell(seat,i));
-   h+=V.mort[i]?b("redeem","Tebus "+rp(redeemCost(i)),V.phase!=="debt"&&canRedeem(seat,i)):b("mortgage","Gadai +"+mortVal(i),canMort(seat,i));
-   h+=b("sellprop",V.mort[i]?"Lepas":"Jual +"+mortVal(i),canMort(seat,i)||V.mort[i]);
+   if(t.t==="city")h+=b("build","Bangun "+rp(houseCost(i)),V.phase!=="debt"&&canBuild(seat,i))+b("sell","Jual rumah +"+rp(houseCost(i)/2),canSell(seat,i));
+   h+=V.mort[i]?b("redeem","Tebus "+rp(redeemCost(i)),V.phase!=="debt"&&canRedeem(seat,i)):b("mortgage","Gadai +"+rp(mortVal(i)),canMort(seat,i));
+   h+=b("sellprop",V.mort[i]?"Lepas":"Jual +"+rp(sellVal(i)),canMort(seat,i)||V.mort[i]);
    h+="</div></div>";
   });
   return h+(any?"":"<p>Kamu belum punya properti.</p>")+'<div class="row"><button class="gold" id="mClose">TUTUP</button></div>';
