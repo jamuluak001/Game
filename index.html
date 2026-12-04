@@ -3,305 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ular Tangga Original - Truth or Dare 💖</title>
+<title>MONOPOLY INDONESIA 🇮🇩</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, sans-serif}
-body{background:#2e1a0e;background-image:radial-gradient(#4a2c14 1px, transparent 1px), radial-gradient(#3a2110 1px, transparent 1px);background-size:20px 20px;background-position:0 0,10px 10px;color:#2b1a0e;min-height:100vh;padding:12px}
-.box{max-width:580px;margin:0 auto;text-align:center;position:relative;z-index:1}
-h1{font-size:26px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8);letter-spacing:1px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a3d1e;background-image:radial-gradient(#14532d 1px, transparent 1px);background-size:22px 22px;color:#222;min-height:100vh;padding:10px}
+.box{max-width:620px;margin:0 auto;text-align:center}
+h1{color:#fff;font-size:28px;text-shadow:0 2px 10px rgba(0,0,0,.7);letter-spacing:2px}
 h1 span{color:#ffd76a}
-.subtitle{color:#e8c9a0;font-size:13px;margin:6px 0 12px}
-.card{background:#fff8e7;border:3px solid #8b5a2b;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 8px 25px rgba(0,0,0,.45), inset 0 0 0 2px #f5d9a0}
-.card h3{color:#6b3a12;font-size:16px}
-input{width:100%;padding:13px;border-radius:8px;border:2px solid #b07a3e;background:#fff;color:#2b1a0e;outline:none;font-size:16px;text-align:center;font-weight:700;text-transform:uppercase}
-input:focus{border-color:#2e7d32}
-button{width:100%;padding:13px;border:none;border-radius:8px;font-weight:800;cursor:pointer;font-size:15px;margin-top:10px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.btn-host{background:#2e7d32;color:white}
-.btn-join{background:#f9a825;color:#2b1a0e}
-.btn-dark{background:#5d4037;color:white}
-.btn-dice{background:#d32f2f;color:white;font-size:17px}
-.btn-sound{background:#fff;color:#333;border:2px solid #ccc;box-shadow:none}
-#board{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin-top:10px;background:#8b5a2b;padding:6px;border-radius:8px;border:3px solid #5d3a1a;box-shadow:inset 0 0 20px rgba(0,0,0,.3)}
-.cell{aspect-ratio:1;background:#fdf0c8;border-radius:3px;font-size:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border:1px solid #d9b86a;overflow:hidden}
-.cell:nth-child(even){background:#fff2c0}
-.cell.snake{background:#c8e6c9;border-color:#2e7d32}.cell.ladder{background:#ffe0b2;border-color:#a85b12}
-.cell .num{font-weight:900;font-size:11px;color:#4a2c14;z-index:1}.cell .emoji{font-size:12px;z-index:1}
-.cell .sub{font-size:8px;color:#6b3a12;font-weight:700}
-.token{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;position:absolute;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,.6);z-index:2}
-#dice{font-size:58px;margin:6px 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));animation:shake .2s infinite paused}
-@keyframes shake{0%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}100%{transform:rotate(-10deg)}}
-#status{font-weight:900;font-size:17px;color:#4a2c14}
+.sub{color:#c8f0d0;font-size:13px;margin:6px 0 12px}
+.card{background:#fff8e7;border:3px solid #8b5a2b;border-radius:12px;padding:14px;margin-bottom:12px}
+input{width:100%;padding:13px;border-radius:8px;border:2px solid #b07a3e;background:#fff;outline:none;font-size:16px;text-align:center;font-weight:700;text-transform:uppercase}
+button{width:100%;padding:12px;border:none;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px;margin-top:8px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.btn-host{background:#2e7d32;color:#fff}.btn-join{background:#f9a825;color:#222}.btn-dark{background:#5d4037;color:#fff}.btn-dice{background:#d32f2f;color:#fff;font-size:16px}.btn-blue{background:#1976d2;color:#fff}.btn-grey{background:#eee;color:#333;box-shadow:none;border:1px solid #ccc}
+.topbtn{display:flex;gap:8px}.topbtn button{margin-top:0}
+#board{display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);gap:2px;background:#1a6b2e;padding:6px;border-radius:10px;border:4px solid #5d3a1a;aspect-ratio:1}
+.tile{background:#fdf6d8;border:1px solid #999;font-size:7px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;position:relative;padding:1px;text-align:center}
+.tile .colorbar{width:100%;height:10px;border-bottom:1px solid #333}
+.tile .tname{font-weight:800;font-size:7px;line-height:1.1;margin-top:2px}
+.tile .tprice{font-size:7px;color:#555}
+.tile .owner{font-size:7px;font-weight:900;color:#d32f2f}
+.center{grid-column:3/10;grid-row:3/10;background:#c8e6c9;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #1a6b2e;border-radius:8px}
+.center h2{font-size:28px;color:#d32f2f;letter-spacing:3px}.center p{font-size:11px;color:#333}
+.token{width:14px;height:14px;border-radius:50%;border:2px solid #fff;font-size:8px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;position:absolute;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+#dice{font-size:44px;margin:6px 0}
+#status{font-weight:900;font-size:16px}
 .players{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.player{padding:10px;border-radius:8px;background:#fff;border:2px solid #d9b86a;font-size:13px;color:#333}
-.player.active{border:2px solid #d32f2f;background:#ffebee;box-shadow:0 0 10px rgba(211,47,47,.4)}
-#log{background:#3e2723;color:#ffe0b2;border-radius:8px;padding:10px;text-align:left;font-size:13px;max-height:110px;overflow:auto;margin-top:10px;border:1px solid #5d4037}
+.player{padding:9px;border-radius:8px;background:#fff;border:2px solid #d9b86a;font-size:12px;text-align:left}
+.player.active{border-color:#d32f2f;background:#ffebee}
+#log{background:#3e2723;color:#ffe0b2;border-radius:8px;padding:9px;text-align:left;font-size:12px;max-height:110px;overflow:auto;margin-top:10px}
 .hidden{display:none !important}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
 .modal.hidden{display:none !important}
-.modal-box{background:#fff8e7;padding:24px;border-radius:12px;max-width:400px;width:100%;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.6);border:3px solid #8b5a2b}
-.modal-box h2{font-size:22px;color:#4a2c14}.modal-box p{font-size:16px;color:#333;line-height:1.5;margin:12px 0}
-.badge{display:inline-block;background:#2e7d32;color:white;padding:6px 14px;border-radius:20px;font-weight:900;font-size:12px}
-.legend{display:flex;justify-content:center;gap:12px;font-size:11px;color:#fff;margin-top:8px;flex-wrap:wrap}
-.legend span{background:rgba(0,0,0,.5);padding:4px 10px;border-radius:20px}
+.modal-box{background:#fff8e7;padding:20px;border-radius:12px;max-width:400px;width:100%;text-align:center;border:3px solid #8b5a2b}
+.modal-box h2{font-size:20px}.modal-box p{font-size:15px;color:#333;line-height:1.5;margin:10px 0}
+.badge{background:#d32f2f;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:900}
 </style>
 </head>
 <body>
 <div class="box">
-<h1>🐍 ULAR TANGGA <span>ORIGINAL</span> 🪜</h1>
-<p class="subtitle">Papan Klasik • 4 Player • Truth or Dare • Online</p>
+<h1>🎲 MONOPOLY <span>INDONESIA</span> 🇮🇩</h1>
+<p class="sub">Jakarta • Surabaya • Bandung • Bali • 2-4 Player Online</p>
 
 <div class="card" id="menu">
-  <h3>Pilih, Kamu Jadi Host atau Join?</h3>
-  <input id="nama" placeholder="NAMA KAMU" style="margin-top:10px;text-transform:none">
-  <button class="btn-host" onclick="buatRoom()">💖 BUAT ROOM (Host)</button>
-  <input id="joinCode" placeholder="MASUKIN KODE ROOM" style="margin-top:12px">
-  <button class="btn-join" onclick="gabungRoom()">🔗 GABUNG ROOM</button>
-  <p style="color:#8d6e63;font-size:12px;margin-top:8px">Host = Player 1 • Maksimal 4 orang ya!</p>
+<b>Pilih, Kamu Jadi Host atau Join?</b>
+<input id="nama" placeholder="NAMA KAMU" style="margin-top:10px;text-transform:none">
+<button class="btn-host" onclick="buatRoom()">🇮🇩 BUAT ROOM (Host)</button>
+<input id="joinCode" placeholder="MASUKIN KODE ROOM" style="margin-top:10px">
+<button class="btn-join" onclick="gabungRoom()">🔗 GABUNG ROOM</button>
+<p style="font-size:12px;color:#888;margin-top:8px">Modal awal: Rp 1.500 • Maksimal 4 orang</p>
 </div>
 
 <div class="card hidden" id="lobby">
-  <div id="roomInfo" style="background:#fff3cd;border:2px dashed #b07a3e;padding:12px;border-radius:8px;font-weight:800;letter-spacing:2px;color:#4a2c14">KODE: -</div>
-  <p style="color:#6b3a12;margin:10px 0">Nunggu temen masuk... <span id="count">1/4</span></p>
-  <div id="playerList"></div>
-  <button class="btn-host hidden" id="btnStart" onclick="mulaiGame()">🚀 MULAI GAME (Host Only)</button>
-  <button class="btn-dark" onclick="location.reload()">Keluar</button>
+<div id="roomInfo" style="background:#fff3cd;border:2px dashed #b07a3e;padding:10px;border-radius:8px;font-weight:800">KODE: -</div>
+<p style="margin:10px 0">Nunggu temen masuk... <span id="count">1/4</span></p>
+<div id="playerList"></div>
+<button class="btn-host hidden" id="btnStart" onclick="mulaiGame()">🚀 MULAI GAME (Host Only)</button>
+<button class="btn-dark" onclick="location.reload()">Keluar</button>
 </div>
 
 <div class="card hidden" id="game">
-  <div id="status">Menunggu...</div>
-  <div id="dice">🎲</div>
-  <button class="btn-dice" id="btnDice" onclick="lemparDadu()">🎲 LEMPAR DADU</button>
-  <button class="btn-sound" onclick="toggleSuara()" id="btnSuara">🔊 Suara: ON</button>
-  <div class="players" id="players"></div>
-  <div id="board"></div>
-  <div class="legend"><span>🐍 Ular = Turun</span><span>🪜 Tangga = Naik</span><span>💖 Truth / Dare</span></div>
-  <div id="log"></div>
-  <button class="btn-dark" onclick="mintaRestart()">🔄 MAIN LAGI</button>
+<div class="topbtn">
+<button class="btn-dark" style="background:#d32f2f" onclick="mintaRestart()">🔄 MAIN LAGI</button>
+<button class="btn-dark" style="background:#757575" onclick="location.reload()">🚪 KELUAR</button>
+</div>
+<div id="status" style="margin-top:10px">Menunggu...</div>
+<div id="dice">🎲 🎲</div>
+<button class="btn-dice" id="btnDice" onclick="lemparDadu()">🎲 LEMPAR DADU</button>
+<div class="players" id="players"></div>
+<div id="board" style="margin-top:10px"></div>
+<div id="log"></div>
+<div style="display:flex;gap:8px"><button class="btn-blue" onclick="bangunRumah()">🏠 BANGUN RUMAH (Rp 100)</button><button class="btn-grey" onclick="jualProperti()">💸 JUAL / GADAI</button></div>
 </div>
 </div>
 
 <div class="modal hidden" id="modal">
-  <div class="modal-box">
-    <span class="badge" id="modalType">TRUTH 💖</span>
-    <h2 id="modalTitle">Kamu berhenti di angka 12!</h2>
-    <p id="modalText">...</p>
-    <button class="btn-host" onclick="tutupModal()">😂 UDAH, LANJUT!</button>
-  </div>
+<div class="modal-box">
+<span class="badge" id="modalType">INFO</span>
+<h2 id="modalTitle">Judul</h2>
+<p id="modalText">...</p>
+<div id="modalBtns"><button class="btn-host" onclick="tutupModal()">OK, LANJUT!</button></div>
+</div>
 </div>
 
 <script>
 let peer, conns=[], myConn=null, isHost=false, myIndex=0, myName='Kamu';
-let players=[{name:'-',pos:0},{name:'-',pos:0},{name:'-',pos:0},{name:'-',pos:0}];
-let playerCount=1, currentTurn=0, gameOver=false, suaraOn=true, sudahMulai=false;
-let ular={16:6,47:26,49:11,56:53,62:19,64:60,87:24,93:73,95:75,98:78};
-let tangga={1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91,80:100};
+let players=[], playerCount=1, currentTurn=0, gameOver=false, sudahMulai=false, pendingBuy=-1, inJailTurn=0;
+// 40 kotak
+let tiles=[
+{n:'START',t:'go',price:0},{n:'BANDUNG',t:'prop',price:60,rent:12,color:'#8d6e63'},{n:'DANA UMUM',t:'community'},{n:'BOGOR',t:'prop',price:60,rent:12,color:'#8d6e63'},{n:'PAJAK',t:'tax',price:200},{n:'STASIUN GAMBIR',t:'station',price:200,rent:50},{n:'YOGYA',t:'prop',price:100,rent:20,color:'#81d4fa'},{n:'KESEMPATAN',t:'chance'},{n:'SOLO',t:'prop',price:100,rent:20,color:'#81d4fa'},{n:'SEMARANG',t:'prop',price:120,rent:24,color:'#81d4fa'},
+{n:'PENJARA / BESUK',t:'jail'},{n:'MALANG',t:'prop',price:140,rent:28,color:'#f48fb1'},{n:'PERUSAHAAN LISTRIK',t:'utility',price:150,rent:30},{n:'SURABAYA',t:'prop',price:140,rent:28,color:'#f48fb1'},{n:'SIDOARJO',t:'prop',price:160,rent:32,color:'#f48fb1'},{n:'STASIUN TUGU',t:'station',price:200,rent:50},{n:'DENPASAR',t:'prop',price:180,rent:36,color:'#ff9800'},{n:'DANA UMUM',t:'community'},{n:'KUTA',t:'prop',price:180,rent:36,color:'#ff9800'},{n:'UBUD',t:'prop',price:200,rent:40,color:'#ff9800'},
+{n:'PARKIR GRATIS',t:'parking'},{n:'MEDAN',t:'prop',price:220,rent:44,color:'#ef5350'},{n:'KESEMPATAN',t:'chance'},{n:'PADANG',t:'prop',price:220,rent:44,color:'#ef5350'},{n:'PALEMBANG',t:'prop',price:240,rent:48,color:'#ef5350'},{n:'STASIUN MEDAN',t:'station',price:200,rent:50},{n:'MAKASSAR',t:'prop',price:260,rent:52,color:'#ffeb3b'},{n:'MANADO',t:'prop',price:260,rent:52,color:'#ffeb3b'},{n:'PERUSAHAAN AIR',t:'utility',price:150,rent:30},{n:'BALIKPAPAN',t:'prop',price:280,rent:56,color:'#ffeb3b'},
+{n:'MASUK PENJARA',t:'gotojail'},{n:'PONTIANAK',t:'prop',price:300,rent:60,color:'#66bb6a'},{n:'JAYAPURA',t:'prop',price:300,rent:60,color:'#66bb6a'},{n:'DANA UMUM',t:'community'},{n:'AMBON',t:'prop',price:320,rent:64,color:'#66bb6a'},{n:'STASIUN KOTA',t:'station',price:200,rent:50},{n:'KESEMPATAN',t:'chance'},{n:'JAKARTA PUSAT',t:'prop',price:350,rent:70,color:'#5c6bc0'},{n:'PAJAK MEWAH',t:'tax',price:300},{n:'JAKARTA SELATAN',t:'prop',price:400,rent:80,color:'#5c6bc0'}
+];
 let colors=['#d32f2f','#1976d2','#f9a825','#2e7d32'];
 let emojis=['🔴','🔵','🟡','🟢'];
-
-let truths=[
-"Kapan pertama kali kamu ngerasa jatuh cinta sama aku?",
-"Bagian mana dari aku yang paling kamu suka liat?",
-"Hal apa yang aku lakuin yang bikin kamu langsung salting?",
-"Pernah mimpiin aku yang bikin kamu deg-degan? Ceritain dikit.",
-"Kalau aku lagi ngambek, cara apa yang paling ampuh buat bikin aku baikan?",
-"Apa momen paling romantis yang pernah kita rasain bareng?",
-"Hal apa yang belum pernah kamu bilang ke aku, tapi pengen banget kamu bilang?",
-"Kamu lebih suka aku peluk dari belakang atau aku gandeng tangan kamu?",
-"Apa hal kecil yang aku lakuin yang bikin kamu ngerasa paling disayang?",
-"Kalau bisa ngulang malam pertama kita, kamu mau ngulang di mana?",
-"Apa yang bikin kamu paling kangen kalau kita lagi jauh-jauhan?",
-"Jujur ya, pernah cemburu buta sama aku? Gara-gara apa?",
+let chances=[
+{t:'Kamu menang lomba 17-an! Dapat Rp 200',m:200},{t:'Bayar denda tilang Rp 100',m:-100},{t:'Maju 3 langkah ke depan!',move:3},{t:'Kamu dapat THR! Dapat Rp 150',m:150},{t:'Motor kamu mogok, bayar bengkel Rp 80',m:-80},{t:'Masuk Penjara! Ketangkap razia',jail:true},{t:'Dapat kartu Bebas Penjara!',free:true},{t:'Bayar listrik Rp 120',m:-120}
 ];
-let dares=[
-"Peluk aku dari belakang, 30 detik. Jangan lepas ya.",
-"Bisikin di telinga aku: 'Malam ini kamu milik aku ya'",
-"Cium kening aku, terus tatap mata aku 10 detik tanpa ketawa.",
-"Pijitin pundak aku 1 menit, sambil gombalin aku.",
-"Suapin aku, tapi suapinnya pake cara mesra ya.",
-"Pegang tangan aku terus sampe giliran berikutnya.",
-"Bilang 3 hal yang kamu suka dari aku, sambil liat mata aku.",
-"Cium tangan aku, terus bilang 'Makasih udah jadi milik aku'.",
-"Peluk aku kayak di drama Korea, yang lama ya.",
-"Tulis di chat: 'Sayang, nanti malem kita quality time berdua ya'",
-"Dansa berdua 1 lagu, tanpa musik juga boleh, yang penting mesra.",
-"Kasih kecupan di pipi aku, terus bilang 'Kamu cantik / ganteng banget malam ini'.",
+let communities=[
+{t:'Dapat arisan! Dapat Rp 180',m:180},{t:'Bayar iuran RT Rp 50',m:-50},{t:'Kamu ulang tahun! Semua kasih Rp 30',m:90},{t:'Bayar BPJS Rp 100',m:-100},{t:'Maju ke START! Dapat Rp 200',go:true},{t:'Bantu korban banjir, bayar Rp 60',m:-60}
 ];
-
-function playDiceSound(){
-  if(!suaraOn) return;
-  try{
-    let ctx=new (window.AudioContext||window.webkitAudioContext)();
-    for(let i=0;i<6;i++){
-      setTimeout(()=>{
-        let o=ctx.createOscillator(), g=ctx.createGain();
-        o.type='square'; o.frequency.value=200+Math.random()*800;
-        g.gain.value=0.12; o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.08);
-      }, i*90);
-    }
-    setTimeout(()=>{ let o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=880; g.gain.value=0.2; o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.3); }, 600);
-  }catch(e){}
-}
-function toggleSuara(){ suaraOn=!suaraOn; document.getElementById('btnSuara').innerText = suaraOn ? '🔊 Suara: ON' : '🔇 Suara: OFF'; }
 function buatKode(){return Math.random().toString(36).substring(2,6).toUpperCase();}
 function log(t){let l=document.getElementById('log'); l.innerHTML='<div>'+t+'</div>'+l.innerHTML;}
-function showTruthOrDare(pos, nama){
-  let isTruth = Math.random()>0.5;
-  let arr = isTruth ? truths : dares;
-  let teks = arr[Math.floor(Math.random()*arr.length)];
-  document.getElementById('modalType').innerText = isTruth ? 'TRUTH 💖' : 'DARE 🔥';
-  document.getElementById('modalType').style.background = isTruth ? '#2e7d32' : '#d32f2f';
-  document.getElementById('modalTitle').innerText = nama+' berhenti di angka '+pos+'!';
-  document.getElementById('modalText').innerText = teks;
-  document.getElementById('modal').classList.remove('hidden');
-}
+function showModal(type,title,text,btns){ document.getElementById('modalType').innerText=type; document.getElementById('modalTitle').innerText=title; document.getElementById('modalText').innerText=text; document.getElementById('modalBtns').innerHTML=btns||'<button class="btn-host" onclick="tutupModal()">OK, LANJUT!</button>'; document.getElementById('modal').classList.remove('hidden'); }
 function tutupModal(){ document.getElementById('modal').classList.add('hidden'); }
-
-function buatRoom(){
-  myName=document.getElementById('nama').value||'Player 1'; isHost=true; myIndex=0;
-  players[0]={name:myName,pos:0}; playerCount=1;
-  let code=buatKode();
-  document.getElementById('menu').classList.add('hidden');
-  document.getElementById('lobby').classList.remove('hidden');
-  document.getElementById('roomInfo').innerText='KODE: '+code;
-  document.getElementById('btnStart').classList.remove('hidden');
-  peer=new Peer('ularromantis-'+code);
-  peer.on('error', (err)=>{
-    if(err.type==='unavailable-id'){
-      alert('Kode room bentrok, coba buat room baru lagi ya!');
-      location.reload();
-    }
-  });
-  peer.on('connection', c=>{
-    let assignedIdx = -1;
-    c.on('data', d=>{
-      if(d.type=='join'){
-        if(playerCount>=4){ c.send({type:'full'}); return; }
-        if(assignedIdx!==-1) return;
-        assignedIdx=playerCount; playerCount++;
-        players[assignedIdx]={name:d.name,pos:0};
-        c.send({type:'assign',index:assignedIdx});
-        broadcast({type:'update',players:players,playerCount:playerCount,currentTurn:currentTurn});
-        updateLobby();
-      }
-      if(d.type=='move'){ handleMove(d); }
-      if(d.type=='restart'){ broadcast({type:'restart'}); resetGame(); }
-    });
-    c.on('open', ()=>{
-      if(playerCount>=4){ c.send({type:'full'}); return; }
-      if(!conns.includes(c)) conns.push(c);
-    });
-  });
-  updateLobby();
-}
-function gabungRoom(){
-  let code=document.getElementById('joinCode').value.trim().toUpperCase();
-  myName=document.getElementById('nama').value||'Kamu';
-  if(!code) return alert('Isi kode dulu ya!');
-  isHost=false;
-  document.getElementById('menu').classList.add('hidden');
-  document.getElementById('lobby').classList.remove('hidden');
-  document.getElementById('roomInfo').innerText='GABUNG: '+code;
-  peer=new Peer();
-  peer.on('open', ()=>{
-    myConn=peer.connect('ularromantis-'+code);
-    myConn.on('open', ()=> myConn.send({type:'join',name:myName}));
-    myConn.on('data', d=>{
-      if(d.type=='assign'){ myIndex=d.index; }
-      if(d.type=='update'){ players=d.players; playerCount=d.playerCount; currentTurn=d.currentTurn; updateLobby(); if(sudahMulai) render(); }
-      if(d.type=='start'){ sudahMulai=true; document.getElementById('lobby').classList.add('hidden'); document.getElementById('game').classList.remove('hidden'); render(); updateUI(); log('Game dimulai! '+players[0].name+' jalan duluan 💖'); }
-      if(d.type=='moveResult'){ players=d.players; currentTurn=d.currentTurn; gameOver=d.gameOver; render(); updateUI(); if(d.lastEvent) log(d.lastEvent); if(d.showTod) showTruthOrDare(d.pos, d.nama); if(gameOver) document.getElementById('status').innerText='🎉 '+d.winner+' MENANG! 💖'; }
-      if(d.type=='restart'){ resetGame(); }
-      if(d.type=='full'){ alert('Room penuh! Max 4 orang'); location.reload(); }
-    });
-  });
-  peer.on('error', ()=>alert('Room nggak ketemu!'));
-}
-function broadcast(data){ conns.forEach(c=>{ try{c.send(data)}catch(e){} }); }
-function updateLobby(){
-  document.getElementById('count').innerText=playerCount+'/4';
-  document.getElementById('playerList').innerHTML=players.slice(0,playerCount).map((p,i)=>`<div style="background:#fff3cd;padding:8px;border-radius:8px;margin-top:6px;border:1px solid #d9b86a;color:#4a2c14;text-align:left">${emojis[i]} Player ${i+1}: ${p.name} ${i==myIndex?'(Kamu)':''}</div>`).join('');
-}
-function mulaiGame(){
-  if(playerCount<2) return alert('Minimal 2 orang! Ajak temen kamu dulu!');
-  sudahMulai=true; currentTurn=0; gameOver=false;
-  document.getElementById('lobby').classList.add('hidden');
-  document.getElementById('game').classList.remove('hidden');
-  broadcast({type:'start'}); broadcast({type:'update',players:players,playerCount:playerCount,currentTurn:currentTurn});
-  render(); updateUI(); log('Game dimulai! '+players[0].name+' jalan duluan 💖');
-}
+function posToRC(pos){ if(pos<=10) return {r:11,c:11-pos}; if(pos<=19) return {r:11-(pos-10),c:1}; if(pos<=30) return {r:1,c:pos-19}; return {r:pos-29,c:11}; }
 function render(){
-  let b=document.getElementById('board'); b.innerHTML='';
-  for(let row=9; row>=0; row--){
-    let cols=[]; for(let c=0;c<10;c++) cols.push(row*10+c+1);
-    if(row%2==1) cols.reverse();
-    cols.forEach(n=>{
-      let div=document.createElement('div'); let cls='cell'; if(ular[n]) cls+=' snake'; if(tangga[n]) cls+=' ladder';
-      div.className=cls;
-      let sub = ular[n] ? 'ULAR ↓ '+ular[n] : tangga[n] ? 'TANGGA ↑ '+tangga[n] : '';
-      let emoji = ular[n] ? '🐍' : tangga[n] ? '🪜' : '';
-      div.innerHTML=`<span class="num">${n}</span><span class="emoji">${emoji}</span><span class="sub">${sub}</span>`;
-      players.slice(0,playerCount).forEach((p,i)=>{
-        if(p.pos==n){
-          let t=document.createElement('div'); t.className='token'; t.style.background=colors[i]; t.style.top=(i<2?'2px':'auto'); t.style.bottom=(i>=2?'2px':'auto'); t.style.left=(i%2==0?'2px':'auto'); t.style.right=(i%2==1?'2px':'auto'); t.innerText=(i+1); div.appendChild(t);
-        }
-      });
-      b.appendChild(div);
-    });
-  }
-  document.getElementById('players').innerHTML=players.slice(0,playerCount).map((p,i)=>`<div class="player ${i==currentTurn?'active':''}">${emojis[i]} ${p.name}<br><b>Pos: ${p.pos}</b> ${i==myIndex?'(Kamu)':''}</div>`).join('');
+ let b=document.getElementById('board'); b.innerHTML='';
+ for(let i=0;i<121;i++){ let d=document.createElement('div'); if(i>=22 && i<99 && Math.floor(i/11)>1 && Math.floor(i/11)<10 && (i%11)>1 && (i%11)<10){} b.appendChild(d); }
+ // center
+ let cen=document.createElement('div'); cen.className='center'; cen.innerHTML='<h2>MONOPOLY</h2><p>INDONESIA 🇮🇩</p><p style="margin-top:10px">💰 Rp 1.500 Modal Awal</p><p>🎲 Kembar = Jalan Lagi</p>'; b.appendChild(cen);
+ tiles.forEach((t,idx)=>{
+   let rc=posToRC(idx); let div=document.createElement('div'); div.className='tile'; div.style.gridColumn=rc.c; div.style.gridRow=rc.r;
+   let owner = players.find(p=>p.props && p.props.includes(idx));
+   let ownerTxt = owner? 'Milik: '+owner.name : (t.price? 'Rp '+t.price : '');
+   let bar = t.color? `<div class="colorbar" style="background:${t.color}"></div>` : `<div style="height:6px"></div>`;
+   let house = ''; let pOwn = players.find(p=>p.props && p.props.includes(idx)); if(pOwn && pOwn.houses && pOwn.houses[idx]) house=' 🏠x'+pOwn.houses[idx];
+   div.innerHTML=bar+`<div class="tname">${idx} ${t.n}${house}</div><div class="tprice">${ownerTxt}</div>`;
+   players.forEach((p,pi)=>{ if(p.pos==idx && !p.bangkrut){ let tok=document.createElement('div'); tok.className='token'; tok.style.background=colors[pi]; tok.style.left=(pi%2==0?'2px':'auto'); tok.style.right=(pi%2==1?'2px':'auto'); tok.style.bottom=(pi<2?'2px':'14px'); tok.innerText=pi+1; div.appendChild(tok); } });
+   b.appendChild(div);
+ });
+ document.getElementById('players').innerHTML=players.map((p,i)=>`<div class="player ${i==currentTurn?'active':''}">${emojis[i]} ${p.name} ${i==myIndex?'(Kamu)':''}<br><b>Rp ${p.money}</b> • Pos: ${tiles[p.pos].n}<br>Properti: ${p.props?p.props.length:0} ${p.jail?'🚨 PENJARA':''} ${p.bangkrut?'💀 BANGKRUT':''}</div>`).join('');
 }
 function updateUI(){
-  if(gameOver) return;
-  let isMyTurn = currentTurn==myIndex;
-  document.getElementById('status').innerText = isMyTurn ? '🎯 GILIRAN KAMU! ('+players[myIndex].name+') LEMPAR!' : '⏳ Giliran '+players[currentTurn].name+'...';
-  document.getElementById('btnDice').disabled=!isMyTurn;
-  document.getElementById('btnDice').style.opacity=isMyTurn?1:0.4;
+ if(gameOver) return;
+ let isMyTurn = currentTurn==myIndex;
+ document.getElementById('status').innerText = isMyTurn ? '🎯 GILIRAN KAMU! ('+players[myIndex].name+')' : '⏳ Giliran '+players[currentTurn].name+'...';
+ document.getElementById('btnDice').disabled=!isMyTurn;
+ document.getElementById('btnDice').style.opacity=isMyTurn?1:0.4;
 }
+function buatRoom(){
+ myName=document.getElementById('nama').value||'Player 1'; isHost=true; myIndex=0;
+ players=[{name:myName,pos:0,money:1500,props:[],houses:{},jail:false,bangkrut:false,free:0}]; playerCount=1;
+ let code=buatKode();
+ document.getElementById('menu').classList.add('hidden'); document.getElementById('lobby').classList.remove('hidden');
+ document.getElementById('roomInfo').innerText='KODE: '+code; document.getElementById('btnStart').classList.remove('hidden');
+ peer=new Peer('monopolyindo-'+code);
+ peer.on('connection', c=>{
+   let assigned=-1;
+   c.on('data', d=>{
+     if(d.type=='join'){ if(playerCount>=4){c.send({type:'full'});return;} if(assigned!==-1) return; assigned=playerCount; playerCount++; players[assigned]={name:d.name,pos:0,money:1500,props:[],houses:{},jail:false,bangkrut:false,free:0}; c.send({type:'assign',index:assigned}); broadcast({type:'update',players:players,playerCount:playerCount,currentTurn:currentTurn}); updateLobby(); }
+     if(d.type=='move'){ handleMove(d); }
+     if(d.type=='buy'){ handleBuy(d.from, d.accept); }
+     if(d.type=='restart'){ broadcast({type:'restart'}); resetGame(); }
+     if(d.type=='build'){ handleBuild(d.from); }
+     if(d.type=='sell'){ handleSell(d.from); }
+   });
+   c.on('open', ()=>{ if(!conns.includes(c)) conns.push(c); });
+ });
+ updateLobby();
+}
+function gabungRoom(){
+ let code=document.getElementById('joinCode').value.trim().toUpperCase(); myName=document.getElementById('nama').value||'Kamu'; if(!code) return alert('Isi kode dulu ya!'); isHost=false;
+ document.getElementById('menu').classList.add('hidden'); document.getElementById('lobby').classList.remove('hidden'); document.getElementById('roomInfo').innerText='GABUNG: '+code;
+ peer=new Peer(); peer.on('open', ()=>{ myConn=peer.connect('monopolyindo-'+code); myConn.on('open', ()=>myConn.send({type:'join',name:myName})); myConn.on('data', d=>{ if(d.type=='assign') myIndex=d.index; if(d.type=='update'){players=d.players; playerCount=d.playerCount; currentTurn=d.currentTurn; updateLobby(); if(sudahMulai) render();} if(d.type=='start'){ sudahMulai=true; document.getElementById('lobby').classList.add('hidden'); document.getElementById('game').classList.remove('hidden'); render(); updateUI(); log('Game dimulai!'); } if(d.type=='moveResult'){ players=d.players; currentTurn=d.currentTurn; gameOver=d.gameOver; render(); updateUI(); if(d.lastEvent) log(d.lastEvent); if(d.askBuy) askBuyLocal(d.pos); if(d.card) showModal('🎲 KARTU', 'Kamu dapat kartu!', d.card); if(d.winner) showModal('🏆 MENANG','🎉 '+d.winner+' MENANG!','Kamu jadi Sultan Indonesia!'); } if(d.type=='restart') resetGame(); if(d.type=='full'){alert('Room penuh!'); location.reload();} }); }); peer.on('error', ()=>alert('Room nggak ketemu!'));
+}
+function broadcast(data){ conns.forEach(c=>{ try{c.send(data)}catch(e){} }); }
+function updateLobby(){ document.getElementById('count').innerText=playerCount+'/4'; document.getElementById('playerList').innerHTML=players.slice(0,playerCount).map((p,i)=>`<div style="background:#fff3cd;padding:8px;border-radius:8px;margin-top:6px">${emojis[i]} Player ${i+1}: ${p.name} ${i==myIndex?'(Kamu)':''}</div>`).join(''); }
+function mulaiGame(){ if(playerCount<2) return alert('Minimal 2 orang!'); sudahMulai=true; currentTurn=0; gameOver=false; document.getElementById('lobby').classList.add('hidden'); document.getElementById('game').classList.remove('hidden'); broadcast({type:'start'}); broadcast({type:'update',players:players,playerCount:playerCount,currentTurn:currentTurn}); render(); updateUI(); log('Game dimulai! '+players[0].name+' jalan duluan'); }
 function lemparDadu(){
-  if(currentTurn!=myIndex||gameOver) return;
-  playDiceSound();
-  document.getElementById('dice').style.animationPlayState='running';
-  setTimeout(()=>{
-    document.getElementById('dice').style.animationPlayState='paused';
-    let dadu=Math.floor(Math.random()*6)+1;
-    let diceEmojis=['','⚀','⚁','⚂','⚃','⚄','⚅'];
-    document.getElementById('dice').innerText=diceEmojis[dadu];
-    if(isHost) handleMove({pos:players[myIndex].pos, dice:dadu, from:myIndex});
-    else myConn.send({type:'move', dice:dadu, from:myIndex, pos:players[myIndex].pos});
-  }, 600);
+ if(currentTurn!=myIndex||gameOver) return;
+ let d1=Math.floor(Math.random()*6)+1, d2=Math.floor(Math.random()*6)+1;
+ let em=['','⚀','⚁','⚂','⚃','⚄','⚅']; document.getElementById('dice').innerText=em[d1]+' '+em[d2]+' = '+(d1+d2);
+ if(isHost) handleMove({dice:d1+d2, from:myIndex, double:d1==d2}); else myConn.send({type:'move', dice:d1+d2, from:myIndex, double:d1==d2});
 }
 function handleMove(d){
-  if(!isHost) return;
-  let idx=d.from;
-  let target=players[idx].pos+d.dice;
-  let event='';
-  let overshoot=false;
-  if(target>100){ event=players[idx].name+' lempar '+d.dice+' tapi kelebihan! Tetep di '+players[idx].pos; overshoot=true; }
-  else{
-    if(ular[target]){ event=players[idx].name+' lempar '+d.dice+' → '+target+' 🐍 KENA ULAR! Turun ke '+ular[target]; target=ular[target]; }
-    else if(tangga[target]){ event=players[idx].name+' lempar '+d.dice+' → '+target+' 🪜 NAIK TANGGA! Naik ke '+tangga[target]; target=tangga[target]; }
-    else event=players[idx].name+' lempar '+d.dice+' → ke '+target;
-    players[idx].pos=target;
-  }
-  let win = players[idx].pos==100;
-  if(win) gameOver=true;
-  let showTod = !win && !overshoot;
-  if(!win) currentTurn=(currentTurn+1)%playerCount;
-  broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, winner: win?players[idx].name:'', lastEvent:event, showTod:showTod, pos:players[idx].pos, nama:players[idx].name});
-  log(event);
-  if(win) document.getElementById('status').innerText='🎉 '+players[idx].name+' MENANG! 💖';
-  if(showTod) showTruthOrDare(players[idx].pos, players[idx].name);
-  render(); updateUI();
+ if(!isHost) return; let idx=d.from; let p=players[idx]; if(p.bangkrut){ nextTurn(); return; }
+ if(p.jail){ if(d.double){ p.jail=false; log(p.name+' keluar penjara karena dadu kembar!'); } else { log(p.name+' masih di penjara, giliran hangus'); nextTurn(); sync('Masih di penjara'); return; } }
+ let old=p.pos; let target=(old+d.dice)%40; let lewatStart = target<old; if(lewatStart){ p.money+=200; log(p.name+' lewat START, dapat Rp 200'); }
+ p.pos=target; let tile=tiles[target]; let event=p.name+' lempar '+d.dice+' → '+tile.n; let askBuy=false; let cardTxt='';
+ if(tile.t=='prop'||tile.t=='station'||tile.t=='utility'){
+   let ownerIdx = players.findIndex(pl=>pl.props.includes(target));
+   if(ownerIdx==-1){ askBuy=true; pendingBuy=target; event+=' (Belum ada pemilik)'; }
+   else if(ownerIdx!=idx){ let rent=tile.rent||50; if(tile.t=='station') rent=50*players[ownerIdx].props.filter(x=>tiles[x].t=='station').length; let houses = players[ownerIdx].houses[target]||0; if(houses) rent*= (houses+1); if(p.money<rent){ p.bangkrut=true; p.props.forEach(x=>{ let oi=players.findIndex(pl=>pl.props.includes(x)); }); p.props=[]; event+=' 💀 BANGKRUT! Tidak bisa bayar sewa Rp '+rent; } else { p.money-=rent; players[ownerIdx].money+=rent; event+=' 💸 Bayar sewa Rp '+rent+' ke '+players[ownerIdx].name; } }
+   else event+=' (Milik kamu sendiri)';
+ } else if(tile.t=='tax'){ p.money-=tile.price; event+=' 💸 Bayar pajak Rp '+tile.price; }
+ else if(tile.t=='chance'){ let c=chances[Math.floor(Math.random()*chances.length)]; cardTxt=c.t; if(c.m) p.money+=c.m; if(c.move) p.pos=(p.pos+c.move)%40; if(c.jail) p.jail=true; if(c.free) p.free++; if(c.go){p.pos=0; p.money+=200;} event+=' 🎲 KESEMPATAN: '+c.t; }
+ else if(tile.t=='community'){ let c=communities[Math.floor(Math.random()*communities.length)]; cardTxt=c.t; if(c.m) p.money+=c.m; if(c.go){p.pos=0; p.money+=200;} event+=' 💌 DANA UMUM: '+c.t; }
+ else if(tile.t=='gotojail'){ p.pos=10; p.jail=true; event+=' 🚨 MASUK PENJARA!'; }
+ else if(tile.t=='parking'){ p.money+=100; event+=' 🅿️ Parkir Gratis, dapat Rp 100'; }
+ if(p.money<0){ p.bangkrut=true; p.props=[]; event+=' 💀 BANGKRUT!'; }
+ let alive = players.filter(x=>!x.bangkrut); if(alive.length==1){ gameOver=true; }
+ let keepTurn = d.double && !gameOver;
+ if(!keepTurn && !askBuy) currentTurn=(currentTurn+1)%playerCount; if(gameOver) currentTurn=idx;
+ // kalau askBuy, jangan pindah giliran dulu, tunggu beli / lewati
+ if(askBuy){ broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, winner:gameOver?alive[0].name:'', lastEvent:event, askBuy:true, pos:target, card:cardTxt}); log(event); render(); updateUI(); askBuyLocal(target); return; }
+ broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, winner:gameOver?alive[0].name:'', lastEvent:event, askBuy:false, card:cardTxt}); log(event); render(); updateUI(); if(gameOver) showModal('🏆 MENANG','🎉 '+alive[0].name+' MENANG!','Kamu jadi Sultan Indonesia!');
 }
-function mintaRestart(){
-  if(isHost){ resetGame(); broadcast({type:'restart'}); }
-  else if(myConn) myConn.send({type:'restart'});
+function nextTurn(){ currentTurn=(currentTurn+1)%playerCount; }
+function sync(ev){ broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, lastEvent:ev, askBuy:false}); render(); updateUI(); }
+function askBuyLocal(pos){
+ let tile=tiles[pos]; if(currentTurn!=myIndex && !isHost && pendingBuy!=pos){} 
+ // hanya yang jalan yang ditanya
+ if(players[currentTurn] && currentTurn==myIndex){
+   showModal('🏠 BELI TANAH?', tile.n+' - Rp '+tile.price, 'Sewa: Rp '+tile.rent+' • Uang kamu: Rp '+players[myIndex].money+'\nMau beli?', `<button class="btn-host" onclick="jawabBeli(true)">💰 BELI</button><button class="btn-grey" onclick="jawabBeli(false)">LEWATI</button>`);
+ }
 }
-function resetGame(){
-  players.forEach(p=>p.pos=0); currentTurn=0; gameOver=false; document.getElementById('dice').innerText='🎲'; document.getElementById('log').innerHTML=''; render(); updateUI(); log('Game diulang! 💖');
+function jawabBeli(accept){
+ tutupModal(); if(isHost) handleBuy(myIndex, accept); else myConn.send({type:'buy', from:myIndex, accept:accept});
 }
+function handleBuy(idx, accept){
+ if(!isHost) return; let p=players[idx]; let pos=p.pos; let tile=tiles[pos];
+ if(accept && p.money>=tile.price){ p.money-=tile.price; p.props.push(pos); log(p.name+' BELI '+tile.n+' Rp '+tile.price); } else if(accept){ log(p.name+' gagal beli, uang kurang'); } else log(p.name+' lewati '+tile.n);
+ currentTurn=(currentTurn+1)%playerCount;
+ broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, lastEvent:'', askBuy:false}); render(); updateUI();
+}
+function bangunRumah(){ if(currentTurn!=myIndex) return alert('Bukan giliran kamu!'); if(isHost) handleBuild(myIndex); else myConn.send({type:'build', from:myIndex}); }
+function handleBuild(idx){
+ if(!isHost) return; let p=players[idx]; if(!p.props.length) { showModal('🏠 GAGAL','Belum punya tanah','Beli tanah dulu ya!'); return; }
+ let pos=p.props[0]; if(p.money<100){ log(p.name+' gagal bangun, uang kurang'); } else { p.money-=100; p.houses[pos]=(p.houses[pos]||0)+1; log(p.name+' bangun rumah di '+tiles[pos].n+' (sewa naik!)'); }
+ broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, lastEvent:'', askBuy:false}); render(); updateUI();
+}
+function jualProperti(){ if(currentTurn!=myIndex) return alert('Bukan giliran kamu!'); if(isHost) handleSell(myIndex); else myConn.send({type:'sell', from:myIndex}); }
+function handleSell(idx){
+ if(!isHost) return; let p=players[idx]; if(!p.props.length) return; let pos=p.props.pop(); let harga=Math.floor(tiles[pos].price*0.8); p.money+=harga; log(p.name+' jual '+tiles[pos].n+' dapat Rp '+harga); broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, lastEvent:'', askBuy:false}); render(); updateUI();
+}
+function mintaRestart(){ if(isHost){ resetGame(); broadcast({type:'restart'}); } else if(myConn) myConn.send({type:'restart'}); }
+function resetGame(){ players.forEach(p=>{p.pos=0; p.money=1500; p.props=[]; p.houses={}; p.jail=false; p.bangkrut=false; p.free=0;}); currentTurn=0; gameOver=false; document.getElementById('dice').innerText='🎲 🎲'; document.getElementById('log').innerHTML=''; if(sudahMulai){render(); updateUI();} log('Game diulang! 💖'); }
 </script>
 </body>
 </html>
