@@ -96,7 +96,7 @@ button:active{transform:translateY(2px)}button:disabled{opacity:.4}
 <script>
 let peer,conns=[],myConn=null,isHost=false,myIndex=0,myName='Kamu',myToken='🚗';
 let players=[],playerCount=1,currentTurn=0,gameOver=false,sudahMulai=false,suaraOn=true;
-let joinRetry=0, joinCodeGlobal='', joinTimer=null, isRolling=false, buyLock=false, jailLock=false, rollTimeout=null, hostAliveTimer=null, lastHostPing=Date.now();
+let joinRetry=0, joinCodeGlobal='', joinTimer=null, isRolling=false, buyLock=false, jailLock=false, rollTimeout=null, hostAliveTimer=null, lastHostPing=Date.now(), pingCheckTimer=null, hostCodeGlobal='';
 function pilihToken(t,el){myToken=t; document.querySelectorAll('.tokenPick button').forEach(b=>b.style.outline='none'); el.style.outline='3px solid #d32f2f';}
 function fmt(n){return 'Rp '+(Number(n)||0).toLocaleString('id-ID');}
 function playSound(type){
@@ -152,13 +152,12 @@ function updateUI(){
  let isMyTurn=currentTurn==myIndex; document.getElementById('status').innerText=isMyTurn? '🎯 GILIRAN KAMU! ('+players[myIndex].name+') LEMPAR!':'⏳ Giliran '+(players[currentTurn]?players[currentTurn].name:'...')+'...'; document.getElementById('btnDice').disabled=!isMyTurn || isRolling;
 }
 function startHostHeartbeat(){ if(hostAliveTimer) clearInterval(hostAliveTimer); hostAliveTimer=setInterval(()=>{ if(isHost) broadcast({type:'ping',t:Date.now()}); },5000); }
-function buatRoom(){
- myName=document.getElementById('nama').value.trim()||'Player 1'; isHost=true; myIndex=0;
- players=[{name:myName,pos:0,money:1500000,props:[],houses:{},jail:false,bangkrut:false,free:0,token:myToken,doubleCount:0,pendingDouble:false}]; playerCount=1;
- let code=buatKode(); document.getElementById('menu').classList.add('hidden'); document.getElementById('lobby').classList.remove('hidden'); document.getElementById('roomInfo').innerText='KODE: '+code; document.getElementById('btnStart').classList.remove('hidden');
+function setupHostPeer(code){
+ hostCodeGlobal=code;
+ if(peer){ try{peer.destroy();}catch(e){} }
  peer=new Peer('monopolyindo2-'+code);
  peer.on('error', (err)=>{
-  if(err.type=='unavailable-id'){ let nc=buatKode(); document.getElementById('roomInfo').innerText='KODE: '+nc+' (Kode lama bentrok, pakai kode baru ini!)'; try{peer.destroy();}catch(e){} peer=new Peer('monopolyindo2-'+nc); return; }
+  if(err.type=='unavailable-id'){ let nc=buatKode(); document.getElementById('roomInfo').innerText='KODE: '+nc+' (Kode lama bentrok, pakai kode baru ini!)'; setupHostPeer(nc); return; }
   alert('Kode room bentrok / koneksi gagal: '+err.type+'. Coba buat room baru lagi ya!');
  });
  peer.on('connection', c=>{
@@ -168,7 +167,8 @@ function buatRoom(){
    if(d.type=='join'){
     let namaJoin=(d.name||'').trim().toLowerCase();
     let existing=players.findIndex(p=>p.name.trim().toLowerCase()==namaJoin);
-    if(existing!==-1 && existing!==0){
+    if(existing!==-1){
+     if(existing===0){ c.send({type:'dupName'}); return; }
      assigned=existing; players[existing].token=d.token||players[existing].token;
      c.send({type:'assign',index:assigned}); c.send({type:'rejoin',index:assigned});
      broadcast({type:'update',players:players,playerCount:playerCount,currentTurn:currentTurn});
@@ -189,7 +189,12 @@ function buatRoom(){
   });
   c.on('close',()=>{ conns=conns.filter(x=>x!==c); });
  });
- startHostHeartbeat(); updateLobby();
+}
+function buatRoom(){
+ myName=document.getElementById('nama').value.trim()||'Player 1'; isHost=true; myIndex=0;
+ players=[{name:myName,pos:0,money:1500000,props:[],houses:{},jail:false,bangkrut:false,free:0,token:myToken,doubleCount:0,pendingDouble:false}]; playerCount=1;
+ let code=buatKode(); document.getElementById('menu').classList.add('hidden'); document.getElementById('lobby').classList.remove('hidden'); document.getElementById('roomInfo').innerText='KODE: '+code; document.getElementById('btnStart').classList.remove('hidden');
+ setupHostPeer(code); startHostHeartbeat(); updateLobby();
 }
 function gabungRoom(){
  let code=document.getElementById('joinCode').value.trim().toUpperCase(); myName=document.getElementById('nama').value.trim()||'Kamu'; if(!code) return alert('Isi kode dulu ya!'); isHost=false; joinCodeGlobal=code; joinRetry=0;
@@ -199,11 +204,15 @@ function gabungRoom(){
 function cobaJoin(){
  if(peer){ try{peer.destroy();}catch(e){} peer=null; myConn=null; }
  if(joinTimer) clearTimeout(joinTimer);
+ if(pingCheckTimer) clearInterval(pingCheckTimer);
  peer=new Peer();
  peer.on('open', ()=>{
   myConn=peer.connect('monopolyindo2-'+joinCodeGlobal,{reliable:true});
   if(!myConn) return;
-  myConn.on('open', ()=>{ joinRetry=0; lastHostPing=Date.now(); document.getElementById('roomInfo').innerText='GABUNG: '+joinCodeGlobal+' (Terhubung!)'; try{myConn.send({type:'join',name:myName,token:myToken});}catch(e){} });
+  myConn.on('open', ()=>{ joinRetry=0; lastHostPing=Date.now(); document.getElementById('roomInfo').innerText='GABUNG: '+joinCodeGlobal+' (Terhubung!)'; try{myConn.send({type:'join',name:myName,token:myToken});}catch(e){} 
+   if(pingCheckTimer) clearInterval(pingCheckTimer);
+   pingCheckTimer=setInterval(()=>{ if(!isHost && sudahMulai && Date.now()-lastHostPing>15000){ clearInterval(pingCheckTimer); showModal('⚠️ HOST HILANG','Host tidak merespon 15 detik','Host mungkin keluar / sinyal putus. Bikin room baru ya!','<button class="btn-host" onclick="location.reload()">🔄 BIKIN ROOM BARU</button>'); } },5000);
+  });
   myConn.on('close', ()=>{
    if(sudahMulai){ showModal('⚠️ HOST KELUAR','Host keluar / koneksi putus','Game tidak bisa lanjut karena Host adalah server-nya. Bikin room baru ya!','<button class="btn-host" onclick="location.reload()">🔄 BIKIN ROOM BARU</button>'); return; }
    if(joinRetry<3){ joinRetry++; joinTimer=setTimeout(cobaJoin,1500); }
@@ -211,6 +220,7 @@ function cobaJoin(){
   myConn.on('data', d=>{
    if(d.type=='ping'){ lastHostPing=Date.now(); return; }
    if(d.type=='assign') myIndex=d.index;
+   if(d.type=='dupName'){ alert('Nama "'+myName+'" sudah dipakai Host / pemain lain! Ganti nama lain ya, harus beda.'); location.reload(); return; }
    if(d.type=='rejoin'){ myIndex=d.index; sudahMulai=true; document.getElementById('lobby').classList.add('hidden'); document.getElementById('game').classList.remove('hidden'); log('Kamu balik lagi ke game!'); }
    if(d.type=='started'){ alert('Game sudah mulai! Kamu tidak bisa masuk di tengah game. Tunggu game selesai atau minta Host bikin room baru.'); location.reload(); return; }
    if(d.type=='update'){players=d.players;playerCount=d.playerCount;currentTurn=d.currentTurn;updateLobby(); if(sudahMulai) render();}
