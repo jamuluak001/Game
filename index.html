@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14231f">
+<title>Juragan Nusantara - Game Properti Online</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#14231f radial-gradient(circle at 50% 0,#2b473e,#14231f 70%) fixed;color:#f3ead6;min-height:100vh;padding-bottom:20px}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 12px;font-weight:700;background:#e9dfc6;color:#22160c;box-shadow:0 3px 0 #0006}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #0006}
+button:disabled{opacity:.35;cursor:not-allowed}
+.gold{background:linear-gradient(#f5d878,#c99a2e)}
+.red{background:#a8362b;color:#fff}
+.green{background:#2f7d55;color:#fff}
+input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #b9a77c;background:#fffaf0;color:#222}
+header{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:#0d1815f2;border-bottom:2px solid #c99a2e}
+header b{flex:1;font-family:Georgia,serif;letter-spacing:1px;color:#f5d878;font-size:14px;line-height:1.2}
+header button{padding:8px 10px;font-size:12px}
+.hidden{display:none!important}
+.panel{background:#f3ead6;color:#2a1d10;border-radius:12px;padding:14px;margin:10px;box-shadow:0 6px 18px #0007}
+.narrow{max-width:460px;margin:12px auto;width:calc(100% - 20px)}
+.panel h2{font-family:Georgia,serif;margin-bottom:8px}
+.panel label{display:block;font-weight:700;font-size:13px;margin:9px 0 4px}
+.row{display:flex;gap:8px;margin-top:9px}.row>*{flex:1;min-width:0}
+.hint{font-size:12px;opacity:.75;margin-top:8px;line-height:1.4}
+.code{font:800 34px monospace;letter-spacing:7px;text-align:center;background:#fff;border:2px dashed #9b7a2c;border-radius:10px;padding:10px;margin:8px 0}
+/* tata letak */
+#game{max-width:1150px;margin:auto}
+@media(min-width:880px){#game{display:grid;grid-template-columns:minmax(0,650px) minmax(0,1fr);align-items:start}}
+#turnBar{margin:8px;padding:9px 12px;border-radius:10px;background:#f5d878;color:#2a1d10;font-weight:800;text-align:center;font-size:14px}
+#turnBar.mine{animation:pulse 1.3s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px #f5d87866}}
+#boardWrap{overflow:auto;margin:0 6px;-webkit-overflow-scrolling:touch}
+#boardBox{width:100%;margin:auto;container-type:inline-size}
+#boardWrap.zoom #boardBox{width:760px}
+#board{position:relative;display:grid;grid-template-columns:1.35fr repeat(7,1fr) 1.35fr;grid-template-rows:1.35fr repeat(7,1fr) 1.35fr;width:100%;aspect-ratio:1;background:#5b3b1e;gap:.25cqw;padding:.8cqw;border-radius:1.5cqw;box-shadow:0 10px 30px #000a}
+.tile{position:relative;background:#f4ecd8;color:#24180c;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:1.6cqw;line-height:1.1;min-width:0;min-height:0;cursor:pointer;padding:.2cqw}
+.tile .band{width:calc(100% + .4cqw);height:2.4cqw;margin:-.2cqw -.2cqw auto;display:flex;align-items:center;justify-content:center;font-size:1.8cqw;flex:none}
+.tile .nm{font-weight:800;word-break:break-word;margin:auto 0}
+.tile .pr{font-size:1.4cqw;opacity:.8}
+.tile .ic{font-size:2.8cqw}
+.tile.corner{background:#e7d6ac;font-size:1.9cqw;font-weight:800}
+.tile .own{position:absolute;left:0;right:0;bottom:0;height:.9cqw}
+.tile.mort{filter:grayscale(1) brightness(.75)}
+.tile.flash{animation:flash .9s 2}
+@keyframes flash{50%{background:#ffd54a;transform:scale(1.08)}}
+#center{grid-area:2/2/9/9;background:#1e4d43 repeating-linear-gradient(45deg,#ffffff08 0 .8cqw,transparent .8cqw 1.6cqw);display:flex;flex-direction:column;align-items:center;justify-content:space-around;border:.4cqw double #d9b65a;padding:2cqw;min-width:0;min-height:0}
+.brand{text-align:center;font-family:Georgia,serif;color:#f5d878;text-shadow:0 .4cqw 0 #0007}
+.brand strong{display:block;font-size:7.5cqw;letter-spacing:.5cqw}
+.brand span{font-size:2.8cqw;letter-spacing:1.4cqw}
+.decks{display:flex;gap:6cqw}
+.deck{width:20cqw;height:13cqw;border-radius:1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 2.2cqw Georgia,serif;border:.4cqw solid #f4ecd8;box-shadow:.5cqw .5cqw 0 #f4ecd8aa,1cqw 1cqw 0 #0005;color:#fff}
+.deck i{font-style:normal;font-size:5cqw}
+#d1{background:#6b2f63}#d2{background:#1f5f7a}
+#diceArea{display:flex;gap:7cqw;perspective:90cqw;height:11cqw;align-items:center;--s:9cqw}
+.die{width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transition:transform .5s ease-out}
+.die.shake{animation:tumble .35s linear infinite}
+@keyframes tumble{0%{transform:rotateX(0) rotateY(0) translateY(0)}50%{transform:rotateX(180deg) rotateY(120deg) translateY(-3cqw)}100%{transform:rotateX(360deg) rotateY(360deg) translateY(0)}}
+.face{position:absolute;inset:0;background:linear-gradient(135deg,#fff,#d9d2c0);border:1px solid #8b8270;border-radius:18%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12%}
+.pip{width:70%;height:70%;border-radius:50%;background:#1b1b1b;align-self:center;justify-self:center;box-shadow:inset 0 1px 2px #000}
+#token-layer{position:absolute;inset:0;pointer-events:none}
+.tok{position:absolute;width:4.6cqw;height:4.6cqw;margin:-2.3cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.8cqw;background:radial-gradient(circle at 35% 30%,#fff,#b8bcc2 60%,#6d7178);border:.5cqw solid;box-shadow:0 .6cqw .8cqw #0009;transition:left .17s,top .17s,transform .17s;z-index:3}
+.tok.hop{transform:translateY(-1.8cqw) scale(1.2)}
+.tok.active{z-index:4;outline:.4cqw solid #ffe27a}
+/* kontrol */
+#side{min-width:0}
+#actions{position:sticky;bottom:0;z-index:20;background:#0d1815f2;border-top:2px solid #c99a2e;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#btnRoll{width:100%;font-size:21px;padding:14px;letter-spacing:1px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
+.grid4 button{font-size:11px;padding:10px 2px}
+#extra{display:flex;gap:6px;margin-top:7px}#extra:empty{display:none}#extra button{flex:1;font-size:12px}
+#status{font-size:12px;text-align:center;margin-bottom:6px;min-height:15px}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px}
+.pc{background:#f3ead6;color:#2a1d10;border-radius:10px;padding:8px;border-left:7px solid;min-width:0}
+.pc.turn{box-shadow:0 0 0 3px #f5d878}
+.pc.out{opacity:.45}
+.pc .n{font-weight:800;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pc .m{font:800 17px Georgia,serif}
+.pc small{display:block;font-size:11px}
+.dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px}.dots i{width:9px;height:12px;border-radius:2px}
+#wallet{display:flex;gap:8px;overflow-x:auto;padding:4px 8px 8px}
+.note{flex:none;width:112px;height:56px;border-radius:4px;position:relative;color:#1d241f;border:3px double #0007;background-image:repeating-radial-gradient(circle at 80% 50%,transparent 0 3px,#0000001c 3px 4px),linear-gradient(120deg,#ffffffaa,transparent 60%);box-shadow:0 3px 6px #0007;font-family:Georgia,serif}
+.note b{position:absolute;left:7px;bottom:3px;font-size:19px}
+.note u{position:absolute;left:7px;top:3px;font-size:7px;text-decoration:none;letter-spacing:1px}
+.note em{position:absolute;right:8px;top:11px;width:30px;height:30px;border-radius:50%;border:1px solid #0008;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px;background:#fff7}
+.note s{position:absolute;right:4px;bottom:1px;font-size:9px;text-decoration:none;font-weight:800}
+.fly{position:fixed;z-index:60;pointer-events:none;transition:all .75s cubic-bezier(.3,.7,.3,1)}
+#log{max-height:240px;overflow:auto;font-size:12px;line-height:1.5;list-style:none}
+#log li{border-bottom:1px solid #0002;padding:3px 0}
+/* modal */
+#modal{position:fixed;inset:0;background:#000b;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
+#sheet{width:100%;max-width:430px;max-height:86vh;overflow:auto;margin:0}
+.prop{border:1px solid #0003;border-left:9px solid;border-radius:8px;padding:8px;margin-top:8px;background:#fffaf0}
+.prop div:last-child{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.prop button{font-size:11px;padding:7px 8px}
+table{width:100%;font-size:13px;margin-top:8px;border-collapse:collapse}td{padding:3px 0;border-bottom:1px solid #0002}td+td{text-align:right}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:70;background:#111e;color:#fff;border:1px solid #f5d878;border-radius:10px;padding:10px 14px;font-size:13px;width:max-content;max-width:90vw;text-align:center;pointer-events:none}
+#cardPop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:45;width:260px;padding:20px;border-radius:14px;color:#fff;text-align:center;border:5px solid #f4ecd8;box-shadow:0 20px 50px #000c;animation:flip .5s}
+#cardPop b{display:block;font:800 20px Georgia,serif;margin-bottom:10px}
+@keyframes flip{from{transform:translate(-50%,-50%) rotateY(90deg) scale(.5)}}
+</style>
+</head>
+<body>
+<header>
+  <b>JURAGAN<br>NUSANTARA</b>
+  <button id="btnSound" aria-label="Suara">🔊</button>
+  <button id="btnZoom" aria-label="Perbesar papan">🔍</button>
+  <button class="green" id="btnAgain">MAIN LAGI</button>
+  <button class="red" id="btnExit">KELUAR</button>
+</header>
+
+<section id="menu" class="panel narrow">
+  <h2>Mulai bermain</h2>
+  <label for="inName">Nama kamu</label>
+  <input id="inName" maxlength="14" placeholder="Tulis namamu">
+  <label for="inToken">Bidak kamu</label>
+  <select id="inToken"></select>
+  <div class="row"><button class="gold" id="btnHost">BUAT ROOM ONLINE</button></div>
+  <label for="inCode">Gabung pakai kode room</label>
+  <div class="row"><input id="inCode" maxlength="5" placeholder="KODE" autocapitalize="characters" autocomplete="off"><button id="btnJoin">GABUNG</button></div>
+  <label for="inCount">Atau main bergantian di 1 HP</label>
+  <div class="row"><select id="inCount"><option value="2">2 pemain</option><option value="3">3 pemain</option><option value="4">4 pemain</option></select><button id="btnLocal">ATUR NAMA</button></div>
+  <p class="hint">Modal awal Rp1.500. Lewat MULAI dapat Rp200. Ketuk kotak di papan untuk lihat harga dan sewanya.</p>
+</section>
+
+<section id="localSetup" class="panel narrow hidden">
+  <h2>Nama pemain</h2>
+  <div id="localNames"></div>
+  <div class="row"><button id="btnBack">KEMBALI</button><button class="gold" id="btnLocalStart">MULAI</button></div>
+</section>
+
+<section id="lobby" class="panel narrow hidden">
+  <h2>Ruang tunggu</h2>
+  <p>Bagikan kode ini ke temanmu:</p>
+  <div class="code" id="roomCode">.....</div>
+  <div id="lobbyList"></div>
+  <div class="row"><button id="btnCopy">SALIN KODE</button><button class="gold" id="btnStart">MULAI GAME</button></div>
+  <p class="hint" id="lobbyHint"></p>
+</section>
+
+<main id="game" class="hidden">
+  <div>
+    <div id="turnBar"></div>
+    <div id="boardWrap"><div id="boardBox"><div id="board">
+      <div id="center">
+        <div class="brand"><strong>JURAGAN</strong><span>NUSANTARA</span></div>
+        <div id="diceArea"><div class="die"></div><div class="die"></div></div>
+        <div class="decks"><div class="deck" id="d1"><i>✦</i>KEJUTAN</div><div class="deck" id="d2"><i>❖</i>KAS WARGA</div></div>
+      </div>
+      <div id="token-layer"></div>
+    </div></div></div>
+  </div>
+  <div id="side">
+    <div class="players" id="players"></div>
+    <div id="wallet"></div>
+    <div class="panel"><h2>Log permainan</h2><ul id="log"></ul></div>
+  </div>
+</main>
+<div id="actions" class="hidden">
+  <div id="status"></div>
+  <button class="gold" id="btnRoll">LEMPAR DADU</button>
+  <div class="grid4">
+    <button class="green" id="btnBuy">BELI</button>
+    <button id="btnSkip">LEWATI</button>
+    <button id="btnBuild">BANGUN RUMAH</button>
+    <button id="btnMort">GADAI / JUAL</button>
+  </div>
+  <div id="extra"></div>
+</div>
+
+<div id="modal" class="hidden"><div class="panel" id="sheet"></div></div>
+<div id="cardPop" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+"use strict";
+/* ================= DATA ================= */
+const GROUPS=[
+ {c:"#3f8f8a",n:"Timur",h:50},{c:"#7b5aa6",n:"Kepulauan",h:50},{c:"#7d8c3a",n:"Sungai",h:100},
+ {c:"#b5603c",n:"Niaga",h:150},{c:"#3d5a98",n:"Wisata",h:150},{c:"#9c3566",n:"Metropolitan",h:200}];
+const city=(n,g,p,r)=>({t:"city",n,g,p,r});
+const sta=n=>({t:"sta",n,p:200,ic:"🚉"});
+const T=[
+ {t:"go",n:"MULAI",ic:"➜"},
+ city("Kupang",0,60,[4,20,60,170,310,450]),{t:"kas",n:"Kas Warga",ic:"❖"},
+ city("Ambon",0,70,[5,25,75,200,340,480]),city("Jayapura",0,80,[6,30,90,240,380,520]),
+ sta("Stasiun Gambir"),
+ city("Mataram",1,100,[6,30,90,270,400,550]),city("Manado",1,100,[6,30,90,270,400,550]),
+ {t:"jail",n:"PENJARA",ic:"⛓️"},
+ city("Pontianak",1,120,[8,40,100,300,450,600]),
+ {t:"util",n:"Listrik",p:150,ic:"💡"},
+ city("Padang",2,140,[10,50,150,450,625,750]),{t:"chance",n:"Kejutan",ic:"✦"},
+ city("Palembang",2,150,[11,55,160,475,650,800]),city("Banjarmasin",2,160,[12,60,180,500,700,900]),
+ {t:"tax",n:"Pajak",ic:"🧾",amt:150},
+ {t:"park",n:"PARKIR GRATIS",ic:"🅿️"},
+ city("Makassar",3,200,[16,80,220,600,800,1000]),sta("Stasiun Tugu"),
+ city("Medan",3,220,[18,90,250,700,875,1050]),{t:"kas",n:"Kas Warga",ic:"❖"},
+ city("Balikpapan",3,240,[20,100,300,750,925,1100]),
+ city("Semarang",4,260,[22,110,330,800,975,1150]),city("Malang",4,280,[24,120,360,850,1025,1200]),
+ {t:"gojail",n:"MASUK PENJARA",ic:"🚓"},
+ city("Denpasar",4,300,[26,130,390,900,1100,1275]),
+ {t:"util",n:"Air Bersih",p:150,ic:"🚰"},
+ city("Bandung",5,340,[30,160,460,1000,1200,1350]),{t:"chance",n:"Kejutan",ic:"✦"},
+ sta("Stasiun Gubeng"),
+ city("Surabaya",5,370,[35,175,500,1100,1300,1500]),city("Jakarta",5,400,[50,200,600,1400,1700,2000])
+];
+const N=T.length,JAIL=8,SALARY=200,FINE=50,START=1500;
+const TOKENS=[["🛺","Bajaj"],["⛵","Pinisi"],["🦎","Komodo"],["🐘","Gajah"],["🦜","Kakatua"],["🐅","Harimau"]];
+const PCOL=["#d33b2f","#1769c2","#1d8a4a","#c27c0e"];
+const CHANCE=[
+ {x:"Maju ke MULAI, ambil gajimu.",go:0},
+ {x:"Tugas dinas! Maju ke Jakarta.",go:31},
+ {x:"Liburan! Maju ke Denpasar.",go:25},
+ {x:"Maju ke stasiun terdekat.",near:1},
+ {x:"Mundur 3 langkah.",back:3},
+ {x:"Kamu kena tilang berat. Masuk penjara!",jail:1},
+ {x:"Surat bebas penjara. Simpan kartu ini.",free:1},
+ {x:"Menang lomba desain! Dapat Rp150.",m:150},
+ {x:"Denda ngebut Rp40.",m:-40},
+ {x:"Renovasi: bayar Rp25 per rumah, Rp100 per hotel.",rep:[25,100]}];
+const KAS=[
+ {x:"Bank salah hitung, kamu dapat Rp200.",m:200},
+ {x:"Bayar biaya dokter Rp50.",m:-50},
+ {x:"Arisan cair! Dapat Rp100.",m:100},
+ {x:"Bayar uang sekolah Rp100.",m:-100},
+ {x:"Dapat THR Rp120.",m:120},
+ {x:"Iuran kebersihan Rp30.",m:-30},
+ {x:"Pulang kampung. Maju ke MULAI.",go:0},
+ {x:"Surat bebas penjara. Simpan kartu ini.",free:1},
+ {x:"Kamu terjaring razia. Masuk penjara!",jail:1},
+ {x:"Hadiah ulang tahun Rp60.",m:60}];
+
+/* ================= MESIN GAME (dijalankan host / lokal) ================= */
+let S=null,EV=[];
+const rp=v=>"Rp"+Number(v).toLocaleString("id-ID");
+const log=x=>{S.log.unshift(x);if(S.log.length>150)S.log.pop()};
+const ev=e=>EV.push(e);
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function newGame(list){
+ S={players:list.map(p=>({name:p.name,token:p.token,money:START,pos:0,jail:false,tries:0,free:0,out:false,left:false,off:!!p.off})),
+  owner:Array(N).fill(-1),houses:Array(N).fill(0),mort:Array(N).fill(false),turn:0,phase:"roll",dice:[1,1],doubles:0,again:false,debt:null,winner:-1,log:[],
+  decks:{chance:shuffle([...CHANCE.keys()]),kas:shuffle([...KAS.keys()])},game:Date.now()};
+ log("Permainan dimulai. Giliran pertama: "+S.players[0].name+".");
+}
+const P=()=>S.players[S.turn];
+const groupTiles=g=>T.map((t,i)=>t.g===g?i:-1).filter(i=>i>=0);
+const hasSet=(p,g)=>groupTiles(g).every(i=>S.owner[i]===p);
+const mortVal=i=>T[i].p/2;
+const redeemCost=i=>Math.ceil(T[i].p*55/100);
+const houseCost=i=>GROUPS[T[i].g].h;
+function rent(i,sum){
+ const t=T[i],o=S.owner[i];
+ if(o<0||S.mort[i])return 0;
+ if(t.t==="sta")return [0,25,50,100][T.filter((x,j)=>x.t==="sta"&&S.owner[j]===o).length];
+ if(t.t==="util")return sum*(T.filter((x,j)=>x.t==="util"&&S.owner[j]===o).length===2?10:4);
+ if(S.houses[i])return t.r[S.houses[i]];
+ return hasSet(o,t.g)?t.r[0]*2:t.r[0];
+}
+function canBuild(p,i){
+ const t=T[i];if(!t||t.t!=="city"||S.owner[i]!==p||!hasSet(p,t.g))return false;
+ const g=groupTiles(t.g);
+ return !g.some(j=>S.mort[j])&&S.houses[i]<5&&S.houses[i]===Math.min(...g.map(j=>S.houses[j]))&&S.players[p].money>=houseCost(i);
+}
+function canSell(p,i){
+ const t=T[i];if(!t||t.t!=="city"||S.owner[i]!==p||!S.houses[i])return false;
+ return S.houses[i]===Math.max(...groupTiles(t.g).map(j=>S.houses[j]));
+}
+function canMort(p,i){
+ const t=T[i];if(!t||!t.p||S.owner[i]!==p||S.mort[i])return false;
+ return t.t!=="city"||groupTiles(t.g).every(j=>!S.houses[j]);
+}
+const canRedeem=(p,i)=>!!T[i]&&S.owner[i]===p&&S.mort[i]&&S.players[p].money>=redeemCost(i);
+function liquid(p){
+ let v=S.players[p].money;
+ T.forEach((t,i)=>{if(S.owner[i]!==p)return;if(S.houses[i])v+=S.houses[i]*houseCost(i)/2;if(!S.mort[i])v+=mortVal(i)});
+ return v;
+}
+function gain(p,amt,why){S.players[p].money+=amt;log(S.players[p].name+" dapat "+rp(amt)+" ("+why+").");ev({k:"money",from:-1,to:p,amt})}
+function transfer(p,amt,to,why){
+ S.players[p].money-=amt;
+ if(to>=0)S.players[to].money+=amt;
+ log(S.players[p].name+" bayar "+rp(amt)+(to>=0?" ke "+S.players[to].name:" ke bank")+" ("+why+").");
+ ev({k:"money",from:p,to,amt});
+}
+/* pemain giliran wajib membayar; kalau kurang masuk fase utang */
+function charge(amt,to,why,steps){
+ const p=S.turn;
+ if(S.players[p].money>=amt){transfer(p,amt,to,why);return true}
+ S.debt={amt,to,why,steps:steps||0};
+ if(liquid(p)<amt){log(P().name+" tidak sanggup membayar "+rp(amt)+".");bankrupt(p,to)}
+ else{S.phase="debt";log(P().name+" kurang uang untuk bayar "+rp(amt)+". Jual atau gadai dulu.")}
+ return false;
+}
+function bankrupt(p,to){
+ const pl=S.players[p];
+ if(pl.out)return;
+ const heir=to>=0&&!S.players[to].out?to:-1;
+ T.forEach((t,i)=>{
+  if(S.owner[i]!==p)return;
+  if(heir>=0){
+   if(S.houses[i])S.players[heir].money+=S.houses[i]*houseCost(i)/2;
+   S.owner[i]=heir;
+  }else{S.owner[i]=-1;S.mort[i]=false}
+  S.houses[i]=0;
+ });
+ if(heir>=0){S.players[heir].money+=pl.money;S.players[heir].free+=pl.free}
+ pl.money=0;pl.free=0;pl.out=true;pl.jail=false;
+ if(p===S.turn){S.debt=null;S.again=false}
+ else if(S.debt&&S.debt.to===p)S.debt.to=-1;
+ log("💥 "+pl.name+" bangkrut dan keluar dari permainan."+(heir>=0?" Asetnya pindah ke "+S.players[heir].name+".":""));
+ ev({k:"bust",p});
+ const alive=S.players.map((x,i)=>x.out?-1:i).filter(i=>i>=0);
+ if(alive.length<=1){S.phase="over";S.winner=alive[0]??-1;S.debt=null;if(S.winner>=0){log("🏆 "+S.players[S.winner].name+" menang!");ev({k:"win",p:S.winner})}}
+}
+function nextTurn(){
+ if(S.phase==="over")return;
+ do{S.turn=(S.turn+1)%S.players.length}while(S.players[S.turn].out);
+ S.phase="roll";S.doubles=0;S.again=false;S.debt=null;
+ log("— Giliran "+P().name+" —");
+}
+/* dipanggil setelah semua efek sebuah langkah selesai */
+function finish(){
+ if(S.phase==="over"||S.phase==="debt"||S.phase==="buy")return;
+ if(P().out)return nextTurn();
+ S.phase=S.again&&!P().jail?"roll":"end";
+}
+function goJail(){
+ const p=P();p.pos=JAIL;p.jail=true;p.tries=0;S.again=false;
+ log("🚓 "+p.name+" masuk penjara.");ev({k:"jump",p:S.turn,to:JAIL});
+}
+function move(steps){
+ const p=P(),path=[],dir=steps<0?-1:1;let pos=p.pos;
+ for(let i=0;i<Math.abs(steps);i++){pos=(pos+dir+N)%N;path.push(pos)}
+ p.pos=pos;ev({k:"move",p:S.turn,path});
+ if(dir>0&&path.includes(0))gain(S.turn,SALARY,"lewat MULAI");
+ land();
+}
+function land(){
+ const p=S.turn,pl=P(),i=pl.pos,t=T[i],sum=S.dice[0]+S.dice[1];
+ log(pl.name+" berhenti di "+t.n+".");
+ if(t.p){
+  const o=S.owner[i];
+  if(o<0){S.phase="buy"}
+  else if(o!==p){const r=rent(i,sum);if(r)charge(r,o,"sewa "+t.n);else log(t.n+" sedang digadai, tidak ada sewa.")}
+ }else if(t.t==="tax")charge(t.amt,-1,"pajak");
+ else if(t.t==="gojail")goJail();
+ else if(t.t==="chance"||t.t==="kas")draw(t.t);
+}
+function draw(kind){
+ const d=S.decks[kind],id=d.shift();d.push(id);
+ const c=(kind==="chance"?CHANCE:KAS)[id],pl=P(),p=S.turn,title=kind==="chance"?"KEJUTAN":"KAS WARGA";
+ log("🃏 "+pl.name+" ambil kartu "+title+": "+c.x);
+ ev({k:"card",deck:kind,title,text:c.x});
+ if(c.m>0)gain(p,c.m,"kartu "+title);
+ else if(c.m<0)charge(-c.m,-1,"kartu "+title);
+ else if(c.free){pl.free++}
+ else if(c.jail)goJail();
+ else if(c.go!==undefined)move((c.go-pl.pos+N)%N||N);
+ else if(c.near){let n=1;while(T[(pl.pos+n)%N].t!=="sta")n++;move(n)}
+ else if(c.back)move(-c.back);
+ else if(c.rep){
+  let cost=0;T.forEach((t,i)=>{if(S.owner[i]===p&&S.houses[i])cost+=S.houses[i]===5?c.rep[1]:S.houses[i]*c.rep[0]});
+  if(cost)charge(cost,-1,"renovasi");
+ }
+}
+function roll(){
+ const a=rnd(6)+1,b=rnd(6)+1,pl=P(),dbl=a===b;
+ S.dice=[a,b];ev({k:"dice",d:[a,b]});
+ log("🎲 "+pl.name+" melempar "+a+" + "+b+(dbl?" (kembar)":"")+".");
+ if(pl.jail){
+  S.again=false;
+  if(dbl){pl.jail=false;log(pl.name+" bebas karena dadu kembar.");move(a+b)}
+  else if(++pl.tries>=3){
+   log(pl.name+" sudah 3 kali gagal, wajib bayar denda.");
+   if(charge(FINE,-1,"denda penjara",a+b)){pl.jail=false;move(a+b)}
+  }else log(pl.name+" masih di penjara.");
+  return finish();
+ }
+ S.doubles=dbl?S.doubles+1:0;S.again=dbl;
+ if(S.doubles>=3){log("3x dadu kembar!");goJail();return finish()}
+ move(a+b);finish();
+}
+/* satu-satunya pintu untuk semua aksi pemain */
+function act(seat,a){
+ if(!S||!a||!S.players[seat])return false;
+ EV=[];
+ if(a.type==="leave"){
+  const pl=S.players[seat];if(pl.left)return false;
+  pl.left=true;log(pl.name+" meninggalkan permainan.");
+  if(!pl.out&&S.phase!=="over"){bankrupt(seat,-1);if(S.phase!=="over"&&seat===S.turn)nextTurn()}
+  return true;
+ }
+ if(seat!==S.turn||S.phase==="over"||P().out)return false;
+ const pl=P(),i=a.i,ph=S.phase;
+ switch(a.type){
+  case"roll":if(ph!=="roll")return false;roll();break;
+  case"end":if(ph!=="end")return false;nextTurn();break;
+  case"buy":{
+   const t=T[pl.pos];
+   if(ph!=="buy"||pl.money<t.p)return false;
+   pl.money-=t.p;S.owner[pl.pos]=seat;
+   log("🏷️ "+pl.name+" membeli "+t.n+" seharga "+rp(t.p)+".");
+   ev({k:"buy",p:seat,i:pl.pos});S.phase="roll";finish();break;
+  }
+  case"skip":if(ph!=="buy")return false;log(pl.name+" melewati "+T[pl.pos].n+".");S.phase="roll";finish();break;
+  case"payjail":
+   if(ph!=="roll"||!pl.jail||pl.money<FINE)return false;
+   transfer(seat,FINE,-1,"denda penjara");pl.jail=false;break;
+  case"usecard":
+   if(ph!=="roll"||!pl.jail||!pl.free)return false;
+   pl.free--;pl.jail=false;log(pl.name+" memakai kartu bebas penjara.");break;
+  case"build":
+   if(ph==="debt"||!canBuild(seat,i))return false;
+   pl.money-=houseCost(i);S.houses[i]++;
+   log("🏠 "+pl.name+" membangun "+(S.houses[i]===5?"hotel":"rumah")+" di "+T[i].n+" ("+rp(houseCost(i))+").");
+   ev({k:"buy",p:seat,i});break;
+  case"sell":
+   if(!canSell(seat,i))return false;
+   S.houses[i]--;gain(seat,houseCost(i)/2,"jual bangunan di "+T[i].n);break;
+  case"mortgage":
+   if(!canMort(seat,i))return false;
+   S.mort[i]=true;gain(seat,mortVal(i),"gadai "+T[i].n);break;
+  case"redeem":
+   if(ph==="debt"||!canRedeem(seat,i))return false;
+   S.mort[i]=false;transfer(seat,redeemCost(i),-1,"tebus "+T[i].n);break;
+  case"sellprop":{
+   if(!canMort(seat,i)&&!(S.owner[i]===seat&&S.mort[i]))return false;
+   const v=S.mort[i]?0:mortVal(i);
+   S.owner[i]=-1;S.mort[i]=false;
+   if(v)gain(seat,v,"jual "+T[i].n+" ke bank");else log(pl.name+" melepas "+T[i].n+" yang digadai.");
+   break;
+  }
+  case"paydebt":{
+   if(ph!=="debt"||pl.money<S.debt.amt)return false;
+   const d=S.debt;S.debt=null;S.phase="roll";
+   transfer(seat,d.amt,d.to,d.why);
+   if(d.steps){pl.jail=false;move(d.steps)}
+   finish();break;
+  }
+  case"bankrupt":if(ph!=="debt")return false;bankrupt(seat,S.debt.to);if(S.phase!=="over")nextTurn();break;
+  default:return false;
+ }
+ return true;
+}
+
+/* ================= SUARA ================= */
+let AC=null,muted=false;
+function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
+document.addEventListener("pointerdown",audio);
+function tone(f,d,delay=0,type="sine",vol=.15){
+ if(muted||!AC)return;
+ const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+delay;
+ o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.001,s+d);
+ o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d);
+}
+const SFX={
+ dice(){for(let i=0;i<11;i++)tone(120+Math.random()*500,.04,i*.065,"square",.09)},
+ step(){tone(520,.05,0,"triangle",.08)},
+ buy(){[523,659,784].forEach((f,i)=>tone(f,.16,i*.08,"triangle"))},
+ get(){[988,1319,1568].forEach((f,i)=>tone(f,.14,i*.07))},
+ pay(){[440,330].forEach((f,i)=>tone(f,.18,i*.12,"sawtooth",.07))},
+ jail(){[200,150,100].forEach((f,i)=>tone(f,.25,i*.18,"square",.1))},
+ win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.22,i*.13,"triangle"))}
+};
+
+/* ================= TAMPILAN ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let mode=null,mySeat=0,V=null,vis=[],queue=[],playing=false,session=0,gen=0,modalKind=null,waiting=false;
+const tileEls=[];
+
+function gridPos(i){
+ if(i<=8)return[1,i+1];
+ if(i<=16)return[i-7,9];
+ if(i<=24)return[9,25-i];
+ return[33-i,1];
+}
+function buildBoard(){
+ const board=$("board");
+ T.forEach((t,i)=>{
+  const d=document.createElement("div"),[r,c]=gridPos(i);
+  d.className="tile"+(i%8===0?" corner":"");
+  d.style.gridArea=r+"/"+c;
+  d.onclick=()=>showTile(i);
+  board.appendChild(d);tileEls[i]=d;
+ });
+ document.querySelectorAll(".die").forEach(die=>{
+  const PIPS=[[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
+  const TF=["rotateY(0deg)","rotateX(90deg)","rotateY(90deg)","rotateY(-90deg)","rotateX(-90deg)","rotateY(180deg)"];
+  PIPS.forEach((set,f)=>{
+   const face=document.createElement("div");face.className="face";
+   face.style.transform=TF[f]+" translateZ(calc(var(--s) / 2))";
+   for(const k of set){const p=document.createElement("span");p.className="pip";p.style.gridArea=Math.ceil(k/3)+"/"+((k-1)%3+1);face.appendChild(p)}
+   die.appendChild(face);
+  });
+ });
+ setDice([1,1]);
+}
+function setDice(d){
+ const R=[[0,0],[-90,0],[0,-90],[0,90],[90,0],[0,180]];
+ document.querySelectorAll(".die").forEach((el,i)=>{const[x,y]=R[d[i]-1];el.style.transform="rotateX("+(x-14)+"deg) rotateY("+(y+14)+"deg)"});
+}
+function renderTiles(){
+ T.forEach((t,i)=>{
+  const el=tileEls[i],o=V.owner[i],h=V.houses[i];
+  let html="";
+  if(t.t==="city")html='<div class="band" style="background:'+GROUPS[t.g].c+'">'+(h===5?"🏨":"🏠".repeat(h))+"</div>";
+  else html='<div class="ic">'+t.ic+"</div>";
+  html+='<div class="nm">'+t.n.replace("Stasiun ","St. ")+"</div>";
+  if(t.p)html+='<div class="pr">'+(V.mort[i]?"GADAI":rp(t.p))+"</div>";
+  if(t.amt)html+='<div class="pr">'+rp(t.amt)+"</div>";
+  if(o>=0)html+='<div class="own" style="background:'+PCOL[o]+'"></div>';
+  el.innerHTML=html;el.classList.toggle("mort",V.mort[i]);
+ });
+}
+function placeTokens(){
+ const layer=$("token-layer"),board=$("board");
+ while(layer.children.length>V.players.length)layer.lastChild.remove();
+ while(layer.children.length<V.players.length){const d=document.createElement("div");d.className="tok";layer.appendChild(d)}
+ if(!board.offsetWidth)return;
+ V.players.forEach((p,i)=>{
+  const el=layer.children[i],t=tileEls[vis[i]];
+  el.textContent=TOKENS[p.token][0];el.style.borderColor=PCOL[i];
+  el.classList.toggle("hidden",p.out);el.classList.toggle("active",i===V.turn);
+  el.style.left=(t.offsetLeft+t.offsetWidth*(i%2?.68:.32))+"px";
+  el.style.top=(t.offsetTop+t.offsetHeight*(i<2?.4:.74))+"px";
+ });
+}
+function note(v){
+ const col={500:"#e8b7a4",100:"#e9a9b6",50:"#a9c4e6",20:"#b8dbb0",10:"#cdbbe3",5:"#e6d3a0",1:"#d5d5cc"}[v];
+ const art={500:"🌋",100:"🛕",50:"🌴",20:"🐠",10:"🌺",5:"🌾",1:"🍃"}[v];
+ return{col,art,html:'<u>BANK JURAGAN</u><b>'+v+"</b><em>"+art+"</em>"};
+}
+function renderWallet(){
+ const seat=mode==="local"?V.turn:mySeat;let m=V.players[seat].money,html="";
+ for(const d of[500,100,50,20,10,5,1]){
+  const c=Math.floor(m/d);m-=c*d;
+  if(c){const n=note(d);html+='<div class="note" style="background-color:'+n.col+'">'+n.html+"<s>×"+c+"</s></div>"}
+ }
+ $("wallet").innerHTML=html;
+}
+function renderAll(){
+ if(!V)return;
+ vis=V.players.map(p=>p.pos);
+ renderTiles();placeTokens();setDice(V.dice);renderWallet();
+ $("players").innerHTML=V.players.map((p,i)=>{
+  const dots=T.map((t,j)=>V.owner[j]===i?'<i style="background:'+(t.t==="city"?GROUPS[t.g].c:"#444")+'"></i>':"").join("");
+  const tag=p.left?"Keluar":p.out?"Bangkrut":p.off?"Terputus…":p.jail?"Di penjara":T[p.pos].n;
+  return'<div class="pc'+(i===V.turn&&V.phase!=="over"?" turn":"")+(p.out?" out":"")+'" data-p="'+i+'" style="border-left-color:'+PCOL[i]+'"><div class="n">'+TOKENS[p.token][0]+" "+esc(p.name)+(mode!=="local"&&i===mySeat?" (kamu)":"")+'</div><div class="m">'+rp(p.money)+"</div><small>"+tag+(p.free?" · 🎫"+p.free:"")+'</small><div class="dots">'+dots+"</div></div>";
+ }).join("");
+ $("log").innerHTML=V.log.map(x=>"<li>"+esc(x)+"</li>").join("");
+ renderControls();
+ if(modalKind==="manage")showManage();
+}
+function mineNow(){return V&&V.phase!=="over"&&(mode==="local"||V.turn===mySeat)&&!V.players[V.turn].out}
+function renderControls(){
+ if(!V)return;
+ const p=V.players[V.turn],mine=mineNow()&&!playing&&!waiting,ph=V.phase,t=T[p.pos];
+ const bar=$("turnBar");
+ bar.classList.toggle("mine",mine);
+ if(ph==="over")bar.textContent=V.winner>=0?"🏆 "+V.players[V.winner].name+" MENANG!":"Permainan selesai";
+ else bar.textContent=TOKENS[p.token][0]+" Giliran "+p.name+(mode!=="local"&&V.turn===mySeat?" — giliran kamu!":"");
+ const r=$("btnRoll");
+ r.textContent=ph==="end"?"SELESAI GILIRAN ➜":"🎲 LEMPAR DADU";
+ r.disabled=!mine||!(ph==="roll"||ph==="end");
+ $("btnBuy").disabled=!mine||ph!=="buy"||p.money<t.p;
+ $("btnBuy").textContent=ph==="buy"?"BELI "+rp(t.p):"BELI";
+ $("btnSkip").disabled=!mine||ph!=="buy";
+ $("btnBuild").disabled=!mine||ph==="debt";
+ $("btnMort").disabled=!mine;
+ let st="";
+ if(ph==="over")st="Tekan MAIN LAGI untuk mulai ulang.";
+ else if(!mineNow())st="Menunggu "+p.name+"…";
+ else if(ph==="buy")st=t.n+" dijual "+rp(t.p)+(p.money<t.p?" (uang kurang: gadai dulu atau lewati)":". Beli atau lewati?");
+ else if(ph==="debt")st="Kamu harus bayar "+rp(V.debt.amt)+". Gadai / jual dulu.";
+ else if(ph==="end")st="Kamu bisa bangun atau gadai sebelum selesai.";
+ else if(p.jail)st="Kamu di penjara: lempar kembar, bayar, atau pakai kartu.";
+ else st=V.doubles?"Dadu kembar, kamu jalan lagi!":"Ayo lempar dadunya.";
+ $("status").textContent=st;
+ let ex="";
+ const btn=(a,label,on,cls="")=>'<button class="'+cls+'" data-a="'+a+'"'+(on?"":" disabled")+">"+label+"</button>";
+ if(ph==="roll"&&p.jail&&mineNow())ex=btn("payjail","BAYAR DENDA "+rp(FINE),mine&&p.money>=FINE)+btn("usecard","PAKAI KARTU BEBAS",mine&&p.free>0);
+ if(ph==="debt"&&mineNow())ex=btn("paydebt","BAYAR "+rp(V.debt.amt),mine&&p.money>=V.debt.amt,"green")+btn("bankrupt","NYATAKAN BANGKRUT",mine,"red");
+ if(mode==="host"&&ph!=="over")V.players.forEach((x,i)=>{if(x.off&&!x.left)ex+=btn("kick:"+i,"Keluarkan "+esc(x.name),true,"red")});
+ $("extra").innerHTML=ex;
+}
+function toast(msg){
+ const t=$("toast");t.textContent=msg;t.classList.remove("hidden");
+ clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hidden"),2800);
+}
+function openModal(html,kind){modalKind=kind||"info";$("sheet").innerHTML=html;$("modal").classList.remove("hidden")}
+function closeModal(){modalKind=null;$("modal").classList.add("hidden")}
+function ask(text,yes){
+ openModal("<h2>Konfirmasi</h2><p>"+esc(text)+'</p><div class="row"><button id="mNo">BATAL</button><button class="red" id="mYes">YA</button></div>',"confirm");
+ $("mNo").onclick=closeModal;
+ $("mYes").onclick=()=>{closeModal();yes()};
+}
+function showTile(i){
+ if(!V||modalKind==="confirm")return;
+ const t=T[i],o=V.owner[i];let rows="";
+ const tr=(a,b)=>"<tr><td>"+a+"</td><td>"+b+"</td></tr>";
+ if(t.t==="city"){
+  rows=tr("Harga",rp(t.p))+["Sewa tanah","1 rumah","2 rumah","3 rumah","4 rumah","Hotel"].map((n,k)=>tr(n,rp(t.r[k]))).join("")+tr("Satu grup lengkap, tanpa rumah","sewa x2")+tr("Biaya per rumah / hotel",rp(houseCost(i)))+tr("Nilai gadai",rp(mortVal(i)));
+ }else if(t.t==="sta")rows=tr("Harga",rp(t.p))+tr("Punya 1 / 2 / 3 stasiun","25 / 50 / 100")+tr("Nilai gadai",rp(mortVal(i)));
+ else if(t.t==="util")rows=tr("Harga",rp(t.p))+tr("Punya 1","dadu x4")+tr("Punya 2","dadu x10")+tr("Nilai gadai",rp(mortVal(i)));
+ else rows=tr({go:"Lewat atau berhenti dapat "+rp(SALARY),jail:"Mampir saja aman, kecuali kamu ditahan",park:"Istirahat, tidak bayar apa-apa",gojail:"Langsung masuk penjara",tax:"Bayar pajak "+rp(t.amt||0),chance:"Ambil kartu Kejutan",kas:"Ambil kartu Kas Warga"}[t.t],"");
+ openModal("<h2"+(t.t==="city"?' style="border-bottom:8px solid '+GROUPS[t.g].c+'"':"")+">"+t.n+"</h2>"+(t.p?"<p>Pemilik: <b>"+(o>=0?esc(V.players[o].name):"belum ada")+"</b>"+(V.mort[i]?" (digadai)":"")+"</p>":"")+"<table>"+rows+'</table><div class="row"><button id="mClose">TUTUP</button></div>');
+ $("mClose").onclick=closeModal;
+}
+/* pengecekan tombol memakai salinan state yang sedang ditampilkan */
+function onView(fn){const keep=S;S=V;try{return fn()}finally{S=keep}}
+function showManage(){
+ if(!mineNow())return closeModal();
+ const seat=V.turn,p=V.players[seat],scroll=modalKind==="manage"?$("sheet").scrollTop:0;
+ const html=onView(()=>{
+  let h="<h2>Properti "+esc(p.name)+"</h2><p>Uang: <b>"+rp(p.money)+"</b>"+(V.phase==="debt"?" · Utang: <b>"+rp(V.debt.amt)+"</b>":"")+'</p><p class="hint">Bangun rumah butuh satu grup warna lengkap, dan harus merata. Rumah ke-5 jadi hotel.</p>';
+  let any=false;
+  T.forEach((t,i)=>{
+   if(V.owner[i]!==seat)return;any=true;
+   const b=(a,label,on)=>'<button data-a="'+a+'" data-i="'+i+'"'+(on&&!playing&&!waiting?"":" disabled")+">"+label+"</button>";
+   h+='<div class="prop" style="border-left-color:'+(t.t==="city"?GROUPS[t.g].c:"#444")+'"><b>'+t.n+"</b> "+(V.mort[i]?"(digadai)":V.houses[i]===5?"🏨":"🏠".repeat(V.houses[i]))+"<div>";
+   if(t.t==="city")h+=b("build","Bangun "+rp(houseCost(i)),V.phase!=="debt"&&canBuild(seat,i))+b("sell","Jual rumah +"+houseCost(i)/2,canSell(seat,i));
+   h+=V.mort[i]?b("redeem","Tebus "+rp(redeemCost(i)),V.phase!=="debt"&&canRedeem(seat,i)):b("mortgage","Gadai +"+mortVal(i),canMort(seat,i));
+   h+=b("sellprop",V.mort[i]?"Lepas":"Jual +"+mortVal(i),canMort(seat,i)||V.mort[i]);
+   h+="</div></div>";
+  });
+  return h+(any?"":"<p>Kamu belum punya properti.</p>")+'<div class="row"><button class="gold" id="mClose">TUTUP</button></div>';
+ });
+ openModal(html,"manage");
+ $("sheet").scrollTop=scroll;
+ $("mClose").onclick=closeModal;
+}
+
+/* ===== animasi ===== */
+function anchor(p){const e=p>=0?document.querySelector('.pc[data-p="'+p+'"]'):$("center");const r=e.getBoundingClientRect();return[r.left+r.width/2-56,Math.max(60,Math.min(innerHeight-120,r.top+r.height/2-28))]}
+function flyMoney(from,to,amt){
+ const n=note(amt>=500?500:amt>=100?100:amt>=50?50:20),el=document.createElement("div");
+ el.className="note fly";el.style.backgroundColor=n.col;el.innerHTML="<u>BANK JURAGAN</u><b>"+amt+"</b><em>"+n.art+"</em>";
+ const a=anchor(from),b=anchor(to);
+ el.style.left=a[0]+"px";el.style.top=a[1]+"px";document.body.appendChild(el);
+ el.getBoundingClientRect();
+ el.style.left=b[0]+"px";el.style.top=b[1]+"px";el.style.transform="rotate(360deg)";
+ setTimeout(()=>el.remove(),850);
+}
+async function playEvents(list,my){
+ for(const e of list){
+  if(my!==gen)return;
+  if(e.k==="dice"){
+   const dice=document.querySelectorAll(".die");SFX.dice();
+   dice.forEach(d=>d.classList.add("shake"));await sleep(750);
+   dice.forEach(d=>d.classList.remove("shake"));setDice(e.d);await sleep(600);
+  }else if(e.k==="move"){
+   for(const pos of e.path){
+    if(my!==gen)return;
+    vis[e.p]=pos;placeTokens();
+    const el=$("token-layer").children[e.p];if(el)el.classList.add("hop");
+    SFX.step();await sleep(170);if(el)el.classList.remove("hop");
+   }
+   await sleep(150);
+  }else if(e.k==="jump"){vis[e.p]=e.to;placeTokens();SFX.jail();await sleep(600)}
+  else if(e.k==="money"){flyMoney(e.from,e.to,e.amt);e.from>=0?SFX.pay():SFX.get();await sleep(650)}
+  else if(e.k==="buy"){SFX.buy();tileEls[e.i].classList.add("flash");setTimeout(()=>tileEls[e.i].classList.remove("flash"),1900);await sleep(450)}
+  else if(e.k==="card"){
+   const c=$("cardPop");c.style.background=e.deck==="chance"?"#6b2f63":"#1f5f7a";
+   c.innerHTML="<b>"+e.title+"</b>"+esc(e.text);c.classList.remove("hidden");
+   await new Promise(done=>{const h=setTimeout(done,2600);c.onclick=()=>{clearTimeout(h);done()}});
+   c.classList.add("hidden");
+  }else if(e.k==="bust"){SFX.jail();toast(V.players[e.p].name+" bangkrut / keluar.")}
+  else if(e.k==="win"){SFX.win();toast("🏆 "+V.players[e.p].name+" menang!")}
+ }
+}
+/* antrean state supaya animasi tidak saling tabrak */
+function receive(state,events){
+ waiting=false;
+ queue.push({state,events});pump();
+}
+async function pump(){
+ if(playing)return;
+ playing=true;const my=gen;
+ while(queue.length&&my===gen){
+  const{state,events}=queue.shift();
+  const fresh=!V||V.game!==state.game;
+  if(fresh){V=state;closeModal();renderAll();showScreen("game");renderAll()}
+  else{renderControls();await playEvents(events,my);if(my!==gen)break;V=state}
+  renderAll();
+ }
+ if(my===gen){playing=false;if(V){renderControls();if(modalKind==="manage")showManage()}}
+}
+
+/* ================= JARINGAN ================= */
+let peer=null,hostConn=null,conns=[],lobby=[],roomCode="",started=false,retry=null;
+const PREFIX="juragan-nusantara-v1-";
+const PID=(()=>{let v;try{v=sessionStorage.getItem("jn_pid")}catch(e){}if(!v){v=Math.random().toString(36).slice(2,12);try{sessionStorage.setItem("jn_pid",v)}catch(e){}}return v})();
+const clone=o=>JSON.parse(JSON.stringify(o));
+const publicState=()=>{const c=clone(S);delete c.decks;return c};
+const send=(c,m)=>{try{if(c&&c.open)c.send(m)}catch(e){}};
+function broadcast(events){
+ const state=publicState();
+ if(mode==="host")conns.forEach((c,seat)=>{if(c)send(c,{type:"state",state,events,seat})});
+ receive(clone(state),events);
+}
+function submit(a){
+ if(waiting||playing)return;
+ if(mode==="client"){
+  if(!hostConn||!hostConn.open)return toast("Sambungan ke host terputus.");
+  waiting=true;renderControls();send(hostConn,{type:"act",a});
+  const my=session;setTimeout(()=>{if(my===session&&waiting){waiting=false;renderControls()}},4000);
+ }else{
+  if(act(mode==="local"?S.turn:0,a))broadcast(EV);
+ }
+}
+function cleanName(n,i){return String(n||"").trim().slice(0,14)||"Pemain "+(i+1)}
+function freeToken(want){const used=lobby.map(p=>p.token);let t=Number.isInteger(want)&&TOKENS[want]?want:0;while(used.includes(t))t=(t+1)%TOKENS.length;return t}
+function uniqueName(n){let x=n,k=2;while(lobby.some(p=>p.name===x))x=n.slice(0,12)+" "+k++;return x}
+function sendLobby(){
+ const players=lobby.map(p=>({name:p.name,token:p.token}));
+ conns.forEach((c,i)=>{if(c)send(c,{type:"lobby",players,seat:i,code:roomCode})});
+ renderLobby(players,0);
+}
+function renderLobby(players,seat){
+ mySeat=seat;
+ $("roomCode").textContent=roomCode;
+ $("lobbyList").innerHTML=players.map((p,i)=>"<p>"+TOKENS[p.token][0]+' <b style="color:'+PCOL[i]+'">Player '+(i+1)+"</b> · "+esc(p.name)+(i===0?" (Host)":"")+(i===seat?" ← kamu":"")+"</p>").join("");
+ $("btnStart").classList.toggle("hidden",mode!=="host");
+ $("btnStart").disabled=players.length<2;
+ $("lobbyHint").textContent=mode==="host"?"Butuh 2–4 pemain. Jangan tutup atau pindah aplikasi selama bermain, karena HP kamu jadi pusat permainan.":"Menunggu host memulai permainan…";
+}
+function ensurePeerLib(){if(typeof Peer==="undefined"){toast("Mode online butuh internet. Muat ulang halaman.");return false}return true}
+function hostRoom(){
+ if(!ensurePeerLib())return;
+ reset();mode="host";
+ const name=cleanName($("inName").value,0),token=+$("inToken").value,my=session;
+ const abc="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+ roomCode=Array.from({length:5},()=>abc[rnd(abc.length)]).join("");
+ lobby=[{name,token,pid:PID}];conns=[null];
+ toast("Membuat room…");
+ peer=new Peer(PREFIX+roomCode);
+ peer.on("open",()=>{if(my!==session)return;showScreen("lobby");sendLobby()});
+ peer.on("connection",c=>{if(my===session)setupGuest(c)});
+ peer.on("disconnected",()=>{if(my===session&&peer&&!peer.destroyed)setTimeout(()=>{if(my===session&&peer&&!peer.destroyed&&peer.disconnected)peer.reconnect()},1500)});
+ peer.on("error",e=>{if(my!==session)return;if(e.type==="unavailable-id")return hostRoom();toast("Gangguan jaringan: "+e.type)});
+}
+function setupGuest(c){
+ const my=session;
+ c.on("data",m=>{
+  if(my!==session||!m)return;
+  if(m.type==="hello"){
+   const name=cleanName(m.name,lobby.length);
+   if(started){
+    let i=lobby.findIndex(p=>p.pid===m.pid);
+    if(i<1)i=lobby.findIndex((p,k)=>k>0&&p.name===name&&S.players[k].off);
+    if(i<1||S.players[i].left){send(c,{type:"reject",why:"Permainan sudah berjalan."});return}
+    const old=conns[i];conns[i]=c;lobby[i].pid=m.pid;S.players[i].off=false;
+    if(old&&old!==c)try{old.close()}catch(e){}
+    log(S.players[i].name+" tersambung lagi.");broadcast([]);
+   }else{
+    let i=lobby.findIndex(p=>p.pid===m.pid);
+    if(i>0){conns[i]=c}
+    else{
+     if(lobby.length>=4){send(c,{type:"reject",why:"Room sudah penuh (maksimal 4)."});return}
+     lobby.push({name:uniqueName(name),token:freeToken(m.token),pid:m.pid});conns.push(c);
+    }
+    sendLobby();
+   }
+   return;
+  }
+  const seat=conns.indexOf(c);
+  if(seat<1)return;
+  if(m.type==="act"&&started){
+   const a=m.a;
+   if(a&&typeof a.type==="string"&&a.type!=="leave"&&act(seat,{type:a.type,i:a.i}))broadcast(EV);
+   else send(c,{type:"state",state:publicState(),events:[],seat});
+  }else if(m.type==="again")toast(lobby[seat].name+" minta main lagi. Tekan MAIN LAGI.");
+  else if(m.type==="leave")removeGuest(seat);
+ });
+ c.on("close",()=>{
+  if(my!==session)return;
+  const seat=conns.indexOf(c);if(seat<1)return;
+  if(!started)return removeGuest(seat);
+  conns[seat]=null;S.players[seat].off=true;log(S.players[seat].name+" terputus. Menunggu tersambung lagi…");broadcast([]);
+ });
+}
+function removeGuest(seat){
+ if(!started){lobby.splice(seat,1);conns.splice(seat,1);sendLobby();return}
+ conns[seat]=null;S.players[seat].off=false;
+ if(act(seat,{type:"leave"}))broadcast(EV);
+}
+function joinRoom(){
+ if(!ensurePeerLib())return;
+ const code=$("inCode").value.trim().toUpperCase();
+ if(code.length!==5)return toast("Kode room harus 5 karakter.");
+ reset();mode="client";roomCode=code;
+ const my=session;
+ toast("Menyambung ke room "+code+"…");
+ peer=new Peer();
+ peer.on("open",()=>{if(my===session)connectHost()});
+ peer.on("disconnected",()=>{if(my===session&&peer&&!peer.destroyed)setTimeout(()=>{if(my===session&&peer&&!peer.destroyed&&peer.disconnected)peer.reconnect()},1500)});
+ peer.on("error",e=>{
+  if(my!==session)return;
+  if(e.type==="peer-unavailable"&&!V){reset();showScreen("menu");toast("Room tidak ditemukan.")}
+  else if(!V)toast("Gagal menyambung: "+e.type);
+ });
+}
+function connectHost(){
+ const my=session,c=peer.connect(PREFIX+roomCode,{reliable:true});
+ hostConn=c;
+ c.on("open",()=>{if(my===session)send(c,{type:"hello",pid:PID,name:$("inName").value,token:+$("inToken").value})});
+ c.on("data",m=>{
+  if(my!==session||c!==hostConn||!m)return;
+  clearInterval(retry);retry=null;
+  if(m.type==="lobby"){started=false;showScreen("lobby");renderLobby(m.players,m.seat)}
+  else if(m.type==="state"){started=true;mySeat=m.seat;receive(m.state,m.events)}
+  else if(m.type==="reject"){reset();showScreen("menu");toast(m.why)}
+  else if(m.type==="end"){reset();showScreen("menu");toast("Host menutup permainan.")}
+ });
+ c.on("close",()=>{
+  if(my!==session||c!==hostConn)return;
+  toast("Sambungan terputus. Mencoba lagi…");waiting=false;
+  clearInterval(retry);
+  retry=setInterval(()=>{if(my!==session||!peer||peer.destroyed)return clearInterval(retry);if(!peer.disconnected&&!(hostConn&&hostConn.open)){if(hostConn)try{const o=hostConn;hostConn=null;o.close()}catch(e){}connectHost()}},3500);
+ });
+}
+
+/* ================= NAVIGASI ================= */
+function showScreen(name){
+ for(const id of["menu","localSetup","lobby","game"])$(id).classList.toggle("hidden",id!==name);
+ $("actions").classList.toggle("hidden",name!=="game");
+ if(name==="game")requestAnimationFrame(()=>{if(V)placeTokens()});
+}
+function reset(){
+ session++;gen++;clearInterval(retry);retry=null;
+ if(peer){const p=peer;peer=null;try{p.destroy()}catch(e){}}
+ hostConn=null;conns=[];lobby=[];started=false;S=null;V=null;queue=[];playing=false;waiting=false;mode=null;mySeat=0;
+ closeModal();$("cardPop").classList.add("hidden");
+}
+function startFrom(list){
+ gen++;queue=[];playing=false;waiting=false;V=null;
+ $("cardPop").classList.add("hidden");
+ started=true;newGame(list);broadcast([]);
+}
+function playAgain(){
+ if(!mode)return toast("Pilih cara bermain dulu, ya.");
+ if(mode==="client"){
+  if(started){send(hostConn,{type:"again"});toast("Permintaan main lagi dikirim ke host.")}
+  else toast("Menunggu host memulai.");
+  return;
+ }
+ if(!started)return toast("Permainan belum dimulai.");
+ ask("Mulai ulang permainan dari awal dengan pemain yang sama?",()=>{
+  if(mode==="local")return startFrom(S.players.map(p=>({name:p.name,token:p.token})));
+  /* buang pemain yang sudah keluar atau terputus */
+  const keep=lobby.map((p,i)=>i).filter(i=>i===0||(conns[i]&&!S.players[i].left));
+  lobby=keep.map(i=>lobby[i]);conns=keep.map(i=>conns[i]);
+  if(lobby.length<2){
+   conns.forEach(c=>{if(c)send(c,{type:"end"})});
+   reset();showScreen("menu");toast("Pemain kurang. Buat room baru, ya.");return;
+  }
+  startFrom(lobby);
+ });
+}
+function leave(){
+ if(!mode){showScreen("menu");return toast("Kamu sudah di menu utama.")}
+ ask(mode==="host"?"Keluar akan menutup room untuk semua pemain. Lanjut?":"Yakin mau keluar dari permainan?",()=>{
+  if(mode==="host")conns.forEach(c=>{if(c)send(c,{type:"end"})});
+  if(mode==="client")send(hostConn,{type:"leave"});
+  const s=++session;
+  setTimeout(()=>{if(s===session){reset();showScreen("menu")}},250);
+ });
+}
+
+/* ================= PASANG TOMBOL ================= */
+function init(){
+ buildBoard();
+ $("inToken").innerHTML=TOKENS.map((t,i)=>'<option value="'+i+'">'+t[0]+" "+t[1]+"</option>").join("");
+ $("btnHost").onclick=hostRoom;
+ $("btnJoin").onclick=joinRoom;
+ $("btnLocal").onclick=()=>{
+  const n=+$("inCount").value;
+  $("localNames").innerHTML=Array.from({length:n},(_,i)=>"<label>"+TOKENS[i][0]+" Player "+(i+1)+'</label><input class="ln" maxlength="14" placeholder="Nama pemain '+(i+1)+'">').join("");
+  if($("inName").value)document.querySelector(".ln").value=$("inName").value;
+  showScreen("localSetup");
+ };
+ $("btnBack").onclick=()=>showScreen("menu");
+ $("btnLocalStart").onclick=()=>{
+  const names=[...document.querySelectorAll(".ln")].map(e=>e.value);
+  reset();mode="local";
+  startFrom(names.map((n,i)=>({name:cleanName(n,i),token:i})));
+ };
+ $("btnStart").onclick=()=>{if(mode==="host"&&lobby.length>=2&&!started)startFrom(lobby)};
+ $("btnCopy").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(roomCode):Promise.reject()).then(()=>toast("Kode disalin!"),()=>toast("Kode room: "+roomCode))};
+ $("btnRoll").onclick=()=>{if(V)submit({type:V.phase==="end"?"end":"roll"})};
+ $("btnBuy").onclick=()=>submit({type:"buy"});
+ $("btnSkip").onclick=()=>submit({type:"skip"});
+ $("btnBuild").onclick=$("btnMort").onclick=()=>{if(mineNow())showManage()};
+ $("extra").onclick=e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  const a=b.dataset.a;
+  if(a.startsWith("kick:")){const i=+a.slice(5);return ask("Keluarkan pemain yang terputus ini?",()=>{if(S&&S.players[i].off)removeGuest(i)})}
+  if(a==="bankrupt")return ask("Yakin menyatakan bangkrut? Kamu akan keluar dari permainan.",()=>submit({type:a}));
+  submit({type:a});
+ };
+ $("sheet").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a]");
+  if(b&&!b.disabled){submit({type:b.dataset.a,i:+b.dataset.i});if(mode==="client")showManage()}
+ });
+ $("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
+ $("btnAgain").onclick=playAgain;
+ $("btnExit").onclick=leave;
+ $("btnZoom").onclick=()=>{$("boardWrap").classList.toggle("zoom");requestAnimationFrame(()=>{if(V)placeTokens()})};
+ $("btnSound").onclick=()=>{muted=!muted;$("btnSound").textContent=muted?"🔇":"🔊"};
+ addEventListener("resize",()=>{if(V)placeTokens()});
+ addEventListener("beforeunload",e=>{if(mode&&started&&V&&V.phase!=="over"){e.preventDefault();e.returnValue=""}});
+}
+init();
+</script>
+</body>
+</html>
