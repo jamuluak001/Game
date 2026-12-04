@@ -3,55 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MONOPOLY INDONESIA 🇮🇩</title>
+<title>MONOPOLY INDONESIA 🇮🇩 - Online Terbaik</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0a3d1e;background-image:radial-gradient(#14532d 1px, transparent 1px);background-size:22px 22px;color:#222;min-height:100vh;padding:10px}
-.box{max-width:620px;margin:0 auto;text-align:center}
-h1{color:#fff;font-size:28px;text-shadow:0 2px 10px rgba(0,0,0,.7);letter-spacing:2px}
-h1 span{color:#ffd76a}
-.sub{color:#c8f0d0;font-size:13px;margin:6px 0 12px}
-.card{background:#fff8e7;border:3px solid #8b5a2b;border-radius:12px;padding:14px;margin-bottom:12px}
-input{width:100%;padding:13px;border-radius:8px;border:2px solid #b07a3e;background:#fff;outline:none;font-size:16px;text-align:center;font-weight:700;text-transform:uppercase}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#0a3d1e;background-image:radial-gradient(#14532d 1px,transparent 1px);background-size:22px 22px;padding:10px;min-height:100vh}
+.box{max-width:640px;margin:0 auto;text-align:center}
+h1{color:#fff;font-size:27px;letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,.7)}h1 span{color:#ffd76a}
+.sub{color:#c8f0d0;font-size:12px;margin:6px 0 12px}
+.card{background:#fff8e7;border:3px solid #8b5a2b;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 8px 25px rgba(0,0,0,.4)}
+input{width:100%;padding:13px;border-radius:8px;border:2px solid #b07a3e;outline:none;font-size:16px;text-align:center;font-weight:700;text-transform:uppercase;background:#fff}
 button{width:100%;padding:12px;border:none;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px;margin-top:8px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
-.btn-host{background:#2e7d32;color:#fff}.btn-join{background:#f9a825;color:#222}.btn-dark{background:#5d4037;color:#fff}.btn-dice{background:#d32f2f;color:#fff;font-size:16px}.btn-blue{background:#1976d2;color:#fff}.btn-grey{background:#eee;color:#333;box-shadow:none;border:1px solid #ccc}
+button:active{transform:translateY(2px)}button:disabled{opacity:.4}
+.btn-host{background:#2e7d32;color:#fff}.btn-join{background:#f9a825;color:#222}.btn-dark{background:#5d4037;color:#fff}.btn-dice{background:#d32f2f;color:#fff;font-size:17px;padding:15px}.btn-blue{background:#1976d2;color:#fff}.btn-grey{background:#eee;color:#333;box-shadow:none;border:1px solid #ccc}.btn-green{background:#2e7d32;color:#fff}
 .topbtn{display:flex;gap:8px}.topbtn button{margin-top:0}
-#board{display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);gap:2px;background:#1a6b2e;padding:6px;border-radius:10px;border:4px solid #5d3a1a;aspect-ratio:1}
-.tile{background:#fdf6d8;border:1px solid #999;font-size:7px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;position:relative;padding:1px;text-align:center}
-.tile .colorbar{width:100%;height:10px;border-bottom:1px solid #333}
-.tile .tname{font-weight:800;font-size:7px;line-height:1.1;margin-top:2px}
-.tile .tprice{font-size:7px;color:#555}
-.tile .owner{font-size:7px;font-weight:900;color:#d32f2f}
-.center{grid-column:3/10;grid-row:3/10;background:#c8e6c9;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #1a6b2e;border-radius:8px}
-.center h2{font-size:28px;color:#d32f2f;letter-spacing:3px}.center p{font-size:11px;color:#333}
-.token{width:14px;height:14px;border-radius:50%;border:2px solid #fff;font-size:8px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;position:absolute;box-shadow:0 1px 4px rgba(0,0,0,.6)}
-#dice{font-size:44px;margin:6px 0}
-#status{font-weight:900;font-size:16px}
+#board{display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);gap:2px;background:#1a6b2e;padding:6px;border-radius:10px;border:4px solid #5d3a1a;aspect-ratio:1;position:relative}
+.tile{background:#fdf6d8;border:1px solid #888;font-size:7px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;position:relative;text-align:center}
+.tile .bar{width:100%;height:10px;border-bottom:1px solid #333}
+.tile .tn{font-weight:800;font-size:7px;line-height:1.05;width:100%;margin-top:2px}
+.tile .tp{font-size:7px;color:#666;width:100%}
+.tile .ow{font-size:6px;font-weight:900;color:#d32f2f;width:100%}
+.center{grid-column:3/10;grid-row:3/10;background:#c8e6c9;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #1a6b2e;border-radius:8px;padding:10px}
+.center h2{font-size:32px;color:#d32f2f;letter-spacing:4px;line-height:1}.center .mini{display:flex;gap:8px;margin-top:10px;width:100%;justify-content:center}.center .mini div{background:#fff;border:2px solid #1a6b2e;border-radius:6px;padding:8px;font-size:10px;font-weight:800;flex:1}
+.token{width:15px;height:15px;border-radius:50%;border:2px solid #fff;font-size:8px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;position:absolute;box-shadow:0 1px 5px rgba(0,0,0,.6);z-index:5;transition:all .3s}
+#dice{font-size:48px;margin:6px 0;transition:transform .2s}.shaking{animation:shake .15s infinite}
+@keyframes shake{0%{transform:rotate(-12deg) scale(1.1)}50%{transform:rotate(12deg)}100%{transform:rotate(-12deg)}}
+#status{font-weight:900;font-size:16px;color:#4a2c14}
 .players{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.player{padding:9px;border-radius:8px;background:#fff;border:2px solid #d9b86a;font-size:12px;text-align:left}
-.player.active{border-color:#d32f2f;background:#ffebee}
-#log{background:#3e2723;color:#ffe0b2;border-radius:8px;padding:9px;text-align:left;font-size:12px;max-height:110px;overflow:auto;margin-top:10px}
+.player{padding:9px;border-radius:8px;background:#fff;border:2px solid #d9b86a;font-size:12px;text-align:left;line-height:1.4}.player.active{border-color:#d32f2f;background:#ffebee}
+#log{background:#3e2723;color:#ffe0b2;border-radius:8px;padding:9px;text-align:left;font-size:12px;max-height:120px;overflow:auto;margin-top:10px}
+.money-row{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}.money{background:#2e7d32;color:#fff;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800}
 .hidden{display:none !important}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:99;padding:18px}
 .modal.hidden{display:none !important}
-.modal-box{background:#fff8e7;padding:20px;border-radius:12px;max-width:400px;width:100%;text-align:center;border:3px solid #8b5a2b}
-.modal-box h2{font-size:20px}.modal-box p{font-size:15px;color:#333;line-height:1.5;margin:10px 0}
+.modal-box{background:#fff8e7;padding:20px;border-radius:12px;max-width:420px;width:100%;text-align:center;border:3px solid #8b5a2b;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.modal-box h2{font-size:20px;color:#4a2c14}.modal-box p{font-size:15px;color:#333;line-height:1.5;margin:10px 0;white-space:pre-line}
 .badge{background:#d32f2f;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.tokenPick{display:flex;gap:8px;justify-content:center;margin-top:10px}.tokenPick button{width:44px;height:44px;font-size:22px;padding:0;border-radius:50%}
 </style>
 </head>
 <body>
 <div class="box">
 <h1>🎲 MONOPOLY <span>INDONESIA</span> 🇮🇩</h1>
-<p class="sub">Jakarta • Surabaya • Bandung • Bali • 2-4 Player Online</p>
+<p class="sub">Papan Asli • Uang Rupiah • 2-4 Player Online • Tanpa Server</p>
 
 <div class="card" id="menu">
 <b>Pilih, Kamu Jadi Host atau Join?</b>
 <input id="nama" placeholder="NAMA KAMU" style="margin-top:10px;text-transform:none">
+<p style="font-size:12px;margin-top:8px">Pilih token kamu:</p>
+<div class="tokenPick" id="tokenPick">
+<button onclick="pilihToken('🚗',this)" style="background:#d32f2f">🚗</button>
+<button onclick="pilihToken('🎩',this)" style="background:#1976d2">🎩</button>
+<button onclick="pilihToken('🐶',this)" style="background:#f9a825">🐶</button>
+<button onclick="pilihToken('🐱',this)" style="background:#2e7d32">🐱</button>
+</div>
 <button class="btn-host" onclick="buatRoom()">🇮🇩 BUAT ROOM (Host)</button>
 <input id="joinCode" placeholder="MASUKIN KODE ROOM" style="margin-top:10px">
 <button class="btn-join" onclick="gabungRoom()">🔗 GABUNG ROOM</button>
-<p style="font-size:12px;color:#888;margin-top:8px">Modal awal: Rp 1.500 • Maksimal 4 orang</p>
+<p style="font-size:12px;color:#888;margin-top:8px">Modal awal: Rp 1.500.000 • Maksimal 4 orang • Kembar 3x = Penjara</p>
 </div>
 
 <div class="card hidden" id="lobby">
@@ -70,10 +79,13 @@ button{width:100%;padding:12px;border:none;border-radius:8px;font-weight:800;cur
 <div id="status" style="margin-top:10px">Menunggu...</div>
 <div id="dice">🎲 🎲</div>
 <button class="btn-dice" id="btnDice" onclick="lemparDadu()">🎲 LEMPAR DADU</button>
+<button class="btn-grey" onclick="toggleSuara()" id="btnSuara" style="margin-top:6px">🔊 Suara: ON</button>
 <div class="players" id="players"></div>
 <div id="board" style="margin-top:10px"></div>
+<div class="money-row"><span class="money">💵 Rp 50.000</span><span class="money" style="background:#1976d2">💵 Rp 100.000</span><span class="money" style="background:#f9a825;color:#222">💵 Rp 500.000</span></div>
 <div id="log"></div>
-<div style="display:flex;gap:8px"><button class="btn-blue" onclick="bangunRumah()">🏠 BANGUN RUMAH (Rp 100)</button><button class="btn-grey" onclick="jualProperti()">💸 JUAL / GADAI</button></div>
+<div style="display:flex;gap:8px"><button class="btn-blue" onclick="bangunRumah()">🏠 BANGUN RUMAH / HOTEL</button><button class="btn-grey" onclick="jualProperti()">💸 GADAI / JUAL</button></div>
+<p style="font-size:11px;color:#888;margin-top:6px">Rumah: Rp 100.000 • Hotel: 4 Rumah + Rp 100.000 • Gadai: Dapat 80% harga</p>
 </div>
 </div>
 
@@ -82,145 +94,143 @@ button{width:100%;padding:12px;border:none;border-radius:8px;font-weight:800;cur
 <span class="badge" id="modalType">INFO</span>
 <h2 id="modalTitle">Judul</h2>
 <p id="modalText">...</p>
-<div id="modalBtns"><button class="btn-host" onclick="tutupModal()">OK, LANJUT!</button></div>
+<div id="modalBtns"></div>
 </div>
 </div>
 
 <script>
-let peer, conns=[], myConn=null, isHost=false, myIndex=0, myName='Kamu';
-let players=[], playerCount=1, currentTurn=0, gameOver=false, sudahMulai=false, pendingBuy=-1, inJailTurn=0;
-// 40 kotak
+let peer,conns=[],myConn=null,isHost=false,myIndex=0,myName='Kamu',myToken='🚗';
+let players=[],playerCount=1,currentTurn=0,gameOver=false,sudahMulai=false,suaraOn=true,doubleCount=0;
+function pilihToken(t,el){myToken=t; document.querySelectorAll('.tokenPick button').forEach(b=>b.style.outline='none'); el.style.outline='3px solid #d32f2f';}
+function fmt(n){return 'Rp '+n.toLocaleString('id-ID');}
+function playSound(type){
+ if(!suaraOn) return; try{let ctx=new (window.AudioContext||window.webkitAudioContext)();
+  if(type=='dice'){for(let i=0;i<5;i++){setTimeout(()=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=200+Math.random()*800;g.gain.value=.1;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.07)},i*90)}}
+  if(type=='buy'){let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=880;g.gain.value=.2;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.35)}
+  if(type=='money'){let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=1200;g.gain.value=.18;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.25)}
+  if(type=='jail'){let o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=150;g.gain.value=.2;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.5)}
+ }catch(e){}
+}
+function toggleSuara(){suaraOn=!suaraOn;document.getElementById('btnSuara').innerText=suaraOn?'🔊 Suara: ON':'🔇 Suara: OFF';}
+function buatKode(){return Math.random().toString(36).substring(2,6).toUpperCase();}
+function log(t){let l=document.getElementById('log');l.innerHTML='<div>'+t+'</div>'+l.innerHTML;}
+function showModal(type,title,text,btns){document.getElementById('modalType').innerText=type;document.getElementById('modalTitle').innerText=title;document.getElementById('modalText').innerText=text;document.getElementById('modalBtns').innerHTML=btns||'<button class="btn-host" onclick="tutupModal()">OK, LANJUT!</button>';document.getElementById('modal').classList.remove('hidden');}
+function tutupModal(){document.getElementById('modal').classList.add('hidden');}
+
 let tiles=[
-{n:'START',t:'go',price:0},{n:'BANDUNG',t:'prop',price:60,rent:12,color:'#8d6e63'},{n:'DANA UMUM',t:'community'},{n:'BOGOR',t:'prop',price:60,rent:12,color:'#8d6e63'},{n:'PAJAK',t:'tax',price:200},{n:'STASIUN GAMBIR',t:'station',price:200,rent:50},{n:'YOGYA',t:'prop',price:100,rent:20,color:'#81d4fa'},{n:'KESEMPATAN',t:'chance'},{n:'SOLO',t:'prop',price:100,rent:20,color:'#81d4fa'},{n:'SEMARANG',t:'prop',price:120,rent:24,color:'#81d4fa'},
-{n:'PENJARA / BESUK',t:'jail'},{n:'MALANG',t:'prop',price:140,rent:28,color:'#f48fb1'},{n:'PERUSAHAAN LISTRIK',t:'utility',price:150,rent:30},{n:'SURABAYA',t:'prop',price:140,rent:28,color:'#f48fb1'},{n:'SIDOARJO',t:'prop',price:160,rent:32,color:'#f48fb1'},{n:'STASIUN TUGU',t:'station',price:200,rent:50},{n:'DENPASAR',t:'prop',price:180,rent:36,color:'#ff9800'},{n:'DANA UMUM',t:'community'},{n:'KUTA',t:'prop',price:180,rent:36,color:'#ff9800'},{n:'UBUD',t:'prop',price:200,rent:40,color:'#ff9800'},
-{n:'PARKIR GRATIS',t:'parking'},{n:'MEDAN',t:'prop',price:220,rent:44,color:'#ef5350'},{n:'KESEMPATAN',t:'chance'},{n:'PADANG',t:'prop',price:220,rent:44,color:'#ef5350'},{n:'PALEMBANG',t:'prop',price:240,rent:48,color:'#ef5350'},{n:'STASIUN MEDAN',t:'station',price:200,rent:50},{n:'MAKASSAR',t:'prop',price:260,rent:52,color:'#ffeb3b'},{n:'MANADO',t:'prop',price:260,rent:52,color:'#ffeb3b'},{n:'PERUSAHAAN AIR',t:'utility',price:150,rent:30},{n:'BALIKPAPAN',t:'prop',price:280,rent:56,color:'#ffeb3b'},
-{n:'MASUK PENJARA',t:'gotojail'},{n:'PONTIANAK',t:'prop',price:300,rent:60,color:'#66bb6a'},{n:'JAYAPURA',t:'prop',price:300,rent:60,color:'#66bb6a'},{n:'DANA UMUM',t:'community'},{n:'AMBON',t:'prop',price:320,rent:64,color:'#66bb6a'},{n:'STASIUN KOTA',t:'station',price:200,rent:50},{n:'KESEMPATAN',t:'chance'},{n:'JAKARTA PUSAT',t:'prop',price:350,rent:70,color:'#5c6bc0'},{n:'PAJAK MEWAH',t:'tax',price:300},{n:'JAKARTA SELATAN',t:'prop',price:400,rent:80,color:'#5c6bc0'}
+{n:'START',t:'go',price:0},{n:'BANDUNG',t:'prop',price:60000,rent:12000,color:'#8d6e63'},{n:'DANA UMUM',t:'community'},{n:'BOGOR',t:'prop',price:60000,rent:12000,color:'#8d6e63'},{n:'PAJAK',t:'tax',price:200000},{n:'STASIUN GAMBIR',t:'station',price:200000,rent:50000},{n:'YOGYAKARTA',t:'prop',price:100000,rent:20000,color:'#81d4fa'},{n:'KESEMPATAN',t:'chance'},{n:'SOLO',t:'prop',price:100000,rent:20000,color:'#81d4fa'},{n:'SEMARANG',t:'prop',price:120000,rent:24000,color:'#81d4fa'},
+{n:'PENJARA / BESUK',t:'jail'},{n:'MALANG',t:'prop',price:140000,rent:28000,color:'#f48fb1'},{n:'PERUSAHAAN LISTRIK',t:'utility',price:150000,rent:30000},{n:'SURABAYA',t:'prop',price:140000,rent:28000,color:'#f48fb1'},{n:'SIDOARJO',t:'prop',price:160000,rent:32000,color:'#f48fb1'},{n:'STASIUN TUGU',t:'station',price:200000,rent:50000},{n:'DENPASAR',t:'prop',price:180000,rent:36000,color:'#ff9800'},{n:'DANA UMUM',t:'community'},{n:'KUTA',t:'prop',price:180000,rent:36000,color:'#ff9800'},{n:'UBUD',t:'prop',price:200000,rent:40000,color:'#ff9800'},
+{n:'PARKIR GRATIS',t:'parking'},{n:'MEDAN',t:'prop',price:220000,rent:44000,color:'#ef5350'},{n:'KESEMPATAN',t:'chance'},{n:'PADANG',t:'prop',price:220000,rent:44000,color:'#ef5350'},{n:'PALEMBANG',t:'prop',price:240000,rent:48000,color:'#ef5350'},{n:'STASIUN MEDAN',t:'station',price:200000,rent:50000},{n:'MAKASSAR',t:'prop',price:260000,rent:52000,color:'#ffeb3b'},{n:'MANADO',t:'prop',price:260000,rent:52000,color:'#ffeb3b'},{n:'PERUSAHAAN AIR',t:'utility',price:150000,rent:30000},{n:'BALIKPAPAN',t:'prop',price:280000,rent:56000,color:'#ffeb3b'},
+{n:'MASUK PENJARA',t:'gotojail'},{n:'PONTIANAK',t:'prop',price:300000,rent:60000,color:'#66bb6a'},{n:'JAYAPURA',t:'prop',price:300000,rent:60000,color:'#66bb6a'},{n:'DANA UMUM',t:'community'},{n:'AMBON',t:'prop',price:320000,rent:64000,color:'#66bb6a'},{n:'STASIUN KOTA',t:'station',price:200000,rent:50000},{n:'KESEMPATAN',t:'chance'},{n:'JAKARTA PUSAT',t:'prop',price:350000,rent:70000,color:'#5c6bc0'},{n:'PAJAK MEWAH',t:'tax',price:300000},{n:'JAKARTA SELATAN',t:'prop',price:400000,rent:80000,color:'#5c6bc0'}
 ];
 let colors=['#d32f2f','#1976d2','#f9a825','#2e7d32'];
-let emojis=['🔴','🔵','🟡','🟢'];
 let chances=[
-{t:'Kamu menang lomba 17-an! Dapat Rp 200',m:200},{t:'Bayar denda tilang Rp 100',m:-100},{t:'Maju 3 langkah ke depan!',move:3},{t:'Kamu dapat THR! Dapat Rp 150',m:150},{t:'Motor kamu mogok, bayar bengkel Rp 80',m:-80},{t:'Masuk Penjara! Ketangkap razia',jail:true},{t:'Dapat kartu Bebas Penjara!',free:true},{t:'Bayar listrik Rp 120',m:-120}
+{t:'Kamu menang lomba 17-an! Dapat Rp 200.000',m:200000},{t:'Bayar denda tilang Rp 100.000',m:-100000},{t:'Maju 3 langkah!',move:3},{t:'Dapat THR! Dapat Rp 150.000',m:150000},{t:'Motor mogok, bayar bengkel Rp 80.000',m:-80000},{t:'Kena razia! Masuk Penjara',jail:true},{t:'Dapat Kartu Bebas Penjara!',free:true},{t:'Bayar listrik Rp 120.000',m:-120000},{t:'Mundur 2 langkah',move:-2}
 ];
 let communities=[
-{t:'Dapat arisan! Dapat Rp 180',m:180},{t:'Bayar iuran RT Rp 50',m:-50},{t:'Kamu ulang tahun! Semua kasih Rp 30',m:90},{t:'Bayar BPJS Rp 100',m:-100},{t:'Maju ke START! Dapat Rp 200',go:true},{t:'Bantu korban banjir, bayar Rp 60',m:-60}
+{t:'Dapat arisan! Dapat Rp 180.000',m:180000},{t:'Bayar iuran RT Rp 50.000',m:-50000},{t:'Kamu ulang tahun! Semua kasih Rp 30.000',m:90000},{t:'Bayar BPJS Rp 100.000',m:-100000},{t:'Maju ke START! Dapat Rp 200.000',go:true},{t:'Bantu korban banjir, bayar Rp 60.000',m:-60000},{t:'Dapat Kartu Bebas Penjara!',free:true}
 ];
-function buatKode(){return Math.random().toString(36).substring(2,6).toUpperCase();}
-function log(t){let l=document.getElementById('log'); l.innerHTML='<div>'+t+'</div>'+l.innerHTML;}
-function showModal(type,title,text,btns){ document.getElementById('modalType').innerText=type; document.getElementById('modalTitle').innerText=title; document.getElementById('modalText').innerText=text; document.getElementById('modalBtns').innerHTML=btns||'<button class="btn-host" onclick="tutupModal()">OK, LANJUT!</button>'; document.getElementById('modal').classList.remove('hidden'); }
-function tutupModal(){ document.getElementById('modal').classList.add('hidden'); }
-function posToRC(pos){ if(pos<=10) return {r:11,c:11-pos}; if(pos<=19) return {r:11-(pos-10),c:1}; if(pos<=30) return {r:1,c:pos-19}; return {r:pos-29,c:11}; }
+function posToRC(pos){if(pos<=10) return {r:11,c:11-pos}; if(pos<=19) return {r:11-(pos-10),c:1}; if(pos<=30) return {r:1,c:pos-19}; return {r:pos-29,c:11};}
 function render(){
  let b=document.getElementById('board'); b.innerHTML='';
- for(let i=0;i<121;i++){ let d=document.createElement('div'); if(i>=22 && i<99 && Math.floor(i/11)>1 && Math.floor(i/11)<10 && (i%11)>1 && (i%11)<10){} b.appendChild(d); }
- // center
- let cen=document.createElement('div'); cen.className='center'; cen.innerHTML='<h2>MONOPOLY</h2><p>INDONESIA 🇮🇩</p><p style="margin-top:10px">💰 Rp 1.500 Modal Awal</p><p>🎲 Kembar = Jalan Lagi</p>'; b.appendChild(cen);
+ let cen=document.createElement('div'); cen.className='center'; cen.innerHTML='<h2>MONOPOLY</h2><p style="font-weight:900;letter-spacing:2px">INDONESIA 🇮🇩</p><div class="mini"><div>💛 KESEMPATAN</div><div>💌 DANA UMUM</div></div><p style="margin-top:8px;font-size:11px">Lewat START = +Rp 200.000</p>'; b.appendChild(cen);
  tiles.forEach((t,idx)=>{
-   let rc=posToRC(idx); let div=document.createElement('div'); div.className='tile'; div.style.gridColumn=rc.c; div.style.gridRow=rc.r;
-   let owner = players.find(p=>p.props && p.props.includes(idx));
-   let ownerTxt = owner? 'Milik: '+owner.name : (t.price? 'Rp '+t.price : '');
-   let bar = t.color? `<div class="colorbar" style="background:${t.color}"></div>` : `<div style="height:6px"></div>`;
-   let house = ''; let pOwn = players.find(p=>p.props && p.props.includes(idx)); if(pOwn && pOwn.houses && pOwn.houses[idx]) house=' 🏠x'+pOwn.houses[idx];
-   div.innerHTML=bar+`<div class="tname">${idx} ${t.n}${house}</div><div class="tprice">${ownerTxt}</div>`;
-   players.forEach((p,pi)=>{ if(p.pos==idx && !p.bangkrut){ let tok=document.createElement('div'); tok.className='token'; tok.style.background=colors[pi]; tok.style.left=(pi%2==0?'2px':'auto'); tok.style.right=(pi%2==1?'2px':'auto'); tok.style.bottom=(pi<2?'2px':'14px'); tok.innerText=pi+1; div.appendChild(tok); } });
-   b.appendChild(div);
+  let rc=posToRC(idx); let div=document.createElement('div'); div.className='tile'; div.style.gridColumn=rc.c; div.style.gridRow=rc.r;
+  let owner=players.find(p=>p.props&&p.props.includes(idx));
+  let ownerTxt=owner? 'Milik: '+owner.name : (t.price? fmt(t.price):'');
+  let bar=t.color? `<div class="bar" style="background:${t.color}"></div>` : `<div style="height:6px"></div>`;
+  let house=''; if(owner&&owner.houses&&owner.houses[idx]){ let h=owner.houses[idx]; house= h>=5? ' 🏨 HOTEL' : ' 🏠x'+h; }
+  let emoji = t.t=='station'?'🚂': t.t=='chance'?'💛': t.t=='community'?'💌': t.t=='jail'?'🚨': t.t=='gotojail'?'🚨': t.t=='parking'?'🅿️': t.t=='tax'?'💸':'';
+  div.innerHTML=bar+`<div class="tn">${emoji} ${t.n}${house}</div><div class="tp">${ownerTxt}</div>`;
+  players.forEach((p,pi)=>{ if(p.pos==idx&&!p.bangkrut){ let tok=document.createElement('div'); tok.className='token'; tok.style.background=colors[pi]; tok.style.left=(pi%2==0?'2px':'auto'); tok.style.right=(pi%2==1?'2px':'auto'); tok.style.bottom=(pi<2?'2px':'15px'); tok.innerText=p.token|| (pi+1); div.appendChild(tok);} });
+  b.appendChild(div);
  });
- document.getElementById('players').innerHTML=players.map((p,i)=>`<div class="player ${i==currentTurn?'active':''}">${emojis[i]} ${p.name} ${i==myIndex?'(Kamu)':''}<br><b>Rp ${p.money}</b> • Pos: ${tiles[p.pos].n}<br>Properti: ${p.props?p.props.length:0} ${p.jail?'🚨 PENJARA':''} ${p.bangkrut?'💀 BANGKRUT':''}</div>`).join('');
+ document.getElementById('players').innerHTML=players.map((p,i)=>`<div class="player ${i==currentTurn?'active':''}">${p.token||''} ${p.name} ${i==myIndex?'(Kamu)':''}<br><b>${fmt(p.money)}</b> • ${tiles[p.pos].n}<br>Properti: ${p.props?p.props.length:0} • Bebas Penjara: ${p.free||0}<br>${p.jail?'🚨 PENJARA':''} ${p.bangkrut?'💀 BANGKRUT':''}</div>`).join('');
 }
-function updateUI(){
- if(gameOver) return;
- let isMyTurn = currentTurn==myIndex;
- document.getElementById('status').innerText = isMyTurn ? '🎯 GILIRAN KAMU! ('+players[myIndex].name+')' : '⏳ Giliran '+players[currentTurn].name+'...';
- document.getElementById('btnDice').disabled=!isMyTurn;
- document.getElementById('btnDice').style.opacity=isMyTurn?1:0.4;
-}
+function updateUI(){ if(gameOver) return; let isMyTurn=currentTurn==myIndex; document.getElementById('status').innerText=isMyTurn? '🎯 GILIRAN KAMU! ('+players[myIndex].name+') LEMPAR!':'⏳ Giliran '+players[currentTurn].name+'...'; document.getElementById('btnDice').disabled=!isMyTurn; }
 function buatRoom(){
  myName=document.getElementById('nama').value||'Player 1'; isHost=true; myIndex=0;
- players=[{name:myName,pos:0,money:1500,props:[],houses:{},jail:false,bangkrut:false,free:0}]; playerCount=1;
- let code=buatKode();
- document.getElementById('menu').classList.add('hidden'); document.getElementById('lobby').classList.remove('hidden');
- document.getElementById('roomInfo').innerText='KODE: '+code; document.getElementById('btnStart').classList.remove('hidden');
- peer=new Peer('monopolyindo-'+code);
- peer.on('connection', c=>{
-   let assigned=-1;
-   c.on('data', d=>{
-     if(d.type=='join'){ if(playerCount>=4){c.send({type:'full'});return;} if(assigned!==-1) return; assigned=playerCount; playerCount++; players[assigned]={name:d.name,pos:0,money:1500,props:[],houses:{},jail:false,bangkrut:false,free:0}; c.send({type:'assign',index:assigned}); broadcast({type:'update',players:players,playerCount:playerCount,currentTurn:currentTurn}); updateLobby(); }
-     if(d.type=='move'){ handleMove(d); }
-     if(d.type=='buy'){ handleBuy(d.from, d.accept); }
-     if(d.type=='restart'){ broadcast({type:'restart'}); resetGame(); }
-     if(d.type=='build'){ handleBuild(d.from); }
-     if(d.type=='sell'){ handleSell(d.from); }
-   });
-   c.on('open', ()=>{ if(!conns.includes(c)) conns.push(c); });
- });
+ players=[{name:myName,pos:0,money:1500000,props:[],houses:{},jail:false,bangkrut:false,free:0,token:myToken}]; playerCount=1;
+ let code=buatKode(); document.getElementById('menu').classList.add('hidden'); document.getElementById('lobby').classList.remove('hidden'); document.getElementById('roomInfo').innerText='KODE: '+code; document.getElementById('btnStart').classList.remove('hidden');
+ peer=new Peer('monopolyindo2-'+code);
+ peer.on('connection', c=>{ let assigned=-1; c.on('data', d=>{ if(d.type=='join'){ if(playerCount>=4){c.send({type:'full'});return;} if(assigned!==-1) return; assigned=playerCount; playerCount++; players[assigned]={name:d.name,pos:0,money:1500000,props:[],houses:{},jail:false,bangkrut:false,free:0,token:d.token||'🚗'}; c.send({type:'assign',index:assigned}); broadcast({type:'update',players:players,playerCount:playerCount,currentTurn:currentTurn}); updateLobby(); } if(d.type=='move') handleMove(d); if(d.type=='buy') handleBuy(d.from,d.accept); if(d.type=='restart'){broadcast({type:'restart'}); resetGame();} if(d.type=='build') handleBuild(d.from); if(d.type=='sell') handleSell(d.from); if(d.type=='payJail') handlePayJail(d.from); }); c.on('open',()=>{ if(!conns.includes(c)) conns.push(c); }); });
  updateLobby();
 }
 function gabungRoom(){
  let code=document.getElementById('joinCode').value.trim().toUpperCase(); myName=document.getElementById('nama').value||'Kamu'; if(!code) return alert('Isi kode dulu ya!'); isHost=false;
  document.getElementById('menu').classList.add('hidden'); document.getElementById('lobby').classList.remove('hidden'); document.getElementById('roomInfo').innerText='GABUNG: '+code;
- peer=new Peer(); peer.on('open', ()=>{ myConn=peer.connect('monopolyindo-'+code); myConn.on('open', ()=>myConn.send({type:'join',name:myName})); myConn.on('data', d=>{ if(d.type=='assign') myIndex=d.index; if(d.type=='update'){players=d.players; playerCount=d.playerCount; currentTurn=d.currentTurn; updateLobby(); if(sudahMulai) render();} if(d.type=='start'){ sudahMulai=true; document.getElementById('lobby').classList.add('hidden'); document.getElementById('game').classList.remove('hidden'); render(); updateUI(); log('Game dimulai!'); } if(d.type=='moveResult'){ players=d.players; currentTurn=d.currentTurn; gameOver=d.gameOver; render(); updateUI(); if(d.lastEvent) log(d.lastEvent); if(d.askBuy) askBuyLocal(d.pos); if(d.card) showModal('🎲 KARTU', 'Kamu dapat kartu!', d.card); if(d.winner) showModal('🏆 MENANG','🎉 '+d.winner+' MENANG!','Kamu jadi Sultan Indonesia!'); } if(d.type=='restart') resetGame(); if(d.type=='full'){alert('Room penuh!'); location.reload();} }); }); peer.on('error', ()=>alert('Room nggak ketemu!'));
+ peer=new Peer(); peer.on('open', ()=>{ myConn=peer.connect('monopolyindo2-'+code); myConn.on('open', ()=>myConn.send({type:'join',name:myName,token:myToken})); myConn.on('data', d=>{ if(d.type=='assign') myIndex=d.index; if(d.type=='update'){players=d.players;playerCount=d.playerCount;currentTurn=d.currentTurn;updateLobby(); if(sudahMulai) render();} if(d.type=='start'){ sudahMulai=true; document.getElementById('lobby').classList.add('hidden'); document.getElementById('game').classList.remove('hidden'); render(); updateUI(); log('Game dimulai!'); } if(d.type=='moveResult'){ players=d.players; currentTurn=d.currentTurn; gameOver=d.gameOver; render(); updateUI(); if(d.lastEvent) log(d.lastEvent); if(d.askBuy) askBuyLocal(d.pos); if(d.card) showModal('🎲 KARTU','Kamu dapat kartu!',d.card); if(d.winner) showModal('🏆 MENANG','🎉 '+d.winner+' MENANG!','Kamu jadi Sultan Indonesia! '+fmt(1500000)+' sudah jadi milikmu!'); } if(d.type=='restart') resetGame(); if(d.type=='full'){alert('Room penuh!'); location.reload();} }); }); peer.on('error', ()=>alert('Room nggak ketemu! Cek kode lagi ya!'));
 }
 function broadcast(data){ conns.forEach(c=>{ try{c.send(data)}catch(e){} }); }
-function updateLobby(){ document.getElementById('count').innerText=playerCount+'/4'; document.getElementById('playerList').innerHTML=players.slice(0,playerCount).map((p,i)=>`<div style="background:#fff3cd;padding:8px;border-radius:8px;margin-top:6px">${emojis[i]} Player ${i+1}: ${p.name} ${i==myIndex?'(Kamu)':''}</div>`).join(''); }
-function mulaiGame(){ if(playerCount<2) return alert('Minimal 2 orang!'); sudahMulai=true; currentTurn=0; gameOver=false; document.getElementById('lobby').classList.add('hidden'); document.getElementById('game').classList.remove('hidden'); broadcast({type:'start'}); broadcast({type:'update',players:players,playerCount:playerCount,currentTurn:currentTurn}); render(); updateUI(); log('Game dimulai! '+players[0].name+' jalan duluan'); }
+function updateLobby(){ document.getElementById('count').innerText=playerCount+'/4'; document.getElementById('playerList').innerHTML=players.slice(0,playerCount).map((p,i)=>`<div style="background:#fff3cd;padding:8px;border-radius:8px;margin-top:6px;text-align:left">${p.token} Player ${i+1}: ${p.name} ${i==myIndex?'(Kamu)':''}</div>`).join(''); }
+function mulaiGame(){ if(playerCount<2) return alert('Minimal 2 orang! Ajak temen kamu dulu!'); sudahMulai=true; currentTurn=0; gameOver=false; document.getElementById('lobby').classList.add('hidden'); document.getElementById('game').classList.remove('hidden'); broadcast({type:'start'}); broadcast({type:'update',players:players,playerCount:playerCount,currentTurn:currentTurn}); render(); updateUI(); log('Game dimulai! '+players[0].name+' jalan duluan'); }
 function lemparDadu(){
- if(currentTurn!=myIndex||gameOver) return;
- let d1=Math.floor(Math.random()*6)+1, d2=Math.floor(Math.random()*6)+1;
- let em=['','⚀','⚁','⚂','⚃','⚄','⚅']; document.getElementById('dice').innerText=em[d1]+' '+em[d2]+' = '+(d1+d2);
- if(isHost) handleMove({dice:d1+d2, from:myIndex, double:d1==d2}); else myConn.send({type:'move', dice:d1+d2, from:myIndex, double:d1==d2});
+ if(currentTurn!=myIndex||gameOver) return; playSound('dice'); document.getElementById('dice').classList.add('shaking');
+ setTimeout(()=>{ document.getElementById('dice').classList.remove('shaking'); let d1=Math.floor(Math.random()*6)+1,d2=Math.floor(Math.random()*6)+1; let em=['','⚀','⚁','⚂','⚃','⚄','⚅']; document.getElementById('dice').innerText=em[d1]+' '+em[d2]+' = '+(d1+d2); if(isHost) handleMove({dice:d1+d2,from:myIndex,double:d1==d2}); else myConn.send({type:'move',dice:d1+d2,from:myIndex,double:d1==d2}); },600);
 }
 function handleMove(d){
- if(!isHost) return; let idx=d.from; let p=players[idx]; if(p.bangkrut){ nextTurn(); return; }
- if(p.jail){ if(d.double){ p.jail=false; log(p.name+' keluar penjara karena dadu kembar!'); } else { log(p.name+' masih di penjara, giliran hangus'); nextTurn(); sync('Masih di penjara'); return; } }
- let old=p.pos; let target=(old+d.dice)%40; let lewatStart = target<old; if(lewatStart){ p.money+=200; log(p.name+' lewat START, dapat Rp 200'); }
+ if(!isHost) return; let idx=d.from; let p=players[idx]; if(p.bangkrut){ currentTurn=(currentTurn+1)%playerCount; sync(''); return; }
+ // penjara
+ if(p.jail){
+   if(d.double){ p.jail=false; doubleCount=0; log(p.name+' keluar penjara karena dadu kembar!'); }
+   else if(p.free>0){ p.free--; p.jail=false; log(p.name+' pakai Kartu Bebas Penjara!'); }
+   else { log(p.name+' masih di penjara. Bayar '+fmt(50000)+' atau tunggu kembar.'); broadcast({type:'moveResult',players:players,currentTurn:currentTurn,gameOver:false,lastEvent:'Masih di penjara',askBuy:false,card:''}); render(); updateUI(); if(idx==myIndex) showModal('🚨 PENJARA','Kamu masih di penjara!','Bayar Rp 50.000 untuk keluar?',`<button class="btn-host" onclick="bayarPenjara()">💰 BAYAR Rp 50.000 & KELUAR</button><button class="btn-grey" onclick="tutupModal();lewatiGiliran()">TUNGGU GILIRAN BERIKUTNYA</button>`); return; }
+ }
+ if(d.double){ doubleCount++; if(doubleCount>=3){ p.pos=10; p.jail=true; doubleCount=0; playSound('jail'); log(p.name+' 3x kembar! MASUK PENJARA!'); currentTurn=(currentTurn+1)%playerCount; broadcast({type:'moveResult',players:players,currentTurn:currentTurn,gameOver:false,lastEvent:p.name+' 3x kembar, masuk penjara!',askBuy:false}); render(); updateUI(); return; } } else doubleCount=0;
+ let old=p.pos; let target=(old+d.dice)%40; let lewatStart=target<old; if(lewatStart){ p.money+=200000; playSound('money'); log(p.name+' lewat START, dapat '+fmt(200000)); }
  p.pos=target; let tile=tiles[target]; let event=p.name+' lempar '+d.dice+' → '+tile.n; let askBuy=false; let cardTxt='';
  if(tile.t=='prop'||tile.t=='station'||tile.t=='utility'){
-   let ownerIdx = players.findIndex(pl=>pl.props.includes(target));
-   if(ownerIdx==-1){ askBuy=true; pendingBuy=target; event+=' (Belum ada pemilik)'; }
-   else if(ownerIdx!=idx){ let rent=tile.rent||50; if(tile.t=='station') rent=50*players[ownerIdx].props.filter(x=>tiles[x].t=='station').length; let houses = players[ownerIdx].houses[target]||0; if(houses) rent*= (houses+1); if(p.money<rent){ p.bangkrut=true; p.props.forEach(x=>{ let oi=players.findIndex(pl=>pl.props.includes(x)); }); p.props=[]; event+=' 💀 BANGKRUT! Tidak bisa bayar sewa Rp '+rent; } else { p.money-=rent; players[ownerIdx].money+=rent; event+=' 💸 Bayar sewa Rp '+rent+' ke '+players[ownerIdx].name; } }
-   else event+=' (Milik kamu sendiri)';
- } else if(tile.t=='tax'){ p.money-=tile.price; event+=' 💸 Bayar pajak Rp '+tile.price; }
- else if(tile.t=='chance'){ let c=chances[Math.floor(Math.random()*chances.length)]; cardTxt=c.t; if(c.m) p.money+=c.m; if(c.move) p.pos=(p.pos+c.move)%40; if(c.jail) p.jail=true; if(c.free) p.free++; if(c.go){p.pos=0; p.money+=200;} event+=' 🎲 KESEMPATAN: '+c.t; }
- else if(tile.t=='community'){ let c=communities[Math.floor(Math.random()*communities.length)]; cardTxt=c.t; if(c.m) p.money+=c.m; if(c.go){p.pos=0; p.money+=200;} event+=' 💌 DANA UMUM: '+c.t; }
- else if(tile.t=='gotojail'){ p.pos=10; p.jail=true; event+=' 🚨 MASUK PENJARA!'; }
- else if(tile.t=='parking'){ p.money+=100; event+=' 🅿️ Parkir Gratis, dapat Rp 100'; }
+  let ownerIdx=players.findIndex(pl=>pl.props.includes(target));
+  if(ownerIdx==-1){ askBuy=true; event+=' (Belum ada pemilik)'; }
+  else if(ownerIdx!=idx){
+   let rent=tile.rent||50000; if(tile.t=='station') rent=50000*players[ownerIdx].props.filter(x=>tiles[x].t=='station').length; if(tile.t=='utility') rent=30000*players[ownerIdx].props.filter(x=>tiles[x].t=='utility').length;
+   let houses=players[ownerIdx].houses[target]||0; if(houses>=5) rent*=6; else if(houses) rent*= (houses+1);
+   if(p.money<rent){ p.bangkrut=true; p.props=[]; p.houses={}; event+=' 💀 BANGKRUT! Tidak bisa bayar sewa '+fmt(rent); playSound('jail'); } else { p.money-=rent; players[ownerIdx].money+=rent; playSound('money'); event+=' 💸 Bayar sewa '+fmt(rent)+' ke '+players[ownerIdx].name; }
+  } else event+=' (Milik kamu sendiri)';
+ } else if(tile.t=='tax'){ p.money-=tile.price; event+=' 💸 Bayar pajak '+fmt(tile.price); }
+ else if(tile.t=='chance'){ let c=chances[Math.floor(Math.random()*chances.length)]; cardTxt=c.t; if(c.m) p.money+=c.m; if(c.move) p.pos=(p.pos+c.move+40)%40; if(c.jail){p.pos=10;p.jail=true;} if(c.free) p.free++; if(c.go){p.pos=0;p.money+=200000;} event+=' 🎲 KESEMPATAN: '+c.t; }
+ else if(tile.t=='community'){ let c=communities[Math.floor(Math.random()*communities.length)]; cardTxt=c.t; if(c.m) p.money+=c.m; if(c.go){p.pos=0;p.money+=200000;} if(c.free) p.free++; event+=' 💌 DANA UMUM: '+c.t; }
+ else if(tile.t=='gotojail'){ p.pos=10; p.jail=true; playSound('jail'); event+=' 🚨 MASUK PENJARA!'; }
+ else if(tile.t=='parking'){ p.money+=100000; playSound('money'); event+=' 🅿️ Parkir Gratis, dapat '+fmt(100000); }
  if(p.money<0){ p.bangkrut=true; p.props=[]; event+=' 💀 BANGKRUT!'; }
- let alive = players.filter(x=>!x.bangkrut); if(alive.length==1){ gameOver=true; }
- let keepTurn = d.double && !gameOver;
- if(!keepTurn && !askBuy) currentTurn=(currentTurn+1)%playerCount; if(gameOver) currentTurn=idx;
- // kalau askBuy, jangan pindah giliran dulu, tunggu beli / lewati
- if(askBuy){ broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, winner:gameOver?alive[0].name:'', lastEvent:event, askBuy:true, pos:target, card:cardTxt}); log(event); render(); updateUI(); askBuyLocal(target); return; }
- broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, winner:gameOver?alive[0].name:'', lastEvent:event, askBuy:false, card:cardTxt}); log(event); render(); updateUI(); if(gameOver) showModal('🏆 MENANG','🎉 '+alive[0].name+' MENANG!','Kamu jadi Sultan Indonesia!');
+ let alive=players.filter(x=>!x.bangkrut); if(alive.length==1) gameOver=true;
+ let keepTurn=d.double && !gameOver && !askBuy;
+ if(!keepTurn && !askBuy) currentTurn=(currentTurn+1)%playerCount;
+ if(gameOver) currentTurn=idx;
+ broadcast({type:'moveResult',players:players,currentTurn:currentTurn,gameOver:gameOver,winner:gameOver?alive[0].name:'',lastEvent:event,askBuy:askBuy,pos:target,card:cardTxt}); log(event); render(); updateUI(); if(askBuy) askBuyLocal(target); if(gameOver) showModal('🏆 MENANG','🎉 '+alive[0].name+' MENANG!','Kamu jadi Sultan Indonesia!');
 }
-function nextTurn(){ currentTurn=(currentTurn+1)%playerCount; }
-function sync(ev){ broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, lastEvent:ev, askBuy:false}); render(); updateUI(); }
+function sync(ev){ broadcast({type:'moveResult',players:players,currentTurn:currentTurn,gameOver:gameOver,lastEvent:ev,askBuy:false}); render(); updateUI(); }
 function askBuyLocal(pos){
- let tile=tiles[pos]; if(currentTurn!=myIndex && !isHost && pendingBuy!=pos){} 
- // hanya yang jalan yang ditanya
- if(players[currentTurn] && currentTurn==myIndex){
-   showModal('🏠 BELI TANAH?', tile.n+' - Rp '+tile.price, 'Sewa: Rp '+tile.rent+' • Uang kamu: Rp '+players[myIndex].money+'\nMau beli?', `<button class="btn-host" onclick="jawabBeli(true)">💰 BELI</button><button class="btn-grey" onclick="jawabBeli(false)">LEWATI</button>`);
+ let tile=tiles[pos]; if(currentTurn==myIndex && players[myIndex].pos==pos){
+  showModal('🏠 BELI TANAH?', tile.n+' - '+fmt(tile.price), 'Sewa dasar: '+fmt(tile.rent)+'\nUang kamu: '+fmt(players[myIndex].money)+'\n\nMau beli?', `<button class="btn-host" onclick="jawabBeli(true)">💰 BELI</button><button class="btn-grey" onclick="jawabBeli(false)">LEWATI</button>`);
  }
 }
-function jawabBeli(accept){
- tutupModal(); if(isHost) handleBuy(myIndex, accept); else myConn.send({type:'buy', from:myIndex, accept:accept});
-}
-function handleBuy(idx, accept){
+function jawabBeli(accept){ tutupModal(); if(isHost) handleBuy(myIndex,accept); else myConn.send({type:'buy',from:myIndex,accept:accept}); }
+function handleBuy(idx,accept){
  if(!isHost) return; let p=players[idx]; let pos=p.pos; let tile=tiles[pos];
- if(accept && p.money>=tile.price){ p.money-=tile.price; p.props.push(pos); log(p.name+' BELI '+tile.n+' Rp '+tile.price); } else if(accept){ log(p.name+' gagal beli, uang kurang'); } else log(p.name+' lewati '+tile.n);
- currentTurn=(currentTurn+1)%playerCount;
- broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, lastEvent:'', askBuy:false}); render(); updateUI();
+ if(accept && p.money>=tile.price){ p.money-=tile.price; p.props.push(pos); playSound('buy'); log(p.name+' BELI '+tile.n+' '+fmt(tile.price)); } else if(accept){ log(p.name+' gagal beli, uang kurang'); } else log(p.name+' lewati '+tile.n);
+ currentTurn=(currentTurn+1)%playerCount; doubleCount=0;
+ broadcast({type:'moveResult',players:players,currentTurn:currentTurn,gameOver:gameOver,lastEvent:'',askBuy:false}); render(); updateUI();
 }
-function bangunRumah(){ if(currentTurn!=myIndex) return alert('Bukan giliran kamu!'); if(isHost) handleBuild(myIndex); else myConn.send({type:'build', from:myIndex}); }
+function lewatiGiliran(){ if(isHost){ currentTurn=(currentTurn+1)%playerCount; sync(''); } else myConn.send({type:'move',dice:0,from:myIndex,double:false}); }
+function bayarPenjara(){ tutupModal(); if(isHost) handlePayJail(myIndex); else myConn.send({type:'payJail',from:myIndex}); }
+function handlePayJail(idx){ if(!isHost) return; let p=players[idx]; if(p.money>=50000){ p.money-=50000; p.jail=false; log(p.name+' bayar Rp 50.000, keluar penjara!'); } currentTurn=(currentTurn+1)%playerCount; broadcast({type:'moveResult',players:players,currentTurn:currentTurn,gameOver:false,lastEvent:'',askBuy:false}); render(); updateUI(); }
+function bangunRumah(){ if(!sudahMulai) return; if(isHost) handleBuild(myIndex); else myConn.send({type:'build',from:myIndex}); }
 function handleBuild(idx){
- if(!isHost) return; let p=players[idx]; if(!p.props.length) { showModal('🏠 GAGAL','Belum punya tanah','Beli tanah dulu ya!'); return; }
- let pos=p.props[0]; if(p.money<100){ log(p.name+' gagal bangun, uang kurang'); } else { p.money-=100; p.houses[pos]=(p.houses[pos]||0)+1; log(p.name+' bangun rumah di '+tiles[pos].n+' (sewa naik!)'); }
- broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, lastEvent:'', askBuy:false}); render(); updateUI();
+ if(!isHost) return; let p=players[idx]; if(!p.props.length){ showModal('🏠 GAGAL','Belum punya tanah','Beli tanah dulu ya!'); return; }
+ let pos=p.props[0]; let lvl=p.houses[pos]||0;
+ if(lvl>=5){ log(p.name+' sudah punya HOTEL di '+tiles[pos].n); return; }
+ if(p.money<100000){ log(p.name+' gagal bangun, uang kurang'); return; }
+ p.money-=100000; p.houses[pos]=lvl+1; playSound('buy'); log(p.name+' bangun '+(p.houses[pos]>=5?'🏨 HOTEL':'🏠 Rumah ke-'+p.houses[pos])+' di '+tiles[pos].n+' (sewa naik!)');
+ broadcast({type:'moveResult',players:players,currentTurn:currentTurn,gameOver:gameOver,lastEvent:'',askBuy:false}); render(); updateUI();
 }
-function jualProperti(){ if(currentTurn!=myIndex) return alert('Bukan giliran kamu!'); if(isHost) handleSell(myIndex); else myConn.send({type:'sell', from:myIndex}); }
+function jualProperti(){ if(isHost) handleSell(myIndex); else myConn.send({type:'sell',from:myIndex}); }
 function handleSell(idx){
- if(!isHost) return; let p=players[idx]; if(!p.props.length) return; let pos=p.props.pop(); let harga=Math.floor(tiles[pos].price*0.8); p.money+=harga; log(p.name+' jual '+tiles[pos].n+' dapat Rp '+harga); broadcast({type:'moveResult', players:players, currentTurn:currentTurn, gameOver:gameOver, lastEvent:'', askBuy:false}); render(); updateUI();
+ if(!isHost) return; let p=players[idx]; if(!p.props.length) return; let pos=p.props.pop(); let harga=Math.floor(tiles[pos].price*0.8); p.money+=harga; delete p.houses[pos]; playSound('money'); log(p.name+' gadai / jual '+tiles[pos].n+' dapat '+fmt(harga));
+ broadcast({type:'moveResult',players:players,currentTurn:currentTurn,gameOver:gameOver,lastEvent:'',askBuy:false}); render(); updateUI();
 }
 function mintaRestart(){ if(isHost){ resetGame(); broadcast({type:'restart'}); } else if(myConn) myConn.send({type:'restart'}); }
-function resetGame(){ players.forEach(p=>{p.pos=0; p.money=1500; p.props=[]; p.houses={}; p.jail=false; p.bangkrut=false; p.free=0;}); currentTurn=0; gameOver=false; document.getElementById('dice').innerText='🎲 🎲'; document.getElementById('log').innerHTML=''; if(sudahMulai){render(); updateUI();} log('Game diulang! 💖'); }
+function resetGame(){ players.forEach(p=>{p.pos=0;p.money=1500000;p.props=[];p.houses={};p.jail=false;p.bangkrut=false;p.free=0;}); currentTurn=0; gameOver=false; doubleCount=0; document.getElementById('dice').innerText='🎲 🎲'; document.getElementById('log').innerHTML=''; if(sudahMulai){render(); updateUI();} log('Game diulang! 💖'); }
 </script>
 </body>
 </html>
