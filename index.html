@@ -733,7 +733,7 @@ function showManage(){
    if(V.owner[i]!==seat)return;any=true;
    const b=(a,label,on)=>'<button data-a="'+a+'" data-i="'+i+'"'+(on&&!playing&&!waiting?"":" disabled")+">"+label+"</button>";
    h+='<div class="prop" style="border-left-color:'+(t.t==="city"?GROUPS[t.g].c:"#444")+'"><b>'+t.n+"</b> "+(V.mort[i]?"(digadai)":V.houses[i]===5?"🏨":"🏠".repeat(V.houses[i]))+"<div>";
-   if(t.t==="city")h+=b("build","Bangun "+rp(houseCost(i)),V.phase!=="debt"&&canBuild(seat,i))+b("sell","Jual rumah +"+rp(80000),canSell(seat,i));
+   if(t.t==='city'){const why=buildReason(seat,i),label=canBuild(seat,i)?'🏠 BANGUN DI SINI - '+rp(buildCost(seat))+' (1x)':'BANGUN DISABLE — '+why;h+=b("build",label,V.phase!=="debt"&&canBuild(seat,i))+b("sell","Jual rumah +"+rp(80000),canSell(seat,i));}
    h+=V.mort[i]?b("redeem","Tebus "+rp(redeemCost(i)),V.phase!=="debt"&&canRedeem(seat,i)):b("mortgage","Gadai +"+rp(mortVal(i)),canMort(seat,i));
    h+=b("sellprop",V.mort[i]?"Lepas":"Jual +"+rp(sellVal(i)),canMort(seat,i)||V.mort[i]);
    h+="</div></div>";
@@ -1087,10 +1087,26 @@ function takeoverReason(p,i){
 }
 function initPlayer(p){return Object.assign({character:'lion',pendant:'dice',shield:false,freeBuild:0,diceControl:0,auto:false,bot:false,offAt:0,jailPass:false},p)}
 const _newGame=newGame;
-newGame=function(list){const cfg=list.map(initPlayer);_newGame(cfg);S.players.forEach((p,i)=>{Object.assign(p,cfg[i]);if(p.character==='lion')p.money+=100000;if(p.character==='turtle')p.jailPass=true;if(p.pendant==='shield')p.shield=true;if(p.pendant==='dice')p.diceControl=Math.max(1,p.diceControl||1)});S.seq=0;S.turnStartedAt=Date.now();turnStartedAt=Date.now();lastActionAt=Date.now();turnKey=S.game+':'+S.turn};
+newGame=function(list){const cfg=list.map(initPlayer);_newGame(cfg);S.players.forEach((p,i)=>{Object.assign(p,cfg[i]);if(p.character==='lion')p.money+=100000;if(p.character==='turtle')p.jailPass=true;if(p.pendant==='shield')p.shield=true;if(p.pendant==='dice')p.diceControl=Math.max(1,p.diceControl||1)});S.seq=0;S.stepId=0;S.justBought=-1;S.justBoughtStep=-1;S.lastBuild={pos:-1,stepId:-1};S.autoEnding=false;S.turnStartedAt=Date.now();turnStartedAt=Date.now();lastActionAt=Date.now();turnKey=S.game+':'+S.turn};
 function groupHasHouses(g){return groupTiles(g).some(j=>S.houses[j]>0)}
 rent=function(i){const t=T[i],o=S.owner[i];if(o<0||S.mort[i])return 0;if(t.t==='sta')return STA_RENT*T.filter((x,j)=>x.t==='sta'&&S.owner[j]===o).length;if(t.t==='util')return UTIL_RENT*T.filter((x,j)=>x.t==='util'&&S.owner[j]===o).length;if(t.t!=='city')return 0;return (t.r?.[0]||0)*(S.houses[i]>0?S.houses[i]+1:(hasSet(o,t.g)?2:1))};
-canBuild=function(p,i){const t=T[i];if(!t||t.t!=='city'||S.owner[i]!==p||!hasSet(p,t.g))return false;const g=groupTiles(t.g),lv=g.map(j=>S.houses[j]),cost=S.players[p].freeBuild>0?0:(S.players[p].pendant==='build'?80000:100000);return !S.players[p].jail&&!g.some(j=>S.mort[j])&&S.houses[i]<5&&S.houses[i]===Math.min(...lv)&&Math.max(...lv)-Math.min(...lv)<=1&&S.players[p].money>=cost};
+function buildCost(p){return S.players[p].freeBuild>0?0:(S.players[p].pendant==='build'?80000:100000)}
+function buildReason(p,i){
+ const t=T[i];if(!t||t.t!=='city')return 'Hanya tanah kota yang bisa dibangun.';
+ if(S.owner[i]!==p)return 'Tanah bukan milik sendiri.';
+ if(S.players[p].pos!==i)return 'Harus injak tanah ini dulu!';
+ if(S.justBought===i&&S.justBoughtStep===S.stepId)return 'Baru beli! Injak lagi di giliran berikutnya baru bisa bangun!';
+ if(S.lastBuild&&S.lastBuild.pos===i&&S.lastBuild.stepId===S.stepId)return 'Sudah bangun 1x di injakan ini!';
+ if(!hasSet(p,t.g))return 'Belum monopoli satu warna penuh.';
+ const g=groupTiles(t.g),lv=g.map(j=>S.houses[j]),cost=buildCost(p);
+ if(S.players[p].jail)return 'Tidak bisa bangun saat di penjara.';
+ if(g.some(j=>S.mort[j]))return 'Tidak boleh ada tanah dalam grup yang digadai.';
+ if(S.houses[i]>=5)return 'Sudah mencapai Landmark.';
+ if(S.houses[i]!==Math.min(...lv)||Math.max(...lv)-Math.min(...lv)>1)return 'Bangunan harus merata; bangun level terendah dulu.';
+ if(S.players[p].money<cost)return 'Uang tidak cukup untuk bangun (butuh '+rp(cost)+').';
+ return '';
+}
+canBuild=function(p,i){return buildReason(p,i)===''};
 canSell=function(p,i){const t=T[i];if(!t||t.t!=='city'||S.owner[i]!==p||!S.houses[i])return false;const lv=groupTiles(t.g).map(j=>S.houses[j]);return S.houses[i]===Math.max(...lv)&&Math.max(...lv)-Math.min(...lv)<=1};
 canMort=function(p,i){const t=T[i];return !!t&&!!t.p&&S.owner[i]===p&&!S.mort[i]&&(t.t!=='city'||!groupHasHouses(t.g))};
 function canTakeover(p,i){return !!T[i]&&T[i].t==='city'&&S.players[p].pos===i&&takeoverReason(p,i)===''}
@@ -1103,7 +1119,7 @@ const _draw2=draw;
 draw=function(kind){const deck=S.decks[kind],id=deck.shift();deck.push(id);const c=(kind==='chance'?CHANCE:KAS)[id],pl=P(),p=S.turn,title=kind==='chance'?'KEJUTAN':'KAS WARGA';log('🃏 '+pl.name+' ambil kartu '+title+': '+c.x);ev({k:'card',p,deck:kind,title,text:c.x});if(c.m>0)gain(p,c.m,'kartu '+title);else if(c.m<0)charge(-c.m,-1,'kartu '+title);else if(c.free)pl.free++;else if(c.jail)goJail();else if(c.go!==undefined)move((c.go-pl.pos+N)%N||N);else if(c.near){let n=1;while(T[(pl.pos+n)%N].t!=='sta')n++;move(n)}else if(c.back)move(-c.back);else if(c.rep){let cost=0;T.forEach((t,i)=>{if(S.owner[i]===p&&S.houses[i])cost+=S.houses[i]===5?100000:S.houses[i]*25000});if(cost)charge(cost,-1,'renovasi')}else if(c.freeBuild)pl.freeBuild++;else if(c.attack){S.players.forEach((x,j)=>{if(j!==p&&!x.out){let v=Math.min(50000,x.money);x.money-=v;pl.money+=v}})}else if(c.shield)pl.shield=true;else if(c.diceControl)pl.diceControl++};
 CHANCE.push({x:'DISKON BANGUN! Bangun berikutnya gratis (1x).',freeBuild:1},{x:'SERANGAN! Ambil Rp 50.000 dari semua lawan.',attack:1},{x:'PELINDUNG! Bebas sewa 1x.',shield:1},{x:'DADU KONTROL! Lemparan berikutnya dapat dikontrol.',diceControl:1});
 KAS.push({x:'DISKON BANGUN! Bangun berikutnya gratis (1x).',freeBuild:1},{x:'SERANGAN! Ambil Rp 50.000 dari semua lawan.',attack:1},{x:'PELINDUNG! Bebas sewa 1x.',shield:1},{x:'DADU KONTROL! Lemparan berikutnya dapat dikontrol.',diceControl:1});
-land=function(){const p=S.turn,pl=P(),i=pl.pos,t=T[i];log(pl.name+' berhenti di '+t.n+'.');if(t.p){const o=S.owner[i];if(o<0){S.phase='buy';resetTurnTimer()}else if(o!==p&&t.t==='city'){S.phase='takeover';S.takeoverTile=i;resetTurnTimer()}else if(o!==p){if(pl.shield){pl.shield=false;log('🛡️ Pelindung aktif: sewa gratis!')}else{let r=rent(i);if(pl.character==='fox')r=Math.ceil(r*.9);if(r)charge(r,o,'sewa '+t.n)}}}else if(t.t==='tax')charge(t.amt,-1,'pajak');else if(t.t==='gojail')goJail();else if(t.t==='park')gain(p,PARK,'parkir');else if(t.t==='chance'||t.t==='kas')draw(t.t)};
+land=function(){const p=S.turn,pl=P(),i=pl.pos,t=T[i];log(pl.name+' berhenti di '+t.n+'.');if(t.p){const o=S.owner[i];if(o<0){S.phase='buy';resetTurnTimer()}else if(o!==p&&t.t==='city'){S.phase='takeover';S.takeoverTile=i;resetTurnTimer()}else if(o!==p){if(pl.shield){pl.shield=false;log('🛡️ Pelindung aktif: sewa gratis!')}else{let r=rent(i);if(pl.character==='fox')r=Math.ceil(r*.9);if(r)charge(r,o,'sewa '+t.n)}}else if(t.t==='city'&&!canBuild(p,i)){const reason=buildReason(p,i);if(!pl.jail&&S.phase!=='debt'&&S.phase!=='over'){if(reason.includes('Uang tidak cukup'))autoEndTurn('nomoney');else if(!reason.includes('Baru beli!'))autoEndTurn('cannotbuild')}}}else if(t.t==='tax')charge(t.amt,-1,'pajak');else if(t.t==='gojail')goJail();else if(t.t==='park')gain(p,PARK,'parkir');else if(t.t==='chance'||t.t==='kas')draw(t.t)};
 roll=function(){const pl=P(),jailed=pl.jail;let a=rnd(6)+1,b=rnd(6)+1;if(!jailed&&pl.diceControl>0&&pl.chooseDice){a=pl.chooseDice;b=rnd(6)+1;pl.chooseDice=0;pl.diceControl--}const dbl=a===b;S.dice=[a,b];ev({k:'dice',d:[a,b]});log('🎲 '+pl.name+' melempar '+a+' + '+b+(dbl?' (KEMBAR!)':''));if(jailed){S.again=false;if(dbl){pl.jail=false;pl.tries=0;log(pl.name+' bebas dari PULAU TERPENCIL.');move(a+b);if(S.phase==='roll')S.phase='end'}else if(++pl.tries>=3){if(pl.money>=FINE){transfer(S.turn,FINE,-1,'denda penjara');pl.jail=false;pl.tries=0;move(a+b);if(S.phase==='roll')S.phase='end'}else charge(FINE,-1,'denda penjara',a+b)}else S.phase='end';return}S.doubles=dbl?S.doubles+1:0;S.again=dbl;if(S.doubles>=3){log('3x dadu kembar!');goJail();return}move(a+b);if(P().jail){S.again=false;S.phase='end';return}if(dbl&&S.phase!=='debt'&&S.phase!=='buy')log('🎲 KEMBAR! Jalan Lagi!');finish()};
 const _act2=act;
 act=function(seat,a){
@@ -1120,6 +1136,7 @@ act=function(seat,a){
   EV=[];const i=a.i,o=S.owner[i],oldName=S.players[o].name,t=T[i];
   transfer(seat,t.p*2,o,'takeover '+t.n);transfer(seat,100000,-1,'biaya takeover');
   S.owner[i]=seat;S.houses[i]=0;S.mort[i]=false;S.takeoverTile=null;
+  S.justBought=i;S.justBoughtStep=S.stepId;
   log('🔥 '+P().name+' TAKEOVER '+t.n+' dari '+oldName+'!');ev({k:'buy',p:seat,i});
   S.phase='roll';finish();resetTurnTimer();lastActionAt=Date.now();return true;
  }
@@ -1134,24 +1151,25 @@ act=function(seat,a){
   lastActionAt=Date.now();resetTurnTimer();return true;
  }
  if(a.type==='build'){
-  if(isBuilding||S.phase==='debt'||!canBuild(seat,a.i))return false;
-  EV=[];isBuilding=true;try{const p=P(),cost=p.freeBuild?0:(p.pendant==='build'?80000:100000);if(p.money<cost)return false;p.money-=cost;if(p.freeBuild)p.freeBuild--;S.houses[a.i]++;log('🏗️ '+p.name+' membangun di '+T[a.i].n+' ('+rp(cost)+').');ev({k:'buy',p:seat,i:a.i});lastActionAt=Date.now();resetTurnTimer();return true}finally{setTimeout(()=>isBuilding=false,1000)}
+  if(isBuilding||S.phase==='debt'||S.players[seat].pos!==a.i||S.justBought===a.i&&S.justBoughtStep===S.stepId||S.lastBuild&&S.lastBuild.pos===a.i&&S.lastBuild.stepId===S.stepId||!canBuild(seat,a.i))return false;
+  EV=[];isBuilding=true;try{const p=P(),cost=buildCost(seat);if(p.money<cost)return false;p.money-=cost;if(p.freeBuild)p.freeBuild--;S.houses[a.i]++;S.lastBuild={pos:a.i,stepId:S.stepId};log('🏗️ '+p.name+' membangun di '+T[a.i].n+' ('+rp(cost)+').');ev({k:'buy',p:seat,i:a.i});lastActionAt=Date.now();autoEndTurn('build');return true}finally{setTimeout(()=>isBuilding=false,700)}
  }
  if(a.type==='sell'){if(!canSell(seat,a.i))return false;EV=[];S.houses[a.i]--;gain(seat,80000,'jual bangunan di '+T[a.i].n);lastActionAt=Date.now();return true}
  if(a.type==='chooseDice'){if(S.phase!=='roll'||P().diceControl<=0||!Number.isInteger(a.value)||a.value<1||a.value>6)return false;P().chooseDice=a.value;log(P().name+' memilih angka dadu '+a.value+' untuk lemparan berikutnya.');lastActionAt=Date.now();return true}
  if(a.type==='jailpass'){if(S.phase!=='roll'||!P().jail||!P().jailPass)return false;P().jailPass=false;P().jail=false;P().tries=0;log(P().name+' memakai kemampuan Kura.');lastActionAt=Date.now();return true}
  if(a.type==='buy'||a.type==='skip'){
-  if(S.phase!=='buy')return false;EV=[];const p=P(),t=T[p.pos];
-  if(a.type==='buy'){if(p.money<t.p)return false;p.money-=t.p;S.owner[p.pos]=seat;ev({k:'buy',p:seat,i:p.pos});log(p.name+' membeli '+t.n+' seharga '+rp(t.p))}else log(p.name+' melewati '+t.n);
-  S.phase='roll';finish();resetTurnTimer();lastActionAt=Date.now();return true;
+  if(S.phase!=='buy')return false;EV=[];const p=P(),t=T[p.pos],pos=p.pos;
+  if(a.type==='buy'){if(p.money<t.p)return false;p.money-=t.p;S.owner[pos]=seat;S.justBought=pos;S.justBoughtStep=S.stepId;ev({k:'buy',p:seat,i:pos});log(p.name+' membeli '+t.n+' seharga '+rp(t.p)+'.')}else log(p.name+' melewati '+t.n);
+  if(a.type==='buy'){lastActionAt=Date.now();autoEndTurn('buy')}else{S.phase='roll';finish();resetTurnTimer();lastActionAt=Date.now()}
+  return true;
  }
  if(a.type==='payjail'){const p=P();if(S.phase!=='roll'||!p.jail||p.money<FINE)return false;EV=[];transfer(seat,FINE,-1,'denda penjara');p.jail=false;p.tries=0;S.phase='roll';lastActionAt=Date.now();return true}
  if(a.type==='usecard'){const p=P();if(S.phase!=='roll'||!p.jail||!p.free)return false;EV=[];p.free--;p.jail=false;p.tries=0;S.phase='roll';log(p.name+' memakai kartu bebas penjara.');lastActionAt=Date.now();return true}
  if(a.type==='paydebt'){if(S.phase!=='debt'||P().money<S.debt.amt)return false;EV=[];const d=S.debt;S.debt=null;S.phase='roll';transfer(seat,d.amt,d.to,d.why);if(d.steps){P().jail=false;P().tries=0;move(d.steps)}finish();lastActionAt=Date.now();return true}
  const ok=_act2(seat,a);if(ok){lastActionAt=Date.now();if(a.type==='mortgage'||a.type==='sell'||a.type==='sellprop'){extraPause=Date.now()+10000;turnStartedAt+=10000;S.turnStartedAt=turnStartedAt}}return ok
 };
-nextTurn=function(){if(S.phase==='over')return;let n=0;do{S.turn=(S.turn+1)%S.players.length}while(S.players[S.turn].out&&++n<=S.players.length);S.phase='roll';S.doubles=0;S.again=false;S.debt=null;if(!P().jail)P().tries=0;turnKey=S.game+':'+S.turn;resetTurnTimer();log('— Giliran '+P().name+' —');checkWin()};
-function botStep(seat){if(!S||S.phase==='over'||S.turn!==seat)return false;const p=P();if(S.phase==='debt'){if(p.money>=S.debt.amt)return act(seat,{type:'paydebt'});const m=T.map((t,i)=>i).filter(i=>S.owner[i]===seat&&canMort(seat,i)).sort((a,b)=>T[a].p-T[b].p)[0];if(m!==undefined)return act(seat,{type:'mortgage',i:m});const h=T.map((t,i)=>i).filter(i=>S.owner[i]===seat&&canSell(seat,i)).sort((a,b)=>S.houses[a]-S.houses[b])[0];if(h!==undefined)return act(seat,{type:'sell',i:h});bankrupt(seat,S.debt?.to??-1);return true}if(S.phase==='roll'){if(p.jail){if(p.free)return act(seat,{type:'usecard'});if(p.jailPass){p.jailPass=false;p.jail=false;p.tries=0;return true}if(p.money>=FINE)return act(seat,{type:'payjail'})}return act(seat,{type:'roll'})}if(S.phase==='buy'){const t=T[p.pos],limit=p.auto?400000:800000;return p.money>limit&&p.money>=t.p?act(seat,{type:'buy'}):act(seat,{type:'skip'})}if(S.phase==='end'){const i=T.map((t,i)=>i).find(i=>canBuild(seat,i));if(i!==undefined&&(p.auto||p.money>500000))return act(seat,{type:'build',i});return act(seat,{type:'end'})}return false}
+nextTurn=function(){if(S.phase==='over')return;clearTimeout(autoEndTimer);S.autoEnding=false;S.justBought=-1;S.justBoughtStep=-1;S.lastBuild={pos:-1,stepId:-1};let n=0;do{S.turn=(S.turn+1)%S.players.length}while(S.players[S.turn].out&&++n<=S.players.length);S.phase='roll';S.doubles=0;S.again=false;S.debt=null;if(!P().jail)P().tries=0;turnKey=S.game+':'+S.turn;resetTurnTimer();log('— Giliran '+P().name+' —');checkWin()};
+function botStep(seat){if(!S||S.phase==='over'||S.turn!==seat)return false;const p=P();if(S.phase==='debt'){if(p.money>=S.debt.amt)return act(seat,{type:'paydebt'});const m=T.map((t,i)=>i).filter(i=>S.owner[i]===seat&&canMort(seat,i)).sort((a,b)=>T[a].p-T[b].p)[0];if(m!==undefined)return act(seat,{type:'mortgage',i:m});const h=T.map((t,i)=>i).filter(i=>S.owner[i]===seat&&canSell(seat,i)).sort((a,b)=>S.houses[a]-S.houses[b])[0];if(h!==undefined)return act(seat,{type:'sell',i:h});bankrupt(seat,S.debt?.to??-1);return true}if(S.phase==='roll'){if(p.jail){if(p.free)return act(seat,{type:'usecard'});if(p.jailPass){p.jailPass=false;p.jail=false;p.tries=0;return true}if(p.money>=FINE)return act(seat,{type:'payjail'})}return act(seat,{type:'roll'})}if(S.phase==='buy'){const t=T[p.pos],limit=p.auto?400000:800000;return p.money>limit&&p.money>=t.p?act(seat,{type:'buy'}):act(seat,{type:'skip'})}if(S.phase==='end'){if(S.autoEnding)return false;const i=p.pos;if(canBuild(seat,i)&&(p.auto||p.money>500000))return act(seat,{type:'build',i});if(!canBuild(seat,i)&&S.owner[i]===seat&&T[i]?.t==='city')return autoEndTurn('nomoney');return act(seat,{type:'end'})}return false}
 function autoTimeout(phase){
  if(!S||S.phase!==phase||S.phase==='over')return false;
  const seat=S.turn,p=P();EV=[];
@@ -1200,11 +1218,53 @@ const _renderQA=renderControls;renderControls=function(){
  }
  if(V.phase==='roll'&&p.diceControl>0&&!p.jail)$('extra').insertAdjacentHTML('beforeend',[1,2,3,4,5,6].map(n=>'<button data-a="chooseDice" data-v="'+n+'">Dadu '+n+'</button>').join(''));
  if(V.phase==='roll'&&p.jail&&p.jailPass)$('extra').insertAdjacentHTML('beforeend','<button data-a="jailpass">🐢 BEBAS PENJARA</button>');
- const anyBuild=onView(()=>T.some((t,i)=>canBuild(V.turn,i)));$('btnBuild').disabled=$('btnBuild').disabled||!mine||!anyBuild;
- if(mine&&!anyBuild&&['roll','end'].includes(V.phase)){const own=T.map((t,i)=>i).filter(i=>V.owner[i]===V.turn&&T[i].t==='city');$('status').textContent=own.length?'Bangun ditolak: pastikan satu warna lengkap, tidak digadai, bangunan merata, dan uang cukup.':'Belum punya kota untuk dibangun.'}
+ const anyOwnCity=V.owner.some((o,i)=>o===V.turn&&T[i].t==='city');$('btnBuild').disabled=!mine||V.phase==='debt'||!anyOwnCity;
 };
-const _showTileQA=showTile;showTile=function(i){onView(()=>_showTileQA(i));const t=T[i];if(t?.t==='city'&&V){const r=onView(()=>rent(i)),p=V.players[V.turn],tab=$('sheet').querySelector('table');if(tab){const labels=['Sewa tanah','1 rumah','2 rumah','3 rumah','4 rumah','Hotel'];[...tab.rows].forEach(row=>{const label=row.cells[0]?.textContent;if(labels.includes(label)){const k=labels.indexOf(label),mult=k===0?1:k+1;row.cells[1].textContent=rp((t.r?.[0]||0)*mult)}});tab.insertAdjacentHTML('beforeend','<tr><td>Sewa sekarang</td><td>'+rp(r)+'</td></tr><tr><td>Sewa setelah upgrade</td><td>'+rp((t.r?.[0]||0)*(V.houses[i]+2))+'</td></tr><tr><td>Biaya bangun berikutnya</td><td>'+rp(p.pendant==='build'?80000:100000)+'</td></tr><tr><td>Nilai gadai</td><td>'+rp(mortVal(i))+'</td></tr>');if(V.owner[i]>=0&&V.owner[i]!==V.turn){const reason=onView(()=>takeoverReason(V.turn,i));tab.insertAdjacentHTML('beforeend','<tr><td>Bisa di-Takeover</td><td>'+(reason?'Tidak — '+reason:'Ya')+'</td></tr>')}}}};
+const _showTileQA=showTile;showTile=function(i){onView(()=>_showTileQA(i));const t=T[i];if(t?.t==='city'&&V){const r=onView(()=>rent(i)),p=V.players[V.turn],tab=$('sheet').querySelector('table');if(tab){const labels=['Sewa tanah','1 rumah','2 rumah','3 rumah','4 rumah','Hotel'];[...tab.rows].forEach(row=>{const label=row.cells[0]?.textContent;if(labels.includes(label)){const k=labels.indexOf(label),mult=k===0?1:k+1;row.cells[1].textContent=rp((t.r?.[0]||0)*mult)}});tab.insertAdjacentHTML('beforeend','<tr><td>Sewa sekarang</td><td>'+rp(r)+'</td></tr><tr><td>Sewa setelah upgrade</td><td>'+rp((t.r?.[0]||0)*(V.houses[i]+2))+'</td></tr><tr><td>Biaya bangun berikutnya</td><td>'+rp(p.pendant==='build'?80000:100000)+'</td></tr><tr><td>Nilai gadai</td><td>'+rp(mortVal(i))+'</td></tr><tr><td>Aturan bangun</td><td>Beli dulu, injak lagi, 1x injak = 1x bangun. Baru beli tidak bisa langsung bangun.</td></tr>');if(V.owner[i]>=0&&V.owner[i]!==V.turn){const reason=onView(()=>takeoverReason(V.turn,i));tab.insertAdjacentHTML('beforeend','<tr><td>Bisa di-Takeover</td><td>'+(reason?'Tidak — '+reason:'Ya')+'</td></tr>')}}}};
 const _turnRender=renderAll;renderAll=function(){_turnRender();if(V){const b=$('btnAuto'),p=V.players[mode==='local'?V.turn:mySeat];if(b)b.textContent='🤖 AUTO: '+(p?.auto?'ON':'OFF');V.players.forEach((p,i)=>{const n=document.querySelector('.pc[data-p="'+i+'"] .n');if(n)n.textContent=TOKENS[p.token][0]+' '+p.name+' · '+((p.character==='lion'?'🦁 Singa':p.character==='fox'?'🦊 Rubah':'🐢 Kura'))+(p.auto||p.bot?' 🤖':'')})}};
+
+/* ===== aturan bangun: satu injakan satu bangunan + giliran otomatis ===== */
+let autoEndTimer=null;
+function autoEndTurn(reason){
+ if(!S||mode==='client'||S.phase==='over'||S.phase==='debt'||P().out||S.autoEnding)return false;
+ if(S.again&&!P().jail){S.phase='roll';resetTurnTimer();return true}
+ S.autoEnding=true;S.phase='end';
+ if(reason==='buy')log('Membeli... Giliran selesai otomatis.');
+ else if(reason==='build')log('Membangun... Giliran selesai otomatis.');
+ else if(reason==='nomoney'){const cost=buildCost(S.turn);log('Uang tidak cukup untuk bangun (butuh '+rp(cost)+'). Giliran selesai otomatis.');}
+ else if(reason==='cannotbuild')log('Belum memenuhi syarat bangun di tanah ini. Giliran selesai otomatis.');
+ renderControls();
+ clearTimeout(autoEndTimer);
+ const game=S.game,turn=S.turn;
+ autoEndTimer=setTimeout(()=>{
+  if(!S||S.game!==game||S.turn!==turn)return;
+  if(S.phase==='over'||S.phase==='debt'||P().out){S.autoEnding=false;return}
+  if(!S.autoEnding||S.phase!=='end')return;
+  S.autoEnding=false;nextTurn();broadcast([]);
+ },800);
+ return true;
+}
+const _finishAutoBuild=finish;
+finish=function(){if(S?.autoEnding){if(S.phase!=='debt'&&S.phase!=='over')S.phase='end';return}return _finishAutoBuild()};
+const _moveStep=move;
+move=function(steps){if(S){S.stepId=(S.stepId||0)+1;S.justBought=-1;S.justBoughtStep=-1;S.lastBuild={pos:-1,stepId:-1};}return _moveStep(steps)};
+const _goJailStep=goJail;
+goJail=function(){if(S){S.justBought=-1;S.justBoughtStep=-1;}return _goJailStep()};
+const _renderControlsBuild=renderControls;
+renderControls=function(){
+ _renderControlsBuild();if(!V)return;
+ const p=V.players[V.turn],mine=mineNow()&&!playing&&!waiting,ph=V.phase,i=p.pos;
+ if(V.autoEnding){$('status').textContent='Giliran selesai otomatis...';['btnRoll','btnBuy','btnSkip','btnBuild','btnMort'].forEach(id=>$(id).disabled=true);$('extra').innerHTML='';return}
+ if(ph==='takeover'||ph==='debt'||ph==='buy'||ph==='over'||p.jail)return;
+ if(mine&&T[i]?.t==='city'&&V.owner[i]===V.turn){
+  const can=onView(()=>canBuild(V.turn,i));
+  const reason=onView(()=>buildReason(V.turn,i));
+  if(can)$('extra').insertAdjacentHTML('afterbegin','<button class="gold" data-a="build" data-i="'+i+'">🏠 BANGUN DI SINI - '+rp(onView(()=>buildCost(V.turn)))+'</button>');
+  else if(V.justBought===i&&V.justBoughtStep===V.stepId)$('status').textContent='Baru beli '+T[i].n+'. Bangun bisa setelah injak lagi nanti.';
+ }
+};
+const _showTileBuild=showTile;
+showTile=function(i){_showTileBuild(i);if(V&&T[i]?.t==='city'){$('sheet').querySelector('table')?.insertAdjacentHTML('beforeend','<tr><td>Bangun</td><td>Beli dulu, injak lagi, 1x injak = 1x bangun. Baru beli tidak bisa langsung bangun.</td></tr>')}};
 
 /* ===== end QA patch ===== */
 
@@ -1212,4 +1272,3 @@ init();
 </script>
 </body>
 </html>
-) 
